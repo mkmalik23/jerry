@@ -31,3 +31,4 @@ Code:
 | Measure (fails on any violation) | `python scripts/qa_metrics.py` | `qa/qa_report.md`, `qa_frames/contact_sheet_1fps.png` |
 | Test one shot | `NODE_PATH=$(npm root -g) node scripts/render_shot.js t0 t1 out.mp4` | 720p clip with audio |
 
+| Final audio | `ffmpeg -i renders/S001_v3.mp4 -i public/audio/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest renders/S001_v3_final.mp4` | HyperFrames lifts audio ~3 dB; remux keeps the -14.9 LUFS mix |
