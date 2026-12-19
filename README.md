@@ -1,23 +1,21 @@
-# Fractured Atlas — Video Production Workspace
+# Secretive History — Video Production Workspace
 
-> *"History, broken at the hinge."*
-
-YouTube Long-Form Alternate History & Turning-Point Documentary Workspace (16:9, 8–12 min, DaVinci Resolve + AI Assets/Voiceover).
+Dramatized ancient royal secrets in a semi-realistic 3D / 2.5D CG anime style.
+**YouTube Shorts first** (1 per day, 45–60 s, 9:16, English). Long-form 6–10 min episodes start once a Short reaches 1M views.
 
 ## Folder Map
+- [`brand/`](./brand/) — who we are ([`about_me/`](./brand/about_me/)), locked style ([`style.md`](./brand/style.md)), voice cast ([`voice_cast.md`](./brand/voice_cast.md)), [`story_bible/`](./brand/story_bible/), ideas table ([`ideas_table.md`](./brand/ideas_table.md)) and [`analyses/`](./brand/analyses/).
+- [`01_Scripts/`](./01_Scripts/) — Short and episode scripts.
+- [`05_Projects/`](./05_Projects/) — render projects (Remotion / HyperFrames; Cleopatra / Vespera).
+- [`07_Thumbnails/`](./07_Thumbnails/) — thumbnails for long-form (later).
+- [`tools/`](./tools/) — `yt.py`, `reel_fetch.py`, `thumbs.py`, `script_check.py`.
+- [`.agents/skills/`](./.agents/skills/) — the workspace's skills.
+- [`_archive/fractured_atlas/`](./_archive/fractured_atlas/) — the earlier Fractured Atlas concept, kept for reference.
 
-- [`00_Brand/`](./00_Brand/) — Brand Bible ([`brand-kit.md`](./00_Brand/brand-kit.md)), color/font tokens ([`palette.json`](./00_Brand/palette.json)), `Logos/`, and `Templates/`.
-- [`01_Scripts/`](./01_Scripts/) — Episode scripts, fact-checks, and [`episode-template.md`](./01_Scripts/episode-template.md).
-- [`02_Footage/`](./02_Footage/) — Source visuals split by `Archival/`, `Maps/`, `AI_B-Roll/`, `A-Roll/`, `B-Roll/`, and `Screen_Recordings/`.
-- [`03_Audio/`](./03_Audio/) — `Voiceover/` (baritone narration), `Music/` (ambient/tension beds), and `SFX/` (sub-booms, gold fracture stings, clockwork).
-- [`04_Assets/`](./04_Assets/) — `Map_Templates/`, `Graphics/`, `LUTs/`, `Fonts/` (Cinzel, Inter), and `Overlays/` (film grain, dust, vignettes).
-- [`05_Projects/`](./05_Projects/) — `DaVinci_Resolve/` databases/projects and `Episode_Template/` (duplicate per episode as `EP01_<Slug>/`).
-- [`06_Exports/`](./06_Exports/) — `Drafts/` for pacing passes and `Finals/` for `-14 LUFS` masters.
-- [`07_Thumbnails/`](./07_Thumbnails/) — Split-Reality thumbnail candidates and [`thumbnail-checklist.md`](./07_Thumbnails/thumbnail-checklist.md).
+## Weekly content
+- 4 standalone Shorts: ancient royal secrets (Egypt, Macedon, Rome, Persia), dramatized freely.
+- 3 serialized Shorts: the Philip II assassination arc, with Cleopatra VII as "Vespera".
+- Every description: "Dramatized story inspired by history."
 
-## Starting a New Episode
-
-1. Copy `01_Scripts/episode-template.md` to `01_Scripts/EP01_<Slug>.md` and lock your title + thumbnail concept first.
-2. Duplicate `05_Projects/Episode_Template/` to `05_Projects/DaVinci_Resolve/EP01_<Slug>/`.
-3. Stage per-chapter voiceover `.wav` files in `03_Audio/` before locking edit cuts.
-4. Export to `06_Exports/Finals/` at `-14 LUFS` and test 3 thumbnails from `07_Thumbnails/`.
+## Pipeline ($0)
+Script → Kokoro voices (locked cast) → Blender 3D sets + 2.5D character cards (cloud CPU) → edit/render → creator approves → scheduled via vidIQ, 3-day buffer.

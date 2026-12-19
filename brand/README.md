@@ -1,3 +1,3 @@
 # brand/
 
-Empty on purpose. The `about-me`, `bullseye` and `hook-machine` skills fill this folder with your own context.
+The creator's own context: `about_me/` (who, how we work, voice, competitors), locked style and voice cast, story bible, ideas table and analyses. Skills keep it up to date; locked rules carry a date.

@@ -27,7 +27,7 @@ node_modules/
 # Heavy local binaries, ML models & research downloads
 tools/models/
 tools/rhubarb/
-research/
+/research/
 
 # Heavy media & rendered audio/video assets (lightweight code/scripts repo)
 04_Assets/

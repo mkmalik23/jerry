@@ -8,15 +8,16 @@ If `brand/about_me/` is empty, run the `about-me` skill before any strategy, scr
 ## Always
 - Read `brand/about_me/` before strategy, scripts or research reports.
 - The creator's words are theirs: fix grammar, never rewrite their lines without asking.
-- Never guess. If anything is unclear, ask with option questions (best guess first).
+- Never guess. If anything is unclear, ask with clickable option questions (best guess first), never a typed list.
 - Never invent numbers or facts. Say what's missing.
 - New rules the creator locks go into the matching `brand/` file with the date.
 
 ## Which skill
 | Task | Skill |
 |---|---|
-| Save video links to my ideas table (Canva) | `research` |
-| Full analysis of one video (Canva doc, linked in the table) | `analyse` |
+| Save video links to my ideas table (`brand/ideas_table.md`) | `research` |
+| Full analysis of one video (`brand/analyses/`, linked in the table) | `analyse` |
+| Stress-test a plan or decision | `grill-me` / `grilling` |
 | Who I am, my goals, my voice | `about-me` |
 | Who my audience is, content mix | `bullseye` |
 | Analyze a channel | `channel-analysis` |
@@ -29,7 +30,7 @@ If `brand/about_me/` is empty, run the `about-me` skill before any strategy, scr
 
 ## Folders
 ```
-brand/        about_me/, hook_rubric.md, outro.txt, ideas_doc.md (filled by the skills)
+brand/        about_me/, style.md, voice_cast.*, story_bible/, ideas_table.md, analyses/, hook_rubric.md, outro.txt
 research/     downloads, frames, thumbnails/, notes (stays on your computer)
 tools/        yt.py, reel_fetch.py, thumbs.py, script_check.py
 ```
