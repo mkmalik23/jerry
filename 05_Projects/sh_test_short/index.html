@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>S001 The Wedding Feast — HyperFrames</title>
+<script src="public/lib/gsap.min.js"></script>
+<script src="public/lib/shortgl.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; font-family: Inter, "DejaVu Sans", sans-serif; }
+  .full { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tag { position: absolute; left: 70px; top: 300px; opacity: 0; padding: 14px 26px 14px 22px; border-left: 4px solid #D4AF37;
+         background: linear-gradient(90deg, rgba(13,15,18,.85), rgba(13,15,18,0)); color: #EAE3D2; font: 600 34px/1.2 Cinzel, Georgia, serif;
+         letter-spacing: .08em; text-transform: uppercase; }
+  .cap { position: absolute; left: 60px; right: 60px; bottom: 420px; opacity: 0; text-align: center; font-size: 58px; line-height: 1.2;
+         text-shadow: 0 3px 10px rgba(0,0,0,.9), 0 0 2px #000; }
+  .cap span { opacity: .55; transition: none; }
+  .cap span.on { opacity: 1; }
+  .cap.mono { color: #EAE3D2; font-style: italic; font-weight: 500; }
+  .cap.dlg { color: #fff; font-weight: 800; }
+  .cap.dlg span.on { color: #F3D77A; }
+  #end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0;
+          color: #EAE3D2; text-align: center; gap: 26px; }
+  #end .l0 { font: 700 92px/1 Cinzel, Georgia, serif; letter-spacing: .1em; color: #D4AF37; }
+  #end .l1 { font: 600 40px/1 Cinzel, Georgia, serif; letter-spacing: .14em; }
+  #end .l2 { margin-top: 40px; font: 600 42px/1 Inter, sans-serif; padding: 18px 40px; border: 2px solid #D4AF37; border-radius: 60px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="52.031" data-width="1080" data-height="1920" data-fps="30">
+  <canvas id="gl" class="clip full" width="1080" height="1920" data-start="0" data-duration="52.031" data-track-index="1"></canvas>
+    <div id="tag1" class="tag">CLEOPATRA VII · &quot;VESPERA&quot;</div>
+  <video id="hero" class="clip full" src="public/plates/hero_dolly.mp4" muted playsinline data-start="5.9" data-duration="3.0" data-track-index="0"></video>
+  <div id="tag3" class="tag">KING PHILIP II</div>
+  <div id="tag5" class="tag">ATTALUS · the bride&#x27;s uncle</div>
+  <div id="tag7" class="tag">ALEXANDER · heir of Macedon</div>
+  <div id="tag15" class="tag">PAUSANIAS · royal bodyguard</div>
+  <div id="c0" class="cap mono"><span id="w0_0">Every</span> <span id="w0_1">king</span> <span id="w0_2">dies</span> <span id="w0_3">twice.</span></div>
+  <div id="c1" class="cap mono"><span id="w1_0">Once</span> <span id="w1_1">in</span> <span id="w1_2">history...</span></div>
+  <div id="c2" class="cap mono"><span id="w2_0">and</span> <span id="w2_1">once</span> <span id="w2_2">on</span> <span id="w2_3">the</span> <span id="w2_4">night</span> <span id="w2_5">someone</span> <span id="w2_6">decides</span></div>
+  <div id="c3" class="cap mono"><span id="w3_0">it.</span></div>
+  <div id="c4" class="cap mono"><span id="w4_0">Pella,</span> <span id="w4_1">three</span> <span id="w4_2">thirty-seven</span> <span id="w4_3">B.C.</span></div>
+  <div id="c5" class="cap mono"><span id="w5_0">Philip</span> <span id="w5_1">of</span> <span id="w5_2">Macedon</span> <span id="w5_3">takes</span> <span id="w5_4">his</span> <span id="w5_5">seventh</span> <span id="w5_6">wife</span></div>
+  <div id="c6" class="cap mono"><span id="w6_0">tonight.</span> <span id="w6_1">And</span> <span id="w6_2">I</span> <span id="w6_3">know</span> <span id="w6_4">how</span> <span id="w6_5">this</span> <span id="w6_6">marriage</span></div>
+  <div id="c7" class="cap mono"><span id="w7_0">ends.</span></div>
+  <div id="c8" class="cap mono"><span id="w8_0">Her</span> <span id="w8_1">uncle,</span> <span id="w8_2">Attalus,</span></div>
+  <div id="c9" class="cap mono"><span id="w9_0">raises</span> <span id="w9_1">his</span> <span id="w9_2">cup</span> <span id="w9_3">and</span> <span id="w9_4">prays</span> <span id="w9_5">for</span> <span id="w9_6">a</span></div>
+  <div id="c10" class="cap mono"><span id="w10_0">legitimate</span> <span id="w10_1">heir.</span> <span id="w10_2">The</span> <span id="w10_3">hall</span> <span id="w10_4">goes</span> <span id="w10_5">silent.</span></div>
+  <div id="c11" class="cap dlg"><span id="w11_0">Then</span> <span id="w11_1">what</span> <span id="w11_2">am</span> <span id="w11_3">I,</span></div>
+  <div id="c12" class="cap dlg"><span id="w12_0">Attalus?</span> <span id="w12_1">A</span> <span id="w12_2">bastard?</span></div>
+  <div id="c13" class="cap dlg"><span id="w13_0">Sit</span> <span id="w13_1">down,</span> <span id="w13_2">boy!</span></div>
+  <div id="c14" class="cap dlg"><span id="w14_0">Sit</span> <span id="w14_1">down,</span> <span id="w14_2">or</span> <span id="w14_3">by</span> <span id="w14_4">Zeus,</span></div>
+  <div id="c15" class="cap dlg"><span id="w15_0">I</span> <span id="w15_1">will</span> <span id="w15_2">put</span> <span id="w15_3">you</span> <span id="w15_4">down</span> <span id="w15_5">myself!</span></div>
+  <div id="c16" class="cap mono"><span id="w16_0">The</span> <span id="w16_1">king</span> <span id="w16_2">draws</span> <span id="w16_3">his</span> <span id="w16_4">sword...</span></div>
+  <div id="c17" class="cap mono"><span id="w17_0">and</span> <span id="w17_1">falls</span> <span id="w17_2">flat</span> <span id="w17_3">between</span> <span id="w17_4">the</span> <span id="w17_5">couches.</span></div>
+  <div id="c18" class="cap dlg"><span id="w18_0">Look,</span> <span id="w18_1">Macedonians.</span> <span id="w18_2">The</span> <span id="w18_3">man</span> <span id="w18_4">who</span> <span id="w18_5">would</span> <span id="w18_6">cross</span></div>
+  <div id="c19" class="cap dlg"><span id="w19_0">into</span> <span id="w19_1">Asia</span> <span id="w19_2">cannot</span> <span id="w19_3">cross</span> <span id="w19_4">from</span> <span id="w19_5">one</span> <span id="w19_6">couch</span></div>
+  <div id="c20" class="cap dlg"><span id="w20_0">to</span> <span id="w20_1">another.</span></div>
+  <div id="c21" class="cap mono"><span id="w21_0">Everyone</span> <span id="w21_1">laughs</span> <span id="w21_2">too</span> <span id="w21_3">late.</span></div>
+  <div id="c22" class="cap mono"><span id="w22_0">But</span> <span id="w22_1">I&#x27;m</span> <span id="w22_2">watching</span> <span id="w22_3">the</span> <span id="w22_4">one</span> <span id="w22_5">guard</span> <span id="w22_6">who</span></div>
+  <div id="c23" class="cap mono"><span id="w23_0">doesn&#x27;t</span> <span id="w23_1">laugh</span> <span id="w23_2">at</span> <span id="w23_3">all.</span></div>
+  <div id="c24" class="cap mono"><span id="w24_0">His</span> <span id="w24_1">name</span> <span id="w24_2">is</span> <span id="w24_3">Pausanias.</span></div>
+  <div id="c25" class="cap mono"><span id="w25_0">Within</span> <span id="w25_1">a</span> <span id="w25_2">year,</span></div>
+  <div id="c26" class="cap mono"><span id="w26_0">he</span> <span id="w26_1">will</span> <span id="w26_2">kill</span> <span id="w26_3">this</span> <span id="w26_4">king.</span></div>
+  <div id="c27" class="cap mono"><span id="w27_0">Unless</span> <span id="w27_1">I</span> <span id="w27_2">stop</span> <span id="w27_3">him...</span></div>
+  <div id="c28" class="cap mono"><span id="w28_0">or</span> <span id="w28_1">help</span> <span id="w28_2">him.</span></div>
+  <div id="end"><div class="l0">SECRETIVE HISTORY</div><div class="l1">PART 1 · THE WEDDING FEAST</div><div class="l2">Follow for Part 2</div></div>
+  <audio id="mix" class="clip" src="public/audio/mix.wav" data-start="0" data-duration="52.031" data-volume="1" data-track-index="3"></audio>
+  <div id="tex" style="display:none"></div>
+</div>
+<script>
+  const DATA = {"fps": 30, "width": 1080, "height": 1920, "total": 52.031, "shots": [{"t0": 0.0, "dur": 2.9, "plate": "p3_goblet_macro", "a": {"vx": 0.5, "vy": 0.55, "lz": 0.05, "roll": 0, "px": 0, "py": 0, "pz": 0}, "b": {"vx": 0.5, "vy": 0.55, "lz": 0.32, "roll": 0, "px": 0, "py": 0, "pz": 0.25}, "sprites": [], "tag": null, "shake": 0, "dref": 0.8, "video": null}, {"t0": 2.9, "dur": 3.0, "plate": "p7_aisle_back", "a": {"vx": 0.48, "vy": 0.5, "lz": 0.05, "roll": 0, "px": 0, "py": 0, "pz": 0}, "b": {"vx": 0.5, "vy": 0.5, "lz": 0.16, "roll": 0, "px": 0.02, "py": 0, "pz": 0.2}, "sprites": [{"char": "vespera", "x": 0.62, "y": 0.66, "d": 0.9, "size": 0.5, "rot": 0, "dx": 0, "dy": 0}], "tag": "CLEOPATRA VII \u00b7 \"VESPERA\"", "shake": 0, "dref": 0.85, "video": null}, {"t0": 5.9, "dur": 3.0, "plate": null, "a": null, "b": null, "sprites": [], "tag": null, "shake": 0, "dref": 0.5, "video": "plates/hero_dolly.mp4"}, {"t0": 8.9, "dur": 2.4, "plate": "p6_dais", "a": {"vx": 0.5, "vy": 0.5, "lz": 0.0, "roll": 0, "px": 0, "py": 0, "pz": 0}, "b": {"vx": 0.5, "vy": 0.5, "lz": 0.14, "roll": 0, "px": 0, "py": 0, "pz": 0.25}, "sprites": [{"char": "philip", "x": 0.5, "y": 0.58, "d": 0.6, "size": 0.3, "rot": 0, "dx": 0, "dy": 0}], "tag": "KING PHILIP II", "shake": 0, "dref": 0.6, "video": null}, {"t0": 11.3, "dur": 2.2, "plate": "p2_table_medium", "a": {"vx": 0.55, "vy": 0.5, "lz": 0.1, "roll": 0, "px": 0, "py": 0, "pz": 0}, "b": {"vx": 0.5, "vy": 0.5, "lz": 0.2, "roll": 0, "px": -0.02, "py": 0, "pz": 0.2}, "sprites": [{"char": "vespera", "x": 0.3, "y": 0.62, "d": 0.9, "size": 0.42, "rot": 0, "dx": 0, "dy": 0}], "tag": null, "shake": 0, "dref": 0.85, "video": null}, {"t0": 13.5, "dur": 3.1, "plate": "p2_table_medium", "a": {"vx": 0.5, "vy": 0.52, "lz": 0.0, "roll": 0, "px": 0, "py": 0, "pz": 0}, "b": {"vx": 0.5, "vy": 0.52, "lz": 0.22, "roll": 0, "px": 0, "py": 0, "pz": 0.25}, "sprites": [{"char": "attalus", "x": 0.55, "y": 0.6, "d": 0.7, "size": 0.34, "rot": 0, "dx": 0, "dy": -0.02}], "tag": "ATTALUS \u00b7 the bride's uncle", "shake": 0, "dref": 0.7, "video": null}, {"t0": 16.6, "dur": 3.4, "plate": "p1_hall_wide", "a": {"vx": 0.5, "vy": 0.5, "lz": 0.0, "roll": 0, "px": 0, "py": 0, "pz": 0}, "b": {"vx": 0.5, "vy": 0.5, "lz": 0.12, "roll": 0, "px": 0, "py": 0, "pz": 0.25}, "sprites": [], "tag": null, "shake": 0, "dref": 0.4, "video": null}, {"t0": 20.0, "dur": 2.85, "plate": "p4_couches_low", "a": {"vx": 0.5, "vy": 0.5, "lz": 0.08, "roll": 0, "px": 0, "py": 0, "pz": 0}, "b": {"vx": 0.5, "vy": 0.5, "lz": 0.2, "roll": 0, "px": 0, "py": 0, "pz": 0.25}, "sprites": [{"char": "alexander", "x": 0.5, "y": 0.6, "d": 0.85, "size": 0.44, "rot": 0, "dx": 0, "dy": 0}], "tag": "ALEXANDER \u00b7 heir of Macedon", "shake": 0, "dref": 0.85, "video": null}, {"t0": 22.85, "dur": 2.45, "plate": "p6_dais", "a": {"vx": 0.5, "vy": 0.5, "lz": 0.15, "roll": 0, "px": 0, "py": 0, "pz": 0}, "b": {"vx": 0.5, "vy": 0.5, "lz": 0.4, "roll": 0, "px": 0, "py": 0, "pz": 0.25}, "sprites": [{"char": "philip", "x": 0.5, "y": 0.6, "d": 0.7, "size": 0.42, "rot": 0, "dx": 0, "dy": 0}], "tag": null, "shake": 0.004, "dref": 0.7, "video": null}, {"t0": 25.3, "dur": 2.4, "plate": "p4_couches_low", "a": {"vx": 0.45, "vy": 0.5, "lz": 0.2, "roll": 0, "px": 0, "py": 0, "pz": 0}, "b": {"vx": 0.5, "vy": 0.5, "lz": 0.12, "roll": 0, "px": 0.02, "py": 0, "pz": 0}, "sprites": [{"char": "alexander", "x": 0.42, "y": 0.62, "d": 0.85, "size": 0.38, "rot": 0, "dx": 0, "dy": 0}], "tag": null, "shake": 0, "dref": 0.85, "video": null}, {"t0": 27.7, "dur": 2.0, "plate": "p4_couches_low", "a": {"vx": 0.5, "vy": 0.45, "lz": 0.1, "roll": 0, "px": 0, "py": 0, "pz": 0}, "b": {"vx": 0.5, "vy": 0.45, "lz": 0.5, "roll": 0, "px": 0, "py": 0, "pz": 0.25}, "sprites": [], "tag": null, "shake": 0.008, "dref": 0.6, "video": null}, {"t0": 29.7, "dur": 1.95, "plate": "p1_hall_wide", "a": {"vx": 0.5, "vy": 0.5, "lz": 0.15, "roll": 0, "px": 0, "py": 0, "pz": 0}, "b": {"vx": 0.5, "vy": 0.5, "lz": 0.05, "roll": 0, "px": 0, "py": 0, "pz": 0}, "sprites": [], "tag": null, "shake": 0, "dref": 0.4, "video": null}, {"t0": 31.65, "dur": 3.05, "plate": "p7_aisle_back", "a": {"vx": 0.5, "vy": 0.5, "lz": 0.05, "roll": 0, "px": 0, "py": 0, "pz": 0}, "b": {"vx": 0.5, "vy": 0.5, "lz": 0.2, "roll": 0, "px": 0, "py": 0, "pz": 0.25}, "sprites": [{"char": "alexander", "x": 0.55, "y": 0.64, "d": 0.9, "size": 0.48, "rot": 0, "dx": 0, "dy": 0}], "tag": null, "shake": 0, "dref": 0.9, "video": null}, {"t0": 34.7, "dur": 3.15, "plate": "p4_couches_low", "a": {"vx": 0.5, "vy": 0.5, "lz": 0.2, "roll": 0, "px": 0, "py": 0, "pz": 0}, "b": {"vx": 0.5, "vy": 0.5, "lz": 0.45, "roll": 0, "px": 0, "py": 0, "pz": 0.25}, "sprites": [{"char": "philip", "x": 0.48, "y": 0.78, "d": 0.7, "size": 0.22, "rot": 78, "dx": 0, "dy": 0}], "tag": null, "shake": 0, "dref": 0.6, "video": null}, {"t0": 37.85, "dur": 2.45, "plate": "p1_hall_wide", "a": {"vx": 0.5, "vy": 0.5, "lz": 0.2, "roll": 0, "px": 0, "py": 0, "pz": 0}, "b": {"vx": 0.5, "vy": 0.5, "lz": 0.04, "roll": 0, "px": 0, "py": 0, "pz": 0}, "sprites": [], "tag": null, "shake": 0, "dref": 0.4, "video": null}, {"t0": 40.3, "dur": 2.4, "plate": "p5_doorway_guard", "a": {"vx": 0.5, "vy": 0.5, "lz": 0.0, "roll": 0, "px": 0, "py": 0, "pz": 0}, "b": {"vx": 0.5, "vy": 0.5, "lz": 0.1, "roll": 0, "px": 0, "py": 0, "pz": 0.25}, "sprites": [{"char": "pausanias", "x": 0.62, "y": 0.6, "d": 0.6, "size": 0.3, "rot": 0, "dx": 0, "dy": 0}], "tag": "PAUSANIAS \u00b7 royal bodyguard", "shake": 0, "dref": 0.6, "video": null}, {"t0": 42.7, "dur": 3.0, "plate": "p5_doorway_guard", "a": {"vx": 0.6, "vy": 0.52, "lz": 0.25, "roll": 0, "px": 0, "py": 0, "pz": 0}, "b": {"vx": 0.6, "vy": 0.52, "lz": 0.55, "roll": 0, "px": 0, "py": 0, "pz": 0.25}, "sprites": [{"char": "pausanias", "x": 0.62, "y": 0.6, "d": 0.6, "size": 0.3, "rot": 0, "dx": 0, "dy": 0}], "tag": null, "shake": 0, "dref": 0.6, "video": null}, {"t0": 45.7, "dur": 3.331, "plate": "p7_aisle_back", "a": {"vx": 0.5, "vy": 0.5, "lz": 0.1, "roll": 0, "px": 0, "py": 0, "pz": 0}, "b": {"vx": 0.5, "vy": 0.5, "lz": 0.3, "roll": 0, "px": 0, "py": 0, "pz": 0.25}, "sprites": [{"char": "vespera", "x": 0.55, "y": 0.64, "d": 0.9, "size": 0.52, "rot": 0, "dx": 0, "dy": 0}], "tag": null, "shake": 0, "dref": 0.9, "video": null}], "endCard": {"t0": 49.031, "dur": 3.0, "plate": "p6_dais", "lines": ["SECRETIVE HISTORY", "PART 1 \u00b7 THE WEDDING FEAST", "Follow for Part 2"]}, "captions": [{"s": 0.6, "e": 1.981, "mode": "monologue", "speaker": "CLEOPATRA VII (VESPERA)", "words": [{"w": "Every", "s": 0.6, "e": 0.972}, {"w": "king", "s": 0.972, "e": 1.29}, {"w": "dies", "s": 1.29, "e": 1.609}, {"w": "twice.", "s": 1.609, "e": 1.981}]}, {"s": 1.981, "e": 2.99, "mode": "monologue", "speaker": "CLEOPATRA VII (VESPERA)", "words": [{"w": "Once", "s": 1.981, "e": 2.299}, {"w": "in", "s": 2.299, "e": 2.512}, {"w": "history...", "s": 2.512, "e": 2.99}]}, {"s": 2.99, "e": 5.38, "mode": "monologue", "speaker": "CLEOPATRA VII (VESPERA)", "words": [{"w": "and", "s": 2.99, "e": 3.255}, {"w": "once", "s": 3.255, "e": 3.574}, {"w": "on", "s": 3.574, "e": 3.786}, {"w": "the", "s": 3.786, "e": 4.052}, {"w": "night", "s": 4.052, "e": 4.424}, {"w": "someone", "s": 4.424, "e": 4.902}, {"w": "decides", "s": 4.902, "e": 5.38}]}, {"s": 5.38, "e": 5.592, "mode": "monologue", "speaker": "CLEOPATRA VII (VESPERA)", "words": [{"w": "it.", "s": 5.38, "e": 5.592}]}, {"s": 5.942, "e": 7.695, "mode": "monologue", "speaker": "CLEOPATRA VII (VESPERA)", "words": [{"w": "Pella,", "s": 5.942, "e": 6.338}, {"w": "three", "s": 6.338, "e": 6.734}, {"w": "thirty-seven", "s": 6.734, "e": 7.469}, {"w": "B.C.", "s": 7.469, "e": 7.695}]}, {"s": 7.695, "e": 10.41, "mode": "monologue", "speaker": "CLEOPATRA VII (VESPERA)", "words": [{"w": "Philip", "s": 7.695, "e": 8.148}, {"w": "of", "s": 8.148, "e": 8.374}, {"w": "Macedon", "s": 8.374, "e": 8.883}, {"w": "takes", "s": 8.883, "e": 9.279}, {"w": "his", "s": 9.279, "e": 9.562}, {"w": "seventh", "s": 9.562, "e": 10.071}, {"w": "wife", "s": 10.071, "e": 10.41}]}, {"s": 10.41, "e": 12.899, "mode": "monologue", "speaker": "CLEOPATRA VII (VESPERA)", "words": [{"w": "tonight.", "s": 10.41, "e": 10.919}, {"w": "And", "s": 10.919, "e": 11.202}, {"w": "I", "s": 11.202, "e": 11.372}, {"w": "know", "s": 11.372, "e": 11.711}, {"w": "how", "s": 11.711, "e": 11.994}, {"w": "this", "s": 11.994, "e": 12.333}, {"w": "marriage", "s": 12.333, "e": 12.899}]}, {"s": 12.899, "e": 13.238, "mode": "monologue", "speaker": "CLEOPATRA VII (VESPERA)", "words": [{"w": "ends.", "s": 12.899, "e": 13.238}]}, {"s": 13.588, "e": 14.726, "mode": "monologue", "speaker": "CLEOPATRA VII (VESPERA)", "words": [{"w": "Her", "s": 13.588, "e": 13.859}, {"w": "uncle,", "s": 13.859, "e": 14.238}, {"w": "Attalus,", "s": 14.238, "e": 14.726}]}, {"s": 14.726, "e": 16.784, "mode": "monologue", "speaker": "CLEOPATRA VII (VESPERA)", "words": [{"w": "raises", "s": 14.726, "e": 15.159}, {"w": "his", "s": 15.159, "e": 15.43}, {"w": "cup", "s": 15.43, "e": 15.701}, {"w": "and", "s": 15.701, "e": 15.971}, {"w": "prays", "s": 15.971, "e": 16.351}, {"w": "for", "s": 16.351, "e": 16.621}, {"w": "a", "s": 16.621, "e": 16.784}]}, {"s": 16.784, "e": 19.113, "mode": "monologue", "speaker": "CLEOPATRA VII (VESPERA)", "words": [{"w": "legitimate", "s": 16.784, "e": 17.434}, {"w": "heir.", "s": 17.434, "e": 17.759}, {"w": "The", "s": 17.759, "e": 18.03}, {"w": "hall", "s": 18.03, "e": 18.355}, {"w": "goes", "s": 18.355, "e": 18.68}, {"w": "silent.", "s": 18.68, "e": 19.113}]}, {"s": 20.063, "e": 21.299, "mode": "dialogue", "speaker": "PRINCE / KING ALEXANDER", "words": [{"w": "Then", "s": 20.063, "e": 20.453}, {"w": "what", "s": 20.453, "e": 20.844}, {"w": "am", "s": 20.844, "e": 21.104}, {"w": "I,", "s": 21.104, "e": 21.299}]}, {"s": 21.299, "e": 22.666, "mode": "dialogue", "speaker": "PRINCE / KING ALEXANDER", "words": [{"w": "Attalus?", "s": 21.299, "e": 21.885}, {"w": "A", "s": 21.885, "e": 22.08}, {"w": "bastard?", "s": 22.08, "e": 22.666}]}, {"s": 22.916, "e": 23.778, "mode": "dialogue", "speaker": "KING PHILIP II", "words": [{"w": "Sit", "s": 22.916, "e": 23.186}, {"w": "down,", "s": 23.186, "e": 23.509}, {"w": "boy!", "s": 23.509, "e": 23.778}]}, {"s": 23.778, "e": 25.126, "mode": "dialogue", "speaker": "KING PHILIP II", "words": [{"w": "Sit", "s": 23.778, "e": 24.048}, {"w": "down,", "s": 24.048, "e": 24.371}, {"w": "or", "s": 24.371, "e": 24.587}, {"w": "by", "s": 24.587, "e": 24.803}, {"w": "Zeus,", "s": 24.803, "e": 25.126}]}, {"s": 25.126, "e": 26.905, "mode": "dialogue", "speaker": "KING PHILIP II", "words": [{"w": "I", "s": 25.126, "e": 25.288}, {"w": "will", "s": 25.288, "e": 25.611}, {"w": "put", "s": 25.611, "e": 25.881}, {"w": "you", "s": 25.881, "e": 26.15}, {"w": "down", "s": 26.15, "e": 26.474}, {"w": "myself!", "s": 26.474, "e": 26.905}]}, {"s": 27.755, "e": 29.26, "mode": "monologue", "speaker": "CLEOPATRA VII (VESPERA)", "words": [{"w": "The", "s": 27.755, "e": 28.006}, {"w": "king", "s": 28.006, "e": 28.307}, {"w": "draws", "s": 28.307, "e": 28.658}, {"w": "his", "s": 28.658, "e": 28.909}, {"w": "sword...", "s": 28.909, "e": 29.26}]}, {"s": 29.26, "e": 31.318, "mode": "monologue", "speaker": "CLEOPATRA VII (VESPERA)", "words": [{"w": "and", "s": 29.26, "e": 29.511}, {"w": "falls", "s": 29.511, "e": 29.863}, {"w": "flat", "s": 29.863, "e": 30.164}, {"w": "between", "s": 30.164, "e": 30.615}, {"w": "the", "s": 30.615, "e": 30.866}, {"w": "couches.", "s": 30.866, "e": 31.318}]}, {"s": 31.668, "e": 34.383, "mode": "dialogue", "speaker": "PRINCE / KING ALEXANDER", "words": [{"w": "Look,", "s": 31.668, "e": 32.007}, {"w": "Macedonians.", "s": 32.007, "e": 32.743}, {"w": "The", "s": 32.743, "e": 33.025}, {"w": "man", "s": 33.025, "e": 33.308}, {"w": "who", "s": 33.308, "e": 33.591}, {"w": "would", "s": 33.591, "e": 33.987}, {"w": "cross", "s": 33.987, "e": 34.383}]}, {"s": 34.383, "e": 36.928, "mode": "dialogue", "speaker": "PRINCE / KING ALEXANDER", "words": [{"w": "into", "s": 34.383, "e": 34.722}, {"w": "Asia", "s": 34.722, "e": 35.061}, {"w": "cannot", "s": 35.061, "e": 35.514}, {"w": "cross", "s": 35.514, "e": 35.91}, {"w": "from", "s": 35.91, "e": 36.249}, {"w": "one", "s": 36.249, "e": 36.532}, {"w": "couch", "s": 36.532, "e": 36.928}]}, {"s": 36.928, "e": 37.663, "mode": "dialogue", "speaker": "PRINCE / KING ALEXANDER", "words": [{"w": "to", "s": 36.928, "e": 37.154}, {"w": "another.", "s": 37.154, "e": 37.663}]}, {"s": 37.913, "e": 39.289, "mode": "monologue", "speaker": "CLEOPATRA VII (VESPERA)", "words": [{"w": "Everyone", "s": 37.913, "e": 38.387}, {"w": "laughs", "s": 38.387, "e": 38.767}, {"w": "too", "s": 38.767, "e": 39.004}, {"w": "late.", "s": 39.004, "e": 39.289}]}, {"s": 39.289, "e": 41.234, "mode": "monologue", "speaker": "CLEOPATRA VII (VESPERA)", "words": [{"w": "But", "s": 39.289, "e": 39.526}, {"w": "I'm", "s": 39.526, "e": 39.716}, {"w": "watching", "s": 39.716, "e": 40.19}, {"w": "the", "s": 40.19, "e": 40.427}, {"w": "one", "s": 40.427, "e": 40.664}, {"w": "guard", "s": 40.664, "e": 40.996}, {"w": "who", "s": 40.996, "e": 41.234}]}, {"s": 41.234, "e": 42.372, "mode": "monologue", "speaker": "CLEOPATRA VII (VESPERA)", "words": [{"w": "doesn't", "s": 41.234, "e": 41.613}, {"w": "laugh", "s": 41.613, "e": 41.945}, {"w": "at", "s": 41.945, "e": 42.135}, {"w": "all.", "s": 42.135, "e": 42.372}]}, {"s": 42.721, "e": 44.108, "mode": "monologue", "speaker": "CLEOPATRA VII (VESPERA)", "words": [{"w": "His", "s": 42.721, "e": 42.988}, {"w": "name", "s": 42.988, "e": 43.308}, {"w": "is", "s": 43.308, "e": 43.521}, {"w": "Pausanias.", "s": 43.521, "e": 44.108}]}, {"s": 44.108, "e": 45.014, "mode": "monologue", "speaker": "CLEOPATRA VII (VESPERA)", "words": [{"w": "Within", "s": 44.108, "e": 44.534}, {"w": "a", "s": 44.534, "e": 44.694}, {"w": "year,", "s": 44.694, "e": 45.014}]}, {"s": 45.014, "e": 46.508, "mode": "monologue", "speaker": "CLEOPATRA VII (VESPERA)", "words": [{"w": "he", "s": 45.014, "e": 45.228}, {"w": "will", "s": 45.228, "e": 45.548}, {"w": "kill", "s": 45.548, "e": 45.868}, {"w": "this", "s": 45.868, "e": 46.188}, {"w": "king.", "s": 46.188, "e": 46.508}]}, {"s": 46.508, "e": 47.681, "mode": "monologue", "speaker": "CLEOPATRA VII (VESPERA)", "words": [{"w": "Unless", "s": 46.508, "e": 46.934}, {"w": "I", "s": 46.934, "e": 47.094}, {"w": "stop", "s": 47.094, "e": 47.414}, {"w": "him...", "s": 47.414, "e": 47.681}]}, {"s": 47.681, "e": 48.481, "mode": "monologue", "speaker": "CLEOPATRA VII (VESPERA)", "words": [{"w": "or", "s": 47.681, "e": 47.894}, {"w": "help", "s": 47.894, "e": 48.214}, {"w": "him.", "s": 48.214, "e": 48.481}]}], "audio": "audio/mix.wav"};
+  const tl = gsap.timeline({ paused: true });
+  const keys = ShortGL.imageKeys(DATA), imgs = {};
+  keys.forEach(k => { const i = new Image(); i.src = 'public/' + k + '.png'; imgs[k] = i; document.getElementById('tex').appendChild(i); });
+  Promise.all(keys.map(k => imgs[k].decode())).then(() => {
+    const r = ShortGL(document.getElementById('gl'), DATA, imgs);
+    const proxy = { t: 0 };
+    tl.to(proxy, { t: 52.031, duration: 52.031, ease: 'none', onUpdate: () => r.render(proxy.t) }, 0);
+        tl.fromTo("#tag1",{opacity:0,x:-30},{opacity:1,x:0,duration:0.35,ease:"power2.out"},3.15);tl.to("#tag1",{opacity:0,duration:0.3},5.0);
+    tl.fromTo("#tag3",{opacity:0,x:-30},{opacity:1,x:0,duration:0.35,ease:"power2.out"},9.15);tl.to("#tag3",{opacity:0,duration:0.3},11.0);
+    tl.fromTo("#tag5",{opacity:0,x:-30},{opacity:1,x:0,duration:0.35,ease:"power2.out"},13.75);tl.to("#tag5",{opacity:0,duration:0.3},15.6);
+    tl.fromTo("#tag7",{opacity:0,x:-30},{opacity:1,x:0,duration:0.35,ease:"power2.out"},20.25);tl.to("#tag7",{opacity:0,duration:0.3},22.099999999999998);
+    tl.fromTo("#tag15",{opacity:0,x:-30},{opacity:1,x:0,duration:0.35,ease:"power2.out"},40.55);tl.to("#tag15",{opacity:0,duration:0.3},42.4);
+    tl.set("#c0",{opacity:1},0.6);tl.set("#c0",{opacity:0},2.031);
+    tl.set("#w0_0",{className:"on"},0.6);
+    tl.set("#w0_1",{className:"on"},0.972);
+    tl.set("#w0_2",{className:"on"},1.29);
+    tl.set("#w0_3",{className:"on"},1.609);
+    tl.set("#c1",{opacity:1},1.981);tl.set("#c1",{opacity:0},3.04);
+    tl.set("#w1_0",{className:"on"},1.981);
+    tl.set("#w1_1",{className:"on"},2.299);
+    tl.set("#w1_2",{className:"on"},2.512);
+    tl.set("#c2",{opacity:1},2.99);tl.set("#c2",{opacity:0},5.43);
+    tl.set("#w2_0",{className:"on"},2.99);
+    tl.set("#w2_1",{className:"on"},3.255);
+    tl.set("#w2_2",{className:"on"},3.574);
+    tl.set("#w2_3",{className:"on"},3.786);
+    tl.set("#w2_4",{className:"on"},4.052);
+    tl.set("#w2_5",{className:"on"},4.424);
+    tl.set("#w2_6",{className:"on"},4.902);
+    tl.set("#c3",{opacity:1},5.38);tl.set("#c3",{opacity:0},5.6419999999999995);
+    tl.set("#w3_0",{className:"on"},5.38);
+    tl.set("#c4",{opacity:1},5.942);tl.set("#c4",{opacity:0},7.745);
+    tl.set("#w4_0",{className:"on"},5.942);
+    tl.set("#w4_1",{className:"on"},6.338);
+    tl.set("#w4_2",{className:"on"},6.734);
+    tl.set("#w4_3",{className:"on"},7.469);
+    tl.set("#c5",{opacity:1},7.695);tl.set("#c5",{opacity:0},10.46);
+    tl.set("#w5_0",{className:"on"},7.695);
+    tl.set("#w5_1",{className:"on"},8.148);
+    tl.set("#w5_2",{className:"on"},8.374);
+    tl.set("#w5_3",{className:"on"},8.883);
+    tl.set("#w5_4",{className:"on"},9.279);
+    tl.set("#w5_5",{className:"on"},9.562);
+    tl.set("#w5_6",{className:"on"},10.071);
+    tl.set("#c6",{opacity:1},10.41);tl.set("#c6",{opacity:0},12.949);
+    tl.set("#w6_0",{className:"on"},10.41);
+    tl.set("#w6_1",{className:"on"},10.919);
+    tl.set("#w6_2",{className:"on"},11.202);
+    tl.set("#w6_3",{className:"on"},11.372);
+    tl.set("#w6_4",{className:"on"},11.711);
+    tl.set("#w6_5",{className:"on"},11.994);
+    tl.set("#w6_6",{className:"on"},12.333);
+    tl.set("#c7",{opacity:1},12.899);tl.set("#c7",{opacity:0},13.288);
+    tl.set("#w7_0",{className:"on"},12.899);
+    tl.set("#c8",{opacity:1},13.588);tl.set("#c8",{opacity:0},14.776000000000002);
+    tl.set("#w8_0",{className:"on"},13.588);
+    tl.set("#w8_1",{className:"on"},13.859);
+    tl.set("#w8_2",{className:"on"},14.238);
+    tl.set("#c9",{opacity:1},14.726);tl.set("#c9",{opacity:0},16.834);
+    tl.set("#w9_0",{className:"on"},14.726);
+    tl.set("#w9_1",{className:"on"},15.159);
+    tl.set("#w9_2",{className:"on"},15.43);
+    tl.set("#w9_3",{className:"on"},15.701);
+    tl.set("#w9_4",{className:"on"},15.971);
+    tl.set("#w9_5",{className:"on"},16.351);
+    tl.set("#w9_6",{className:"on"},16.621);
+    tl.set("#c10",{opacity:1},16.784);tl.set("#c10",{opacity:0},19.163);
+    tl.set("#w10_0",{className:"on"},16.784);
+    tl.set("#w10_1",{className:"on"},17.434);
+    tl.set("#w10_2",{className:"on"},17.759);
+    tl.set("#w10_3",{className:"on"},18.03);
+    tl.set("#w10_4",{className:"on"},18.355);
+    tl.set("#w10_5",{className:"on"},18.68);
+    tl.set("#c11",{opacity:1},20.063);tl.set("#c11",{opacity:0},21.349);
+    tl.set("#w11_0",{className:"on"},20.063);
+    tl.set("#w11_1",{className:"on"},20.453);
+    tl.set("#w11_2",{className:"on"},20.844);
+    tl.set("#w11_3",{className:"on"},21.104);
+    tl.set("#c12",{opacity:1},21.299);tl.set("#c12",{opacity:0},22.716);
+    tl.set("#w12_0",{className:"on"},21.299);
+    tl.set("#w12_1",{className:"on"},21.885);
+    tl.set("#w12_2",{className:"on"},22.08);
+    tl.set("#c13",{opacity:1},22.916);tl.set("#c13",{opacity:0},23.828);
+    tl.set("#w13_0",{className:"on"},22.916);
+    tl.set("#w13_1",{className:"on"},23.186);
+    tl.set("#w13_2",{className:"on"},23.509);
+    tl.set("#c14",{opacity:1},23.778);tl.set("#c14",{opacity:0},25.176000000000002);
+    tl.set("#w14_0",{className:"on"},23.778);
+    tl.set("#w14_1",{className:"on"},24.048);
+    tl.set("#w14_2",{className:"on"},24.371);
+    tl.set("#w14_3",{className:"on"},24.587);
+    tl.set("#w14_4",{className:"on"},24.803);
+    tl.set("#c15",{opacity:1},25.126);tl.set("#c15",{opacity:0},26.955000000000002);
+    tl.set("#w15_0",{className:"on"},25.126);
+    tl.set("#w15_1",{className:"on"},25.288);
+    tl.set("#w15_2",{className:"on"},25.611);
+    tl.set("#w15_3",{className:"on"},25.881);
+    tl.set("#w15_4",{className:"on"},26.15);
+    tl.set("#w15_5",{className:"on"},26.474);
+    tl.set("#c16",{opacity:1},27.755);tl.set("#c16",{opacity:0},29.310000000000002);
+    tl.set("#w16_0",{className:"on"},27.755);
+    tl.set("#w16_1",{className:"on"},28.006);
+    tl.set("#w16_2",{className:"on"},28.307);
+    tl.set("#w16_3",{className:"on"},28.658);
+    tl.set("#w16_4",{className:"on"},28.909);
+    tl.set("#c17",{opacity:1},29.26);tl.set("#c17",{opacity:0},31.368000000000002);
+    tl.set("#w17_0",{className:"on"},29.26);
+    tl.set("#w17_1",{className:"on"},29.511);
+    tl.set("#w17_2",{className:"on"},29.863);
+    tl.set("#w17_3",{className:"on"},30.164);
+    tl.set("#w17_4",{className:"on"},30.615);
+    tl.set("#w17_5",{className:"on"},30.866);
+    tl.set("#c18",{opacity:1},31.668);tl.set("#c18",{opacity:0},34.433);
+    tl.set("#w18_0",{className:"on"},31.668);
+    tl.set("#w18_1",{className:"on"},32.007);
+    tl.set("#w18_2",{className:"on"},32.743);
+    tl.set("#w18_3",{className:"on"},33.025);
+    tl.set("#w18_4",{className:"on"},33.308);
+    tl.set("#w18_5",{className:"on"},33.591);
+    tl.set("#w18_6",{className:"on"},33.987);
+    tl.set("#c19",{opacity:1},34.383);tl.set("#c19",{opacity:0},36.977999999999994);
+    tl.set("#w19_0",{className:"on"},34.383);
+    tl.set("#w19_1",{className:"on"},34.722);
+    tl.set("#w19_2",{className:"on"},35.061);
+    tl.set("#w19_3",{className:"on"},35.514);
+    tl.set("#w19_4",{className:"on"},35.91);
+    tl.set("#w19_5",{className:"on"},36.249);
+    tl.set("#w19_6",{className:"on"},36.532);
+    tl.set("#c20",{opacity:1},36.928);tl.set("#c20",{opacity:0},37.712999999999994);
+    tl.set("#w20_0",{className:"on"},36.928);
+    tl.set("#w20_1",{className:"on"},37.154);
+    tl.set("#c21",{opacity:1},37.913);tl.set("#c21",{opacity:0},39.339);
+    tl.set("#w21_0",{className:"on"},37.913);
+    tl.set("#w21_1",{className:"on"},38.387);
+    tl.set("#w21_2",{className:"on"},38.767);
+    tl.set("#w21_3",{className:"on"},39.004);
+    tl.set("#c22",{opacity:1},39.289);tl.set("#c22",{opacity:0},41.284);
+    tl.set("#w22_0",{className:"on"},39.289);
+    tl.set("#w22_1",{className:"on"},39.526);
+    tl.set("#w22_2",{className:"on"},39.716);
+    tl.set("#w22_3",{className:"on"},40.19);
+    tl.set("#w22_4",{className:"on"},40.427);
+    tl.set("#w22_5",{className:"on"},40.664);
+    tl.set("#w22_6",{className:"on"},40.996);
+    tl.set("#c23",{opacity:1},41.234);tl.set("#c23",{opacity:0},42.422);
+    tl.set("#w23_0",{className:"on"},41.234);
+    tl.set("#w23_1",{className:"on"},41.613);
+    tl.set("#w23_2",{className:"on"},41.945);
+    tl.set("#w23_3",{className:"on"},42.135);
+    tl.set("#c24",{opacity:1},42.721);tl.set("#c24",{opacity:0},44.157999999999994);
+    tl.set("#w24_0",{className:"on"},42.721);
+    tl.set("#w24_1",{className:"on"},42.988);
+    tl.set("#w24_2",{className:"on"},43.308);
+    tl.set("#w24_3",{className:"on"},43.521);
+    tl.set("#c25",{opacity:1},44.108);tl.set("#c25",{opacity:0},45.064);
+    tl.set("#w25_0",{className:"on"},44.108);
+    tl.set("#w25_1",{className:"on"},44.534);
+    tl.set("#w25_2",{className:"on"},44.694);
+    tl.set("#c26",{opacity:1},45.014);tl.set("#c26",{opacity:0},46.558);
+    tl.set("#w26_0",{className:"on"},45.014);
+    tl.set("#w26_1",{className:"on"},45.228);
+    tl.set("#w26_2",{className:"on"},45.548);
+    tl.set("#w26_3",{className:"on"},45.868);
+    tl.set("#w26_4",{className:"on"},46.188);
+    tl.set("#c27",{opacity:1},46.508);tl.set("#c27",{opacity:0},47.730999999999995);
+    tl.set("#w27_0",{className:"on"},46.508);
+    tl.set("#w27_1",{className:"on"},46.934);
+    tl.set("#w27_2",{className:"on"},47.094);
+    tl.set("#w27_3",{className:"on"},47.414);
+    tl.set("#c28",{opacity:1},47.681);tl.set("#c28",{opacity:0},48.531);
+    tl.set("#w28_0",{className:"on"},47.681);
+    tl.set("#w28_1",{className:"on"},47.894);
+    tl.set("#w28_2",{className:"on"},48.214);
+    tl.fromTo("#end",{opacity:0,scale:1.06},{opacity:1,scale:1,duration:0.6,ease:"power3.out"},49.031);
+    r.render(0);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  });
+</script>
+</body>
+</html>

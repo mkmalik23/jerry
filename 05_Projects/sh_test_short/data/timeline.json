@@ -1,0 +1,96 @@
+{
+ "lines": [
+  {
+   "id": "L01",
+   "cast": "cleopatra",
+   "mode": "monologue",
+   "text": "Every king dies twice. Once in history... and once on the night someone decides it.",
+   "speaker": "CLEOPATRA VII (VESPERA)",
+   "file": "audio/L01.wav",
+   "start": 0.6,
+   "dur": 4.992
+  },
+  {
+   "id": "L02",
+   "cast": "cleopatra",
+   "mode": "monologue",
+   "text": "Pella, three thirty-seven B.C. Philip of Macedon takes his seventh wife tonight. And I know how this marriage ends.",
+   "speaker": "CLEOPATRA VII (VESPERA)",
+   "file": "audio/L02.wav",
+   "start": 5.942,
+   "dur": 7.296
+  },
+  {
+   "id": "L03",
+   "cast": "cleopatra",
+   "mode": "monologue",
+   "text": "Her uncle, Attalus, raises his cup and prays for a legitimate heir. The hall goes silent.",
+   "speaker": "CLEOPATRA VII (VESPERA)",
+   "file": "audio/L03.wav",
+   "start": 13.588,
+   "dur": 5.525
+  },
+  {
+   "id": "L04",
+   "cast": "alexander",
+   "mode": "dialogue",
+   "text": "Then what am I, Attalus? A bastard?",
+   "speaker": "PRINCE / KING ALEXANDER",
+   "file": "audio/L04.wav",
+   "start": 20.063,
+   "dur": 2.603
+  },
+  {
+   "id": "L05",
+   "cast": "king_philip_ii",
+   "mode": "dialogue",
+   "text": "Sit down, boy! Sit down, or by Zeus, I will put you down myself!",
+   "speaker": "KING PHILIP II",
+   "file": "audio/L05.wav",
+   "start": 22.916,
+   "dur": 3.989
+  },
+  {
+   "id": "L06",
+   "cast": "cleopatra",
+   "mode": "monologue",
+   "text": "The king draws his sword... and falls flat between the couches.",
+   "speaker": "CLEOPATRA VII (VESPERA)",
+   "file": "audio/L06.wav",
+   "start": 27.755,
+   "dur": 3.563
+  },
+  {
+   "id": "L07",
+   "cast": "alexander",
+   "mode": "dialogue",
+   "text": "Look, Macedonians. The man who would cross into Asia cannot cross from one couch to another.",
+   "speaker": "PRINCE / KING ALEXANDER",
+   "file": "audio/L07.wav",
+   "start": 31.668,
+   "dur": 5.995
+  },
+  {
+   "id": "L08",
+   "cast": "cleopatra",
+   "mode": "monologue",
+   "text": "Everyone laughs too late. But I'm watching the one guard who doesn't laugh at all.",
+   "speaker": "CLEOPATRA VII (VESPERA)",
+   "file": "audio/L08.wav",
+   "start": 37.913,
+   "dur": 4.459
+  },
+  {
+   "id": "L09",
+   "cast": "cleopatra",
+   "mode": "monologue",
+   "text": "His name is Pausanias. Within a year, he will kill this king. Unless I stop him... or help him.",
+   "speaker": "CLEOPATRA VII (VESPERA)",
+   "file": "audio/L09.wav",
+   "start": 42.721,
+   "dur": 5.76
+  }
+ ],
+ "endCard": 49.031,
+ "total": 52.031
+}
