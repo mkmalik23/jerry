@@ -31,7 +31,9 @@ tools/rhubarb/
 
 # Heavy media & rendered audio/video assets (lightweight code/scripts repo)
 04_Assets/
-05_Projects/*/public/
+05_Projects/*/public/*
+!05_Projects/*/public/lib/
+!05_Projects/*/public/fonts/
 05_Projects/*/assets/
 *.mp4
 *.mov
@@ -45,3 +47,5 @@ tools/rhubarb/
 *.onnx
 *.zip
 *.tar.gz
+05_Projects/*/renders/
+05_Projects/*/data/_dialog.txt

@@ -35,12 +35,13 @@ page = f'''<!doctype html>
 <script src="public/lib/gsap.min.js"></script>
 <script src="public/lib/shortgl.js"></script>
 <style>
+{open(f'{P}/public/fonts/fonts.css').read()}
   * {{ margin: 0; padding: 0; box-sizing: border-box; }}
   html, body {{ width: {W}px; height: {H}px; overflow: hidden; background: #000; }}
-  #root {{ position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; font-family: Inter, "DejaVu Sans", sans-serif; }}
+  #root {{ position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; font-family: Inter, sans-serif; }}
   .full {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }}
   .tag {{ position: absolute; left: 70px; top: 300px; opacity: 0; padding: 14px 26px 14px 22px; border-left: 4px solid #D4AF37;
-         background: linear-gradient(90deg, rgba(13,15,18,.85), rgba(13,15,18,0)); color: #EAE3D2; font: 600 34px/1.2 Cinzel, Georgia, serif;
+         background: linear-gradient(90deg, rgba(13,15,18,.85), rgba(13,15,18,0)); color: #EAE3D2; font: 600 34px/1.2 Cinzel, serif;
          letter-spacing: .08em; text-transform: uppercase; }}
   .cap {{ position: absolute; left: 60px; right: 60px; bottom: 420px; opacity: 0; text-align: center; font-size: 58px; line-height: 1.2;
          text-shadow: 0 3px 10px rgba(0,0,0,.9), 0 0 2px #000; }}
@@ -51,9 +52,9 @@ page = f'''<!doctype html>
   .cap.dlg span.on {{ color: #F3D77A; }}
   #end {{ position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0;
           color: #EAE3D2; text-align: center; gap: 26px; }}
-  #end .l0 {{ font: 700 92px/1 Cinzel, Georgia, serif; letter-spacing: .1em; color: #D4AF37; }}
-  #end .l1 {{ font: 600 40px/1 Cinzel, Georgia, serif; letter-spacing: .14em; }}
-  #end .l2 {{ margin-top: 40px; font: 600 42px/1 Inter, sans-serif; padding: 18px 40px; border: 2px solid #D4AF37; border-radius: 60px; }}
+  #end .l0 {{ font: 700 92px/1 Cinzel, serif; letter-spacing: .1em; color: #D4AF37; }}
+  #end .l1 {{ font: 600 40px/1 Cinzel, serif; letter-spacing: .14em; }}
+  #end .l2 {{ margin-top: 40px; font: 800 42px/1 Inter, sans-serif; padding: 18px 40px; border: 2px solid #D4AF37; border-radius: 60px; }}
 </style>
 </head>
 <body>
