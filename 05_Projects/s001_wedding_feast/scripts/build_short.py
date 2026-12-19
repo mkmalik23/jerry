@@ -38,6 +38,10 @@ for ln in tl['lines']:
     WORDS[ln['id']] = per
 
 
+# words.json (workflow patch §2 format): every spoken word on the master clock
+json.dump([dict(w=w['w'], s=w['s'], e=w['e']) for lid in WORDS for w in WORDS[lid]], open(f'{P}/data/words.json', 'w'))
+
+
 def wt(lid, word, n=0, end=False):
     """Time of the n-th occurrence of `word` in line `lid`."""
     hits = [w for w in WORDS[lid] if re.sub(r'\W', '', w['w']).lower() == word.lower()]
@@ -75,6 +79,15 @@ def S(t0, t1, plate, actors=(), z=(1.0, 1.06), pan=None, blur=2.5, **kw):
     return t0
 
 
+BRIEFS = []
+
+
+def CAM(t0, title, start, track, keys):
+    """Word-locked camera (workflow patch §2). keys: (global time, z, px, py, landmark) -> shot-local camk + a written brief."""
+    BRIEFS.append(dict(title=title, t0=t0, start=start, track=track, marks=[(round(k[0], 2), k[4]) for k in keys]))
+    return [dict(t=round(k[0] - t0, 3), z=k[1], px=k[2], py=k[3]) for k in keys]
+
+
 def sfx(name, t, vol):
     SFX.append(dict(file=name, at=round(t, 3), volume=vol))
 
@@ -86,7 +99,12 @@ t0 = S(0, cut('L01'), 'theatre', [
     A('philip', 140, GY, 4.6, [{}, {'t': round(wt('H01', 'without') + .3, 2), 'x': 400, 'move': 'walk'}, {'t': round(t_never, 2), 'expr': 'surprised'}]),
     A('pausanias', 1250, GY, 4.6, [{'face': -1}, {'t': round(t_never - 1.3, 2), 'x': 1250}, {'t': round(t_never - .1, 2), 'x': 790, 'move': 'run', 'expr': 'determined'},
                                    {'t': round(t_never + .15, 2), 'pose': 'dagger', 'item': 'dagger'}]),
-], z=(1.0, 1.12), clock=dict(who='philip', t0=1.2), flash=round(wt('H01', 'out') + .1, 2), tint='#D92B2B')
+], z=(1.0, 1.12), clock=dict(who='philip', t0=1.2), flash=round(wt('H01', 'out') + .1, 2), tint='#D92B2B',
+  camk=CAM(0, 'S01 Hook: the theatre at Aegae', 'Wide on the empty theatre, centred, as "Aegae" lands (z 1.0).',
+           'Leans left to meet Philip as he walks in, recentres when Pausanias breaks into a run, then snaps in on the strike.',
+           [(0, 1.0, 0, 0, 'shot start'), (wt('H01', 'Aegae'), 1.0, 0, 0, '"Aegae" - hold wide'), (wt('H01', 'without'), 1.08, 40, 0, '"without" - lean to Philip (left)'),
+            (wt('H01', 'never'), 1.1, 0, 0, '"never" - recentre as the bodyguard runs'), (wt('H01', 'out') + .1, 1.2, -60, 0, '"out." - snap push on the strike + red flash'),
+            (cut('L01'), 1.23, -66, 0, 'cut')]))
 sfx('chime', 1.2, .22); sfx('sting', wt('H01', 'out') + .1, .45)
 
 t0 = S(cut('L01'), cut('L02'), 'hall_dais', [A('cleopatra', 560, 2560, 11, [{'pose': 'hands_hips'}, {'t': round(wt('L01', 'once', 1) - cut('L01'), 2), 'expr': 'smirk'}], talk=['L01'])],
@@ -113,12 +131,20 @@ t0 = cut('L04b'); th = round(wt('L04b', 'hurls') - t0, 2)
 S(t0, cut('L05'), 'hall_couch', [
     A('alexander', 250, 1780, 5.4, [{'face': 1, 'expr': 'angry', 'pose': 'hold_up', 'item': 'cup'}, {'t': th, 'pose': 'throw', 'item': None}]),
     A('attalus', 830, 1780, 5.4, [{'face': -1, 'expr': 'smirk'}, {'t': round(th + .42, 2), 'pose': 'recoil', 'expr': 'surprised'}])],
-  z=(1.0, 1.05), cup=(th, round(th + .4, 2), [350, 1230], [790, 1170]))
+  z=(1.0, 1.05), cup=(th, round(th + .4, 2), [350, 1230], [790, 1170]),
+  camk=CAM(t0, 'S09 The cup', 'Framed on Alexander, cup raised (z 1.16, pan left).',
+           'Whip-pans right with the flying cup, lands on Attalus as it hits, then pushes in on his face.',
+           [(t0, 1.16, 90, 0, 'shot start'), (t0 + th, 1.16, 90, 0, '"hurls" - cup leaves the hand'), (t0 + th + .4, 1.16, -90, 0, 'cup hits (0.4 s flight)'),
+            (wt('L04b', 'head'), 1.2, -110, 0, '"head." - push in on the recoil'), (cut('L05'), 1.22, -116, 0, 'cut')]))
 sfx('whoosh_short', t0 + th, .12); sfx('clink', t0 + th + .4, .35)
 t0 = S(cut('L05'), cut('L06'), 'hall_dais', [A('philip', 540, 2520, 10.5, [{'expr': 'angry', 'face': -1}, {'t': round(wt('L05', 'by') - cut('L05'), 2), 'pose': 'dagger', 'item': 'sword'}], talk=['L05'])], z=(1.02, 1.14))
 t0 = cut('L06'); tf = round(wt('L06', 'falls') - t0, 2)
 S(t0, cut('L07'), 'hall_low', [A('philip', 200, 1760, 5.6, [{'face': 1, 'expr': 'angry', 'pose': 'dagger', 'item': 'sword'}, {'t': round(tf - .35, 2), 'x': 560, 'move': 'run'},
-                                                         {'t': tf, 'pose': 'fallen', 'y': FALL_Y(1760, 5.6), 'expr': 'surprised', 'item': None}])], z=(1.0, 1.06))
+                                                         {'t': tf, 'pose': 'fallen', 'y': FALL_Y(1760, 5.6), 'expr': 'surprised', 'item': None}])], z=(1.0, 1.06),
+  camk=CAM(t0, 'S11 The fall', 'On Philip, sword drawn, frame left (z 1.1).',
+           'Drifts right with his charge, then drops in tight the moment he hits the floor.',
+           [(t0, 1.1, 50, 0, 'shot start'), (wt('L06', 'sword'), 1.1, 30, 0, '"sword..." - charge begins'), (wt('L06', 'and'), 1.12, 0, 0, '"and" - tracking the charge'),
+            (wt('L06', 'falls'), 1.2, -20, -40, '"falls" - drop in on the fall'), (wt('L06', 'couches'), 1.22, -24, -50, '"couches." - settle'), (cut('L07'), 1.22, -24, -50, 'cut')]))
 sfx('thud', t0 + tf + .12, .55)
 t_cannot = wt('L07', 'cannot') - .2
 t0 = S(cut('L07'), t_cannot, 'hall_door', [A('alexander', 540, 2520, 11, [{'expr': 'smirk', 'face': 1, 'pose': 'present'}], talk=['L07'])], z=(1.03, 1.1))
@@ -178,17 +204,22 @@ for i, sh in enumerate(shots):
     for a in sh['actors']:
         k0 = a['keys'][0]
         chars.append(dict(char_id=a['who'], pose=k0.get('pose', 'standing'), expression_track='auto_lipsync' if a.get('vis') else k0.get('expr', 'neutral'),
-                          x=k0['x'], y=a['_gy'], scale=a['s'], flip_x=k0.get('face', 1) < 0, rim_light='crowd' if a.get('shadow') else 'rgba(244, 180, 41, 0.55)'))
+                          x=k0['x'], y=a['_gy'], scale=a['s'], flip_x=k0.get('face', 1) < 0, rim_light='crowd' if a.get('shadow') else 'gold band rgba(244,180,41,0.6), 2 px, 0.4 px soft'))
     ui = None
     if sh.get('clock'):
         ui = dict(type='gold_timer', label='PHILIP II · DIES 336 BC · ONE YEAR LEFT', anchor_char=sh['clock']['who'], offset_y=-150)
     board['shots'].append(dict(shot_id=f'S{i + 1:02d}', start_ms=round(sh['t0'] * 1000), end_ms=round(sh['t1'] * 1000), scene_id=sh['plate'],
-                               camera=dict(type='push_in', start_scale=sh['z'][0], end_scale=sh['z'][1], pan_x=[0, sh['pan'][0]], shake=False),
+                               camera=dict(type='word_locked', keys=sh['camk'], brief='data/camera_briefs.md', shake=False) if sh.get('camk') else
+                               dict(type='push_in', start_scale=sh['z'][0], end_scale=sh['z'][1], pan_x=[0, sh['pan'][0]], shake=False),
                                characters=chars, ui_overlay=ui,
                                sfx=[dict(file=f['file'] + '.wav', at_ms=round((f['at'] - sh['t0']) * 1000), volume=f['volume']) for f in SFX if sh['t0'] <= f['at'] < sh['t1']]))
     sh['id'] = f'S{i + 1:02d}'
-    sh['layers'] = [k for k in ('mid', 'fg') if os.path.exists(f'{plates_dir}/{sh["plate"]}_{k}.png')]
+    sh['layers'] = [k for k in ('floor', 'mid', 'fg') if os.path.exists(f'{plates_dir}/{sh["plate"]}_{k}.png')]
 json.dump(board, open(f'{P}/data/storyboard.json', 'w'), indent=1)
+B = ['# S001 camera briefs (word-locked)', '', 'Times are on the master clock, from `data/words.json`. The renderer follows these keys exactly (`camk` in shots.json).', '']
+for b in BRIEFS:
+    B += [f"## {b['title']}", '', f"- **Start:** {b['start']}", f"- **Track:** {b['track']}", '- **Word landmarks:**'] + [f'  - {t:.2f} s: {m}' for t, m in b['marks']] + ['']
+open(f'{P}/data/camera_briefs.md', 'w').write('\n'.join(B))
 for a in [a for sh in shots for a in sh['actors']]:
     a.pop('_gy', None)
 

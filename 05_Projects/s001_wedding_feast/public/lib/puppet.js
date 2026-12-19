@@ -14,6 +14,7 @@
   const { actorState, hsh, nz, cl, f1 } = _;
   const OUT = '#1B1E2B', HEAD = '#F4F6FA', SHOE = '#3A322D', MOUTH = '#2A1E24', CROWD = '#2B3046';
   const GOLD = '#E7B555', HX = 20.5, HY = 19.2;
+  const RIM = Object.assign({ mode: 'band', w: 2.0, soft: .4, op: .6, std: 2 }, root.RIM || {});   // rim light: glow width (screen px) and strength
   // Rhubarb shape -> 0 closed, 1 small oval, 2 wide oval
   const MSTATE = { X: 0, A: 0, B: 1, C: 1, F: 1, G: 1, H: 1, D: 2, E: 2 };
 
@@ -60,9 +61,11 @@
   }
 
   let UID = 0;
-  function drawPuppet(ac, t, st, all, spec) {
+  function drawPuppet(ac, t, st, all, spec, ai = 0) {
     const { s, sc, fc, sq, bobY, hop, X, lag, sd } = st;
     if ((s.op ?? 1) <= .01) return '';
+    const QA = spec.qa || '';
+    if (QA && QA !== 'markers' && ac.shadow) return '';   // QA measures the rim-lit cast, not the crowd silhouettes
     const p = stretch(st.p), id = 'p' + (UID++);
     const pp = Object.assign({ body: 'm', hair: 'short', outfit: 'chiton', cloth: '#8a8f9e', trim: GOLD }, ac.pup || {});
     const crowd = !!ac.shadow, fem = pp.body === 'f', curvy = fem && pp.curvy;
@@ -163,14 +166,22 @@
     hd += `<ellipse rx="${HX}" ry="${HY}" fill="${SK}" stroke="${LINE}" stroke-width="${f1(ow * 1000) / 1000}"/>`;
     if (!crowd) hd += face(pp, X.name, gx, gy, blinking(sd, t), mouthState(ac.vis, t), ow);
     hd += hairFront(pp, ow, C, LINE);
-    g += `<g transform="translate(${P(H)}) rotate(${tilt})">${hd}</g>`;
-
     const sy = 1 + .04 * sq, sx = 1 - .03 * sq, Y = s.y + bobY - hop * sc;
-    const flt = crowd ? `url(#${id}f)` : (ac.blur ? `url(#${id}f)` : `url(#${id}r)`);
+    // the head is a rigid oval: undo squash and the turn's x-scale on it (QA head aspect 1.02-1.12)
+    const hk = `scale(${f1(1000 / (Math.max(.14, Math.abs(fc)) * sx)) / 1000} ${f1(1000 / sy) / 1000})`;
+    g += `<g transform="translate(${P(H)}) ${hk} rotate(${tilt})">${hd}</g>`;
+    if (QA === 'heads') g = `<g transform="translate(${P(H)}) ${hk} rotate(${tilt})"><ellipse rx="${HX}" ry="${HY}" fill="#FF00FF" stroke="#FF00FF" stroke-width="${f1(ow * 1000) / 1000}"/></g>`;
+    if (QA === 'markers') {   // QA foot dots: green channel code per actor/foot, drawn in the actor's own transform
+      g = [p.ll[1], p.rl[1]].map((q, f) => `<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${f1(6 / sc * 100) / 100}" fill="rgb(0,${250 - 20 * (ai * 2 + f)},0)"/>`).join('');
+      return `<g transform="translate(${f1(s.x)} ${f1(Y + 53 * sc)}) scale(${f1(fc * sc * sx * 1000) / 1000} ${f1(sc * sy * 1000) / 1000}) translate(0 -53)">${g}</g>`;
+    }
+    const flt = QA === 'heads' || QA === 'mask' ? 'none' : crowd ? `url(#${id}f)` : (ac.blur ? `url(#${id}f)` : `url(#${id}r)`);
     defs += crowd || ac.blur ? `<filter id="${id}f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${f1((ac.blur || 2) / sc * 100) / 100}"/></filter>`
-      : `<filter id="${id}r" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="${f1(2 / sc * 100) / 100}" flood-color="rgb(244,180,41)" flood-opacity=".55"/></filter>`;
+      : RIM.mode === 'glow' ? `<filter id="${id}r" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="${f1(RIM.std / sc * 100) / 100}" flood-color="rgb(244,180,41)" flood-opacity="${RIM.op}"/></filter>`
+      // rim light as a crisp gold band hugging the outline: bright 1-3 px out, gone by 4 px (QA rim >= 1.2x, bleed <= 4 px)
+      : `<filter id="${id}r" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="${f1(RIM.w / sc * 1000) / 1000}" result="d"/><feGaussianBlur in="d" stdDeviation="${f1(RIM.soft / sc * 1000) / 1000}" result="b"/><feFlood flood-color="rgb(244,180,41)" flood-opacity="${RIM.op}"/><feComposite in2="b" operator="in" result="rim"/><feMerge><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
     const op = (s.op ?? 1) * (crowd ? .72 : 1);
-    return `<defs>${defs}</defs><g transform="translate(${f1(s.x)} ${f1(Y)}) scale(${f1(fc * sc * sx * 1000) / 1000} ${f1(sc * sy * 1000) / 1000})" opacity="${f1(op * 100) / 100}" filter="${flt}">${g}</g>`;
+    return `<defs>${defs}</defs><g transform="translate(${f1(s.x)} ${f1(Y + 53 * sc)}) scale(${f1(fc * sc * sx * 1000) / 1000} ${f1(sc * sy * 1000) / 1000}) translate(0 -53)" opacity="${f1(op * 100) / 100}" filter="${flt}">${g}</g>`;
   }
 
   function prop(item, h, rot, ow) {
@@ -268,8 +279,8 @@
     let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;overflow:visible">`;
     order.forEach(i => {
       const st = states[i], a = acts[i];
-      if (!a.shadow && (st.s.op ?? 1) > .01) { const fy = st.s.y + 53 * st.sc; s += `<ellipse cx="${f1(st.s.x)}" cy="${f1(fy + 2)}" rx="${f1(26 * st.sc)}" ry="${f1(4 * st.sc)}" fill="#0A0B14" opacity="${f1(.4 * (st.s.op ?? 1))}"/>`; }
-      s += drawPuppet(a, t, st, states, spec);
+      if (!spec.qa && !a.shadow && (st.s.op ?? 1) > .01) { const fy = st.s.y + 53 * st.sc; s += `<ellipse cx="${f1(st.s.x)}" cy="${f1(fy + 2)}" rx="${f1(26 * st.sc)}" ry="${f1(4 * st.sc)}" fill="#0A0B14" opacity="${f1(.4 * (st.s.op ?? 1))}"/>`; }
+      s += drawPuppet(a, t, st, states, spec, i);
     });
     return s + '</svg>';
   }

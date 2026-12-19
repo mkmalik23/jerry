@@ -205,12 +205,12 @@ function actorState(ac,t){const V=prep(ac),s=baseAt(V.K,t),sc=(ac.s||1)*(s.s??1)
  for(const [k,o] of [['la',11],['ra',23]]){P[k][0][1]+=idle*.05*nz(sd+o,t*.6);P[k][1][1]+=idle*.07*nz(sd+o+3,t*.7)}
  let hop=0;const curPose=(t>=(b?b.t:0)?(b||s).pose:(a||s).pose)||s.pose;
  if(s.wiggle){const w=Math.sin(TAU*t/(s.wiggle.p||.5))*(s.wiggle.a||5)/5;P.ra[0][1]+=.09*w;P.ra[1][1]+=.32*w}
- if(ex==='laughing'){P.hd[1]+=.11*Math.sin(TAU*t*4.2);hop+=2.2*Math.abs(Math.sin(TAU*t*2.1))}
- if(curPose==='cheer'&&(ex==='laughing'||ex==='happy')&&amp===0)hop+=4.5*Math.abs(Math.sin(TAU*t*1.55));
+ if(ex==='laughing'){P.hd[1]+=.11*Math.sin(TAU*t*4.2);if(!ac.pup)hop+=2.2*Math.abs(Math.sin(TAU*t*2.1))}  // QA: pup cast keeps both feet on the floor
+ if(!ac.pup&&curPose==='cheer'&&(ex==='laughing'||ex==='happy')&&amp===0)hop+=4.5*Math.abs(Math.sin(TAU*t*1.55));
  const p=fk(P);
  // line boil on twos
  const fr=Math.floor(t*12),J=(k)=>[(hsh(sd+k,fr)-.5)*1.1,(hsh(sd+k+50,fr)-.5)*1.1];
- for(const [k,n] of [['la',1],['ra',2],['ll',3],['rl',4]]){p[k]=p[k].map((q,i)=>{const d=J(n*10+i);return [q[0]+d[0],q[1]+d[1]]})}
+ for(const [k,n] of (ac.pup?[['la',1],['ra',2]]:[['la',1],['ra',2],['ll',3],['rl',4]])){p[k]=p[k].map((q,i)=>{const d=J(n*10+i);return [q[0]+d[0],q[1]+d[1]]})}
  const dn=J(77);p.neck=[p.neck[0]+dn[0]*.6,p.neck[1]+dn[1]*.6];p.head=[p.head[0]+dn[0]*.5,p.head[1]+dn[1]*.5];
  // follow-through lag (world dx over last 0.09 s, converted to local)
  const sp=baseAt(V.K,t-.09),lag=cl((s.x-sp.x)/sc*Math.sign(fc||1),-12,12);

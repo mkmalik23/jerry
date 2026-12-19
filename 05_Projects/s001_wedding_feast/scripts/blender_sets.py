@@ -201,6 +201,26 @@ def layer_render(path, show, transparent):
     bpy.ops.render.render(write_still=True)
 
 
+MASK = '--floormask' in sys.argv
+BACK = {'wall', 'sky', 'moon', 'cloth', 'dawn'}
+
+
+def floor_mask(path):
+    sc.render.engine = 'BLENDER_WORKBENCH'
+    sc.display.shading.light = 'FLAT'; sc.display.shading.color_type = 'OBJECT'
+    sc.display.render_aa = '16'; sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.view_settings.exposure = 0
+    sc.render.film_transparent = False; world.color = (0, 0, 0)
+    for o in bpy.data.objects:
+        if o.type in ('CAMERA', 'LIGHT'):
+            continue
+        o.hide_render = o.get('lyr') != 'far'
+        mn = o.data.materials[0].name if getattr(o.data, 'materials', None) and len(o.data.materials) else ''
+        back = mn in BACK or (mn == 'trim' and o.get('cls') == 'struct') or (mn == 'theatre' and o.type == 'MESH' and 'Torus' in o.name)
+        o.color = (0, 0, 0, 1) if back else (1, 1, 1, 1)
+    sc.render.filepath = path
+    bpy.ops.render.render(write_still=True)
+
+
 want = [a for a in sys.argv[1:] if a in PLATES] or list(PLATES)
 built = None
 for name in want:
@@ -222,6 +242,8 @@ for name in want:
             o['lyr'] = 'mid' if (o.location - cp).length < focus * 2.3 else 'far'
         elif c:
             o['lyr'] = 'fg' if c == 'fg' else 'far'
+    if MASK:   # floor mask: what stands on the floor moves 1:1 with the cast; walls, windows, ceiling keep the 0.5x parallax
+        floor_mask(os.path.join(OUT, name + '_floormask.png')); print('mask', name, flush=True); continue
     layer_render(os.path.join(OUT, name + '.png'), {'far'}, False)
     if any(o.get('lyr') == 'mid' for o in bpy.data.objects):
         layer_render(os.path.join(OUT, name + '_mid.png'), {'mid'}, True)

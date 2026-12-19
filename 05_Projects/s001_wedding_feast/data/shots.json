@@ -99,8 +99,48 @@
    },
    "flash": 6.81,
    "tint": "#D92B2B",
+   "camk": [
+    {
+     "t": 0,
+     "z": 1.0,
+     "px": 0,
+     "py": 0
+    },
+    {
+     "t": 0.6,
+     "z": 1.0,
+     "px": 0,
+     "py": 0
+    },
+    {
+     "t": 4.241,
+     "z": 1.08,
+     "px": 40,
+     "py": 0
+    },
+    {
+     "t": 6.034,
+     "z": 1.1,
+     "px": 0,
+     "py": 0
+    },
+    {
+     "t": 6.809,
+     "z": 1.2,
+     "px": -60,
+     "py": 0
+    },
+    {
+     "t": 7.712,
+     "z": 1.23,
+     "px": -66,
+     "py": 0
+    }
+   ],
    "id": "S01",
-   "layers": []
+   "layers": [
+    "floor"
+   ]
   },
   {
    "t0": 7.712,
@@ -307,6 +347,7 @@
    ],
    "id": "S02",
    "layers": [
+    "floor",
     "mid",
     "fg"
    ]
@@ -428,6 +469,7 @@
    ],
    "id": "S03",
    "layers": [
+    "floor",
     "mid",
     "fg"
    ]
@@ -489,6 +531,7 @@
    },
    "id": "S04",
    "layers": [
+    "floor",
     "mid",
     "fg"
    ]
@@ -551,6 +594,7 @@
    ],
    "id": "S05",
    "layers": [
+    "floor",
     "mid",
     "fg"
    ]
@@ -656,6 +700,7 @@
    "quiet": true,
    "id": "S06",
    "layers": [
+    "floor",
     "mid",
     "fg"
    ]
@@ -715,6 +760,7 @@
    ],
    "id": "S07",
    "layers": [
+    "floor",
     "mid",
     "fg"
    ]
@@ -837,6 +883,7 @@
    ],
    "id": "S08",
    "layers": [
+    "floor",
     "mid",
     "fg"
    ]
@@ -927,8 +974,41 @@
      1170
     ]
    ],
+   "camk": [
+    {
+     "t": 0.0,
+     "z": 1.16,
+     "px": 90,
+     "py": 0
+    },
+    {
+     "t": 0.44,
+     "z": 1.16,
+     "px": 90,
+     "py": 0
+    },
+    {
+     "t": 0.84,
+     "z": 1.16,
+     "px": -90,
+     "py": 0
+    },
+    {
+     "t": 2.341,
+     "z": 1.2,
+     "px": -110,
+     "py": 0
+    },
+    {
+     "t": 2.783,
+     "z": 1.22,
+     "px": -116,
+     "py": 0
+    }
+   ],
    "id": "S09",
    "layers": [
+    "floor",
     "mid",
     "fg"
    ]
@@ -1108,6 +1188,7 @@
    ],
    "id": "S10",
    "layers": [
+    "floor",
     "mid",
     "fg"
    ]
@@ -1167,8 +1248,47 @@
      ]
     }
    ],
+   "camk": [
+    {
+     "t": 0.0,
+     "z": 1.1,
+     "px": 50,
+     "py": 0
+    },
+    {
+     "t": 1.384,
+     "z": 1.1,
+     "px": 30,
+     "py": 0
+    },
+    {
+     "t": 2.239,
+     "z": 1.12,
+     "px": 0,
+     "py": 0
+    },
+    {
+     "t": 2.485,
+     "z": 1.2,
+     "px": -20,
+     "py": -40
+    },
+    {
+     "t": 3.816,
+     "z": 1.22,
+     "px": -24,
+     "py": -50
+    },
+    {
+     "t": 4.424,
+     "z": 1.22,
+     "px": -24,
+     "py": -50
+    }
+   ],
    "id": "S11",
    "layers": [
+    "floor",
     "mid",
     "fg"
    ]
@@ -1387,6 +1507,7 @@
    ],
    "id": "S12",
    "layers": [
+    "floor",
     "mid",
     "fg"
    ]
@@ -1435,6 +1556,7 @@
    ],
    "id": "S13",
    "layers": [
+    "floor",
     "mid",
     "fg"
    ]
@@ -1544,6 +1666,7 @@
    ],
    "id": "S14",
    "layers": [
+    "floor",
     "mid",
     "fg"
    ]
@@ -1589,6 +1712,7 @@
    ],
    "id": "S15",
    "layers": [
+    "floor",
     "mid",
     "fg"
    ]
@@ -1644,6 +1768,7 @@
    ],
    "id": "S16",
    "layers": [
+    "floor",
     "mid",
     "fg"
    ]
@@ -1691,6 +1816,7 @@
    ],
    "id": "S17",
    "layers": [
+    "floor",
     "mid",
     "fg"
    ]
@@ -1763,6 +1889,7 @@
    ],
    "id": "S18",
    "layers": [
+    "floor",
     "mid",
     "fg"
    ]
@@ -1809,6 +1936,7 @@
    ],
    "id": "S19",
    "layers": [
+    "floor",
     "mid",
     "fg"
    ]
@@ -1984,6 +2112,7 @@
    },
    "id": "S20",
    "layers": [
+    "floor",
     "mid",
     "fg"
    ]
@@ -2005,6 +2134,7 @@
    "end": true,
    "id": "S21",
    "layers": [
+    "floor",
     "mid",
     "fg"
    ]
@@ -2506,20 +2636,26 @@
  "images": [
   "hall_couch",
   "hall_couch_fg",
+  "hall_couch_floor",
   "hall_couch_mid",
   "hall_dais",
   "hall_dais_fg",
+  "hall_dais_floor",
   "hall_dais_mid",
   "hall_door",
   "hall_door_fg",
+  "hall_door_floor",
   "hall_door_mid",
   "hall_low",
   "hall_low_fg",
+  "hall_low_floor",
   "hall_low_mid",
   "hall_wide",
   "hall_wide_fg",
+  "hall_wide_floor",
   "hall_wide_mid",
-  "theatre"
+  "theatre",
+  "theatre_floor"
  ],
  "end": {
   "l0": "SECRETIVE HISTORY",

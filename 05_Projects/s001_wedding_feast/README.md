@@ -21,3 +21,13 @@ Code:
   lip-sync from Rhubarb cues, rim light, depth blur.
 - `public/lib/stage.js` + `stage.css` — plate push, puppets, dust and bokeh, fate clock, tags, source badges, captions, end card.
 - Cast looks live in `data/cast.json`.
+
+## Measured QA loop (workflow patch, 2026-12-19)
+| Step | Command | Output |
+|---|---|---|
+| Floor masks (Workbench, seconds) | `python scripts/blender_sets.py --floormask` then split into `<plate>_floor.png` | floor layer moves 1:1 with the cast |
+| Words + camera briefs | `python scripts/build_short.py` | `data/words.json`, `data/camera_briefs.md` |
+| Capture QA frames | `NODE_PATH=$(npm root -g) node scripts/qa_capture.js [t0 t1]` | `qa/cap/` |
+| Measure (fails on any violation) | `python scripts/qa_metrics.py` | `qa/qa_report.md`, `qa_frames/contact_sheet_1fps.png` |
+| Test one shot | `NODE_PATH=$(npm root -g) node scripts/render_shot.js t0 t1 out.mp4` | 720p clip with audio |
+

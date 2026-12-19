@@ -1,5 +1,14 @@
 # Visual, Acting & Editing Style Rules (`Secretive History`)
 
+## 0b. WORKFLOW PATCH — 2026-12-19
+Measured QA, word-locked camera briefs, 1 fps pacing audit: `brand/specs/workflow_patch_measurable_qa.md`.
+Word timings stay on Rhubarb voiced spans until Whisper's model host (huggingface.co) is allowed.
+Locked by measurement on S001 (2026-12-19):
+- Rim light is a crisp gold band (silhouette dilated 2.0 px, 0.4 px soft, rgba(244,180,41,.6)), not a Gaussian glow. Measured 1.23x min, bleed 2.8 px.
+- Floor + floor props move 1:1 with the cast; only walls, windows and ceiling get the 0.5x parallax. All layers share one transform origin.
+- Cast feet never hop or jitter; squash pivots on the feet; the head oval is never squashed or turn-scaled (aspect 1.06-1.07).
+- A foot counts as planted once the pose spring is within 0.5% of rest (3.32 x the transition time).
+
 ## 0a. MASTER SPEC — 2026-12-19 (overrides section 0 where they conflict)
 Full spec: `brand/specs/miko_2_5d_master_spec.md`. Followed as written **except these four creator overrides**:
 1. **Narration:** first-person Vespera (Cleopatra) "I", not second-person "you".
