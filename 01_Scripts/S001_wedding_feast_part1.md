@@ -44,3 +44,17 @@ Use it to replace shot 9 (34.7–37.5 s) if it comes out clean.
 > Action, slow motion: young Alexander (golden curls, cream tunic, red cloak) hurls a golden wine cup across the
 > frame; wine arcs through the lamplight; an old grey-bearded man in a dark green tunic (Attalus) recoils from his
 > couch, eyebrows shooting up. Camera: low angle, slow push-in. 9:16. No text, no subtitles, no speech.
+
+## Thumbnail prompt (Google Flow / Imagen, painted "thumbnail style", locked 2026-12-19)
+Paste into Flow (Imagen, 9:16 for the Shorts feed; make a 16:9 one too if needed). Add the text afterwards in Canva, or keep it in the prompt.
+
+> Glossy painted cartoon illustration, YouTube thumbnail style: thick dark outlines, smooth cel shading with soft highlights,
+> saturated colours, dramatic rim light. Characters have big round white heads, simple bodies, white cartoon glove hands,
+> large expressive anime eyes with heavy lids and shine dots.
+> Foreground left: CLEOPATRA, a curvy young woman in a gold slit gown, black bob haircut, gold diadem with a cobra, gold hoop earrings,
+> wide teal-and-red collar necklace, kohl-winged eyes, smirking at the viewer with one eyebrow raised.
+> Background right: a royal Macedonian banquet hall at night, lamps and marble columns. A furious young ALEXANDER with golden curly hair
+> and a red cloak hurls a golden wine cup; it is mid-air with a motion trail, about to hit ATTALUS, a smug bald old man with a pointed
+> grey beard in a green robe, eyes wide in shock, sweat drop on his head. Anger vein on Alexander's temple.
+> Big bold text at the top: "CALLED HIM A BASTARD" in white, with the last word in bright yellow and a thick black stroke.
+> High contrast, punchy, readable at small size. No logos, no watermark.

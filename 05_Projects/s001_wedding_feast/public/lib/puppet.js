@@ -1,4 +1,6 @@
-/* puppet.js v2 — Secretive History characters for the figures rig (figures.js, MIT, cherifya/figures).
+/* puppet.js v3 "thumbnail style" (2026-12-19): bold outlines, base + shadow + gloss shading, glossy almond eyes with heavy lids,
+ * toothy mouths, cartoon fists, anime FX (anger vein, sweat drop, blush). v2 notes below still describe the rig.
+ * puppet.js v2 — Secretive History characters for the figures rig (figures.js, MIT, cherifya/figures).
  * Follows brand/specs/miko_2_5d_master_spec.md §5: uniform dark outlines, flat fills, one cel shadow,
  * two-segment capsule limbs with round joints, round mitten hands that grip props, vertical-oval eyes,
  * 3-state mouths, 120 ms blinks every 3–5 s, tight 2 px rim light, desaturated crowd silhouettes.
@@ -32,6 +34,8 @@
     }
     return d + ' Z';
   }
+  const lighter = (c, k = .5) => { if (!/^#[0-9a-f]{6}$/i.test(c)) return c; const n = parseInt(c.slice(1), 16); return '#' + [16, 8, 0].map(b => Math.round(((n >> b) & 255) + (255 - ((n >> b) & 255)) * k).toString(16).padStart(2, '0')).join(''); };
+  const SHADE = '#C6C8E0', IRIS = '#3A2A22', TEETH = '#FFFFFF', TONGUE = '#E0707F';
   const darker = (c, k = .86) => { if (!/^#[0-9a-f]{6}$/i.test(c)) return c; const n = parseInt(c.slice(1), 16); return '#' + [16, 8, 0].map(b => Math.round(((n >> b) & 255) * k).toString(16).padStart(2, '0')).join(''); };
   // point on the head ellipse (angle a, 0 = facing direction, PI/2 = down), pushed out by o
   const onHead = (a, o = 0) => [(HX + o) * Math.cos(a), (HY + o) * Math.sin(a)];
@@ -70,7 +74,7 @@
     const pp = Object.assign({ body: 'm', hair: 'short', outfit: 'chiton', cloth: '#8a8f9e', trim: GOLD }, ac.pup || {});
     const crowd = !!ac.shadow, fem = pp.body === 'f', curvy = fem && pp.curvy;
     // stroke width in local units: 3 px on a normal full shot, a little heavier in close-ups
-    const ow = (3 + Math.max(0, sc - 3.3) * .35) / sc;
+    const ow = (4.4 + Math.max(0, sc - 3.3) * .5) / sc;   // v3: bold thumbnail line
     const C = c => crowd ? CROWD : c, LINE = crowd ? CROWD : OUT;
     const SK = C(HEAD), CL = C(pp.cloth), TR = C(pp.trim);
     const shape = (d, fill, extra = '') => `<path d="${d}" fill="${fill}" stroke="${LINE}" stroke-width="${f1(ow * 1000) / 1000}" stroke-linejoin="round" stroke-linecap="round"${extra}/>`;
@@ -79,13 +83,29 @@
       const seg = (col, ww) => pts.slice(1).map((q, i) => `<line x1="${f1(pts[i][0])}" y1="${f1(pts[i][1])}" x2="${f1(q[0])}" y2="${f1(q[1])}" stroke="${col}" stroke-width="${f1(ww * 100) / 100}" stroke-linecap="round"/>`).join('');
       return seg(LINE, w + 2 * ow) + seg(fill, w);
     };
-    const mitten = (h, r = 4.3) => `<circle cx="${f1(h[0])}" cy="${f1(h[1])}" r="${r}" fill="${SK}" stroke="${LINE}" stroke-width="${f1(ow * 1000) / 1000}"/>`;
-    const shoe = ft => chain([add(ft, [-1.5, -.5]), add(ft, [5, .8])], 4.2, C(SHOE));
+    const ln = (A, B, col, w, x = '') => `<line x1="${f1(A[0])}" y1="${f1(A[1])}" x2="${f1(B[0])}" y2="${f1(B[1])}" stroke="${col}" stroke-width="${f1(w * 100) / 100}" stroke-linecap="round"${x}/>`;
+    const dot = (c, r, col) => `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(r * 100) / 100}" fill="${col}"/>`;
+    // shaded limb: outline, base, a shadow band on one side and a thin gloss streak on the other
+    const limb = (pts, ws, fill, shade) => {
+      const W = i => Array.isArray(ws) ? ws[i] : ws;
+      const seg = (col, f, off = 0, a0 = 0, a1 = 1, x = '') => pts.slice(1).map((q, i) => { const p0 = pts[i], n = mul(perp(nrm(sub(q, p0))), off * W(i)); return ln(add(mix(p0, q, a0), n), add(mix(p0, q, a1), n), col, f(W(i)), x); }).join('');
+      let r = seg(LINE, w => w + 2 * ow) + seg(fill, w => w);
+      if (!crowd) r += seg(shade || darker(fill, .8), w => w * .4, .25) + seg('#FFFFFF', w => w * .14, -.25, .22, .7, ' opacity=".55"');
+      return r;
+    };
+    // cartoon fist: palm + three knuckles + thumb, pointing along the forearm
+    const glove = (h, from, r = 4.7) => {
+      if (crowd) return dot(h, r + ow, LINE) + dot(h, r, SK);
+      const d = nrm(sub(h, from)), n = perp(d), bits = [[h, r], ...[-.62, 0, .62].map(a => [add(h, add(mul(d, r * .92 * Math.cos(a)), mul(n, r * .92 * Math.sin(a)))), r * .44]), [add(h, add(mul(d, -r * .1), mul(n, -r * .98))), r * .42]];
+      return bits.map(([c, rr]) => dot(c, rr + ow, LINE)).join('') + bits.map(([c, rr]) => dot(c, rr, SK)).join('') + dot(add(h, add(mul(d, r * .25), mul(n, r * .3))), r * .55, SHADE) + dot(add(h, add(mul(d, -r * .35), mul(n, -r * .2))), r * .28, '#FFFFFF');
+    };
+    const mitten = (h, from) => glove(h, from || add(h, [0, -6]));
+    const shoe = ft => chain([add(ft, [-1.8, -.6]), add(ft, [5.6, .8])], 5, C(SHOE)) + (crowd ? '' : ln(add(ft, [-.5, -1.6]), add(ft, [3.5, -1]), '#FFFFFF', .9, ' opacity=".35"'));
     const HIP = [0, p.dy], neck = sub(p.neck, HIP), u = nrm(neck), v = perp(u), L = len(neck);
     const at = (a, off) => add(add(mul(u, a * L), mul(v, off)), HIP);
     const torso = prof => smooth([...prof.map(([a, f]) => at(a, f)), ...prof.slice().reverse().map(([a, , b]) => at(a, -b))]);
     const clip = (cid, d) => `<clipPath id="${cid}"><path d="${d}"/></clipPath>`;
-    const AW = 5.8, LW = 6.4;
+    const AW = fem ? [5.6, 4.8] : [7.4, 6.2], LW = fem ? [7.2, 5.6] : [8.2, 7];   // v3: fuller limbs (upper, lower)
     let g = '', defs = '';
 
     // cloak (behind everything)
@@ -95,14 +115,15 @@
     }
     // far arm and far leg
     const shF = add(p.sh, mul(v, 3)), shB = add(p.sh, mul(v, -4));
-    g += chain([shB, p.la[0], p.la[1]], AW, C(darker(HEAD, .9))) + mitten(p.la[1]);
+    g += limb([shB, p.la[0], p.la[1]], AW, C(darker(HEAD, .92)), SHADE) + mitten(p.la[1], p.la[0]);
     const legTop = off => [off, p.dy + 2];
-    if (pp.outfit !== 'gown') g += chain([legTop(-4), p.ll[0], p.ll[1]], LW, SK) + shoe(p.ll[1]);
+    if (pp.outfit !== 'gown') g += limb([legTop(-4), p.ll[0], p.ll[1]], LW, C(darker(HEAD, .95)), SHADE) + shoe(p.ll[1]);
     // skirt / tunic with one cel-shadow edge
     const celEdge = (cid, d, fill) => {
       defs += clip(cid, d);
       return `<path d="${d}" fill="${fill}"/>` +
-        `<g clip-path="url(#${cid})"><rect x="-80" y="-200" width="${f1(72 + lag * .3)}" height="400" fill="${darker(fill, .86)}" transform="rotate(8)"/></g>` +
+        `<g clip-path="url(#${cid})"><rect x="-80" y="-200" width="${f1(72 + lag * .3)}" height="400" fill="${darker(fill, .8)}" transform="rotate(8)"/>` +
+        `<rect x="${f1(5 - lag * .2)}" y="-200" width="2.4" height="400" fill="${lighter(fill, .45)}" opacity=".7" transform="rotate(8)"/></g>` +
         `<path d="${d}" fill="none" stroke="${LINE}" stroke-width="${f1(ow * 1000) / 1000}" stroke-linejoin="round"/>`;
     };
     if (pp.outfit === 'gown') {
@@ -115,9 +136,9 @@
     // near leg: full for tunics; for a gown only below the slit, which opens at mid-thigh
     if (pp.outfit === 'gown') {
       const sl = mix(legTop(4), p.rl[0], .5);
-      g += chain([sl, p.rl[0], p.rl[1]], LW, SK) + shoe(p.rl[1]);
+      g += limb([sl, p.rl[0], p.rl[1]], LW, SK, SHADE) + shoe(p.rl[1]);
       if (!crowd) g += `<path d="M ${P(add(sl, [-5, -4]))} Q ${P(add(sl, [0, -1.5]))} ${P(add(sl, [6, -5]))}" stroke="${OUT}" stroke-width="${f1(ow * 1000) / 1000}" fill="none" stroke-linecap="round"/>`;
-    } else g += chain([legTop(4), p.rl[0], p.rl[1]], LW, SK) + shoe(p.rl[1]);
+    } else g += limb([legTop(4), p.rl[0], p.rl[1]], LW, SK, SHADE) + shoe(p.rl[1]);
     if (pp.outfit === 'chiton' || pp.outfit === 'armor') {
       const hy = Math.max(p.ll[0][1], p.rl[0][1]) - 4, a = Math.min(p.ll[0][0], p.rl[0][0]) - 8 - lag * .4, b = Math.max(p.ll[0][0], p.rl[0][0]) + 8;
       const d = smooth([at(.2, -12), [a, hy], [(a + b) / 2, hy + 2], [b, hy], at(.2, 12)]);
@@ -148,13 +169,13 @@
       }
     }
     // near arm: arm, then prop, then mitten on top so the hand grips it
-    g += chain([shF, p.ra[0], p.ra[1]], AW, SK);
+    g += limb([shF, p.ra[0], p.ra[1]], AW, SK, SHADE);
     if (fem && !crowd) {
       const b1 = mix(shF, p.ra[0], .55), d1 = perp(nrm(sub(p.ra[0], shF)));
       g += chain([add(b1, mul(d1, 3.6)), add(b1, mul(d1, -3.6))], 1.8, GOLD);
     }
     if (!crowd && s.item) g += prop(s.item, p.ra[1], (s.irot || 0) - lag * 1.5, ow);
-    g += mitten(p.ra[1]);
+    g += mitten(p.ra[1], p.ra[0]);
 
     // head
     const H = p.head;
@@ -163,8 +184,14 @@
     if (s.gaze) { gx = s.gaze[0]; gy = s.gaze[1]; }
     const tilt = f1(nz(sd + 41, t * .4) * 3 + (X.name === 'sad' ? 6 : 0) + (s.tilt || 0));
     let hd = hairBack(pp, ow, C, LINE);
-    hd += `<ellipse rx="${HX}" ry="${HY}" fill="${SK}" stroke="${LINE}" stroke-width="${f1(ow * 1000) / 1000}"/>`;
-    if (!crowd) hd += face(pp, X.name, gx, gy, blinking(sd, t), mouthState(ac.vis, t), ow);
+    if (crowd) hd += `<ellipse rx="${HX}" ry="${HY}" fill="${SK}" stroke="${LINE}" stroke-width="${f1(ow * 1000) / 1000}"/>`;
+    else {   // v3: shaded ball (shadow crescent low-back, gloss top-front), bold outline on top
+      defs += clip(id + 'h', `M ${-HX} 0 A ${HX} ${HY} 0 1 0 ${HX} 0 A ${HX} ${HY} 0 1 0 ${-HX} 0 Z`);
+      hd += `<ellipse rx="${HX}" ry="${HY}" fill="${SHADE}"/><g clip-path="url(#${id}h)"><ellipse cx="2.6" cy="-2.4" rx="${HX * .97}" ry="${HY * .95}" fill="${SK}"/></g>` +
+        `<ellipse cx="-5.5" cy="-11.5" rx="5.2" ry="2.5" fill="#FFFFFF" opacity=".9" transform="rotate(-22 -5.5 -11.5)"/>` +
+        `<ellipse rx="${HX}" ry="${HY}" fill="none" stroke="${LINE}" stroke-width="${f1(ow * 1000) / 1000}"/>`;
+      hd += face(pp, X.name, gx, gy, blinking(sd, t), mouthState(ac.vis, t), ow, id, (cid, d) => { defs += clip(cid, d); });
+    }
     hd += hairFront(pp, ow, C, LINE);
     const sy = 1 + .04 * sq, sx = 1 - .03 * sq, Y = s.y + bobY - hop * sc;
     // the head is a rigid oval: undo squash and the turn's x-scale on it (QA head aspect 1.02-1.12)
@@ -192,38 +219,74 @@
     return '';
   }
 
-  function face(pp, e, gx, gy, blink, ms, ow) {
-    const fem = pp.body === 'f', ex = [-5, 8.4], ey = 2.2;
+  function face(pp, e, gx, gy, blink, ms, ow, id, addClip) {
+    const fem = pp.body === 'f', EX = [-6.6, 9.4], ey = 1.6, iris = pp.eye || IRIS;
     let g = '';
-    const bt = { angry: [-3, 2.5], worried: [2.6, -1.8], sad: [2.6, -1.8], surprised: [-2.2, -2.2], determined: [-1.5, 1.2], smirk: [0, -1.8], laughing: [-1, -1] }[e] || [0, 0];
-    const lift = e === 'surprised' ? -1.8 : 0;
-    ex.forEach((x, k) => { // brows: 80% of the emotion
-      const y0 = ey - 6.4 + lift, sgn = k ? 1 : -1, ins = bt[0] * .5, out = bt[1] * .5;
-      const a = [x - 2.6 * sgn * -1 - (k ? 2.6 : -2.6) + (k ? 0 : 0), y0 + ins];
-      const pIn = [x + (k ? -2.6 : 2.6), y0 + ins], pOut = [x + (k ? 2.8 : -2.8), y0 + out];
-      g += `<path d="M ${P(pIn)} Q ${P([x, y0 - 1.1])} ${P(pOut)}" stroke="${OUT}" stroke-width="${f1(1.16 * 100) / 100}" fill="none" stroke-linecap="round"/>`;
+    const sk = (d, w, col = OUT, x = '') => `<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"${x}/>`;
+    // lid: how far the upper lid drops (0 wide open .. 1 shut); slant: inner corner down (+) or up (-)
+    const [lid, slant] = { neutral: [.22, 0], happy: [.3, -.3], smirk: [.5, .1], sad: [.4, -.7], worried: [.18, -.8], angry: [.42, 1], determined: [.42, .6], surprised: [0, -.2] }[e] || [.22, 0];
+    const inner = x => (x < 2 ? 1 : -1);   // which way the nose side is
+    // brows: thick tapered wedges, 80% of the emotion
+    const bt = { angry: [3.4, -1.6], worried: [-2.6, 1.6], sad: [-2.4, 1.4], surprised: [-2.4, -2.4], determined: [1.8, -.6], smirk: [-.3, -1.6], laughing: [-1.2, -1.2], happy: [-.8, -.8] }[e] || [0, 0];
+    EX.forEach((x, k) => {
+      const s0 = inner(x), rx = (e === 'surprised' ? 5.6 : 5.1) * (k ? 1 : .84), by = ey - 8.6;
+      const pi = [x + s0 * rx * .95, by + bt[0] * .5], po = [x - s0 * rx * 1.15, by + bt[1] * .5], mid = [x, by - 1.4 + (bt[0] + bt[1]) * .2];
+      g += `<path d="M ${P(pi)} Q ${P(add(mid, [0, -1]))} ${P(po)} Q ${P(add(mid, [0, .9]))} ${P(add(pi, [0, 2]))} Z" fill="${OUT}" stroke="${OUT}" stroke-width=".5" stroke-linejoin="round"/>`;
     });
-    ex.forEach((x, k) => {
-      if (pp.scar === 'right' && k === 1) { // Philip lost his right eye at Methone, 354 BC
-        g += `<path d="M ${P([x - 2.4, ey])} Q ${P([x, ey + 1.1])} ${P([x + 2.4, ey])}" stroke="${OUT}" stroke-width="1" fill="none" stroke-linecap="round"/>`;
-        g += `<path d="M ${P([x - 1.2, ey - 6.5])} L ${P([x + 1.6, ey + 4.5])}" stroke="#A8655C" stroke-width="1.1" stroke-linecap="round"/>`;
+    EX.forEach((x, k) => {
+      const s0 = inner(x), rx = (e === 'surprised' ? 5.6 : 5.1) * (k ? 1 : .84), ry = e === 'surprised' ? 5.4 : 4.5, cy = ey;
+      if (pp.scar === 'right' && k === 1) {   // Philip lost his right eye at Methone, 354 BC
+        g += sk(`M ${P([x - rx, cy])} Q ${P([x, cy + 1.6])} ${P([x + rx, cy])}`, 1.6);
+        g += sk(`M ${P([x - 1.6, cy - 7.5])} L ${P([x + 2, cy + 5])}`, 1.4, '#A8655C');
         return;
       }
-      const cx = x + gx * .9, cy = ey + gy * .8;
-      if (blink || e === 'sleep') g += `<path d="M ${P([x - 2.2, ey])} Q ${P([x, ey + 1.3])} ${P([x + 2.2, ey])}" stroke="${OUT}" stroke-width="1" fill="none" stroke-linecap="round"/>`;
-      else g += `<ellipse cx="${f1(cx)}" cy="${f1(cy)}" rx="1.82" ry="${e === 'surprised' ? 3.1 : 2.65}" fill="${OUT}"/>`;
-      if (fem && !blink) { // two tiny lash ticks on the outer corner
-        const ox = k ? cx + 1.6 : cx - 1.6, dir = k ? 1 : -1;
-        g += `<path d="M ${P([ox, cy - 1.8])} l ${f1(dir * 1.3)} -.9 M ${P([ox + dir * .3, cy - .9])} l ${f1(dir * 1.4)} -.3" stroke="${OUT}" stroke-width=".7" stroke-linecap="round"/>`;
+      if (blink || e === 'sleep') { g += sk(`M ${P([x - rx, cy])} Q ${P([x, cy + 1.8])} ${P([x + rx, cy])}`, 1.7); return; }
+      if (e === 'laughing') { g += sk(`M ${P([x - rx, cy + .8])} Q ${P([x, cy - 3.2])} ${P([x + rx, cy + .8])}`, 1.8); return; }   // ^ ^ eyes
+      const top = cy - ry * 1.25, bot = cy + ry * 1.1, eye = `M ${P([x - rx, cy])} Q ${P([x, top])} ${P([x + rx, cy])} Q ${P([x, bot])} ${P([x - rx, cy])} Z`;
+      const cid = `${id}e${k}`; addClip(cid, eye);
+      const ix = x + gx * 1.4, iy = cy + gy * 1 + .4, ir = ry * .74;
+      // lid line: from the inner to the outer corner, lowered by lid and tilted by slant
+      const yi = cy - ry * .2 + slant * ry * .55, yo = cy - ry * .2 - slant * ry * .15, cl0 = top + lid * ry * 2.3;
+      const xi = x + s0 * rx, xo = x - s0 * rx;
+      g += `<path d="${eye}" fill="#FFFFFF"/><g clip-path="url(#${cid})">` +
+        `<circle cx="${f1(ix)}" cy="${f1(iy)}" r="${f1(ir)}" fill="${iris}"/><circle cx="${f1(ix)}" cy="${f1(iy + ir * .15)}" r="${f1(ir * .52)}" fill="${OUT}"/>` +
+        `<circle cx="${f1(ix - ir * .38)}" cy="${f1(iy - ir * .4)}" r="${f1(ir * .32)}" fill="#FFFFFF"/><circle cx="${f1(ix + ir * .4)}" cy="${f1(iy + ir * .35)}" r="${f1(ir * .14)}" fill="#FFFFFF"/>` +
+        `<path d="M ${P([xi, yi])} Q ${P([x, cl0])} ${P([xo, yo])} L ${P([xo, top - 6])} L ${P([xi, top - 6])} Z" fill="${HEAD}"/></g>`;
+      g += sk(`M ${P([xi, yi])} Q ${P([x, cl0])} ${P([xo, yo])}`, 1.8) + sk(`M ${P([x - rx * .8, cy + ry * .35])} Q ${P([x, bot - ry * .3])} ${P([x + rx * .8, cy + ry * .35])}`, .7);
+      if (fem || pp.head === 'diadem') {   // lash flick at the outer corner (kohl wing for Cleopatra)
+        const w = pp.head === 'diadem' ? 2.6 : 1.6;
+        g += sk(`M ${P([xo, yo])} l ${f1(-s0 * w)} ${f1(-w * .7)}`, 1.5);
       }
     });
-    const mx = 2, my = 10.4;
-    if (ms > 0 || e === 'surprised') {
-      const st = Math.max(ms, e === 'surprised' ? 2 : 0), rx = st === 2 ? 2.4 : 1.9, ry = st === 2 ? 2.5 : 1.25;
-      g += `<ellipse cx="${mx}" cy="${f1(my + ry * .4)}" rx="${rx}" ry="${ry}" fill="${MOUTH}" stroke="${OUT}" stroke-width=".6"/>`;
+    // mouth
+    const mx = 2.4, my = 11.4;
+    const shout = ms > 0 || e === 'surprised' || e === 'laughing';
+    if (shout) {
+      const big = ms === 2 || e === 'laughing' || e === 'surprised', w = big ? 5.4 : 4, h = big ? 5.2 : 3;
+      const d = `M ${P([mx - w, my])} Q ${P([mx, my - 1.4])} ${P([mx + w, my])} Q ${P([mx + w * .75, my + h])} ${P([mx, my + h])} Q ${P([mx - w * .75, my + h])} ${P([mx - w, my])} Z`;
+      const cid = `${id}m`; addClip(cid, d);
+      g += `<path d="${d}" fill="${MOUTH}"/><g clip-path="url(#${cid})"><rect x="${mx - w}" y="${my - 2}" width="${2 * w}" height="${f1(1.4 + h * .22)}" fill="${TEETH}"/>` +
+        `<ellipse cx="${mx + .6}" cy="${f1(my + h + .4)}" rx="${f1(w * .6)}" ry="${f1(h * .42)}" fill="${TONGUE}"/></g>` + `<path d="${d}" fill="none" stroke="${OUT}" stroke-width="1.1" stroke-linejoin="round"/>`;
+    } else if (e === 'angry' || e === 'determined' && pp.beard) {   // gritted teeth
+      const w = 4.4, h = 2.6;
+      g += `<rect x="${mx - w}" y="${my - h / 2}" width="${2 * w}" height="${h}" rx="1.3" fill="${TEETH}" stroke="${OUT}" stroke-width="1.1"/>` +
+        sk(`M ${mx - w + .4} ${my} L ${mx + w - .4} ${my}`, .6) + [-2.2, 0, 2.2].map(dx => sk(`M ${mx + dx} ${my - h / 2} L ${mx + dx} ${my + h / 2}`, .55)).join('');
+    } else if (e === 'smirk') {
+      g += sk(`M ${P([mx - 3, my + .4])} Q ${P([mx, my + 1.6])} ${P([mx + 3.4, my - 1.2])}`, 1.3) + sk(`M ${P([mx + 3.1, my - 1.9])} l .9 .9`, .9);
     } else {
-      const c = { happy: -1.8, laughing: -2.2, smirk: -1, sad: 1.6, worried: .8, angry: 1.1 }[e] ?? -.3, sk = e === 'smirk' ? -.9 : 0;
-      g += `<path d="M ${P([mx - 2.6, my])} Q ${P([mx, my - c])} ${P([mx + 2.6, my + sk])}" stroke="${OUT}" stroke-width="1" fill="none" stroke-linecap="round"/>`;
+      const c = { happy: -2.6, sad: 1.8, worried: 1, determined: .4 }[e] ?? -.6;
+      g += sk(`M ${P([mx - 3, my])} Q ${P([mx, my - c * 1.2])} ${P([mx + 3, my])}`, 1.3);
+    }
+    // anime FX
+    if (fem) [EX[0], EX[1]].forEach((x, k) => { g += `<ellipse cx="${f1(x - (k ? -1 : 1))}" cy="${f1(ey + 6.6)}" rx="${k ? 3 : 2.4}" ry="1.2" fill="#F08AA2" opacity=".5"/>`; });
+    if (e === 'angry') {   // anger vein
+      const c0 = [15.2, -1.5];
+      g += [[1, 1], [-1, 1], [1, -1], [-1, -1]].map(([a, b]) => sk(`M ${P(add(c0, [a * .8, b * 2.8]))} Q ${P(add(c0, [a * .7, b * .7]))} ${P(add(c0, [a * 2.8, b * .8]))}`, 1.3, '#E0303A')).join('');
+    }
+    if (e === 'worried' || e === 'surprised' || e === 'sad') {   // sweat drop
+      const c0 = [19.5, 2];
+      g += `<path d="M ${P(add(c0, [0, -5]))} Q ${P(add(c0, [3, 0]))} ${P(add(c0, [0, 2.6]))} Q ${P(add(c0, [-3, 0]))} ${P(add(c0, [0, -5]))} Z" fill="#9FD8F5" stroke="${OUT}" stroke-width=".8"/>` +
+        `<ellipse cx="${f1(c0[0] - .8)}" cy="${f1(c0[1] + .2)}" rx=".6" ry="1.1" fill="#FFFFFF"/>`;
     }
     return g;
   }
@@ -248,12 +311,15 @@
       g += cs.map(q => `<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="6.2" fill="${LINE}"/>`).join('').replace(/r="6.2"/g, `r="${f1(6.2 + ow)}"`);
       g += cs.map(q => `<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="6.2" fill="${c}"/>`).join('');
     }
+    const gl = (a0, a1, o) => `<path d="M ${arcPts(a0, a1, o, 6).map(P).join(' L ')}" stroke="${lighter(c, .45)}" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".85"/>`;
+    if (pp.hair === 'bob' && c !== CROWD) g += gl(Math.PI * 1.3, Math.PI * 1.55, .8);
+    if (pp.hair === 'curls' && c !== CROWD) g += arcPts(Math.PI * 1.05, Math.PI * 1.75, 2.4, 4).map(q => `<circle cx="${f1(q[0] - 1.2)}" cy="${f1(q[1] - 1.4)}" r="1.4" fill="${lighter(c, .5)}" opacity=".8"/>`).join('');
     if (pp.hair === 'short') g += S(poly([...arcPts(Math.PI * .95, Math.PI * 1.85, 2.2, 14), [HX * .82, -8.5], [-3, -11.5], [-HX + 3, 3]]));
     if (pp.hair === 'grey') g += S(poly([...arcPts(Math.PI * .8, Math.PI * 1.12, 2, 6), ...arcPts(Math.PI * 1.12, Math.PI * .8, -4, 6)]));
     if (pp.beard) { // follows the jaw from ear to ear, leaves the mouth clear
       const bc = C(pp.beardCol || pp.hairCol || '#2A1D16'), low = pp.beard === 'point' ? 9 : 5;
       const outer = arcPts(Math.PI * .1, Math.PI * .9, 1.8, 16).map(q => [q[0], q[1] + Math.max(0, q[1]) * (low / HY) * (1 - Math.abs(q[0]) / HX)]);
-      const inner = [[-15, 7], [-6, 13.4], [2, 13.8], [10, 13.4], [16.5, 6.5]];
+      const inner = [[-15, 7], [-7, 15.6], [2.4, 18.4], [11, 15.6], [16.5, 6.5]];   // v3: opening clears the bigger mouth
       g += `<path d="${poly([...outer, ...inner])}" fill="${bc}" stroke="${LINE}" stroke-width="${w}" stroke-linejoin="round"/>`;
     }
     if (pp.head === 'diadem') {
@@ -265,7 +331,7 @@
     if (pp.head === 'wreath') g += arcPts(Math.PI * 1.05, Math.PI * 1.95, .5, 8).map((q, k) => `<ellipse cx="${f1(q[0])}" cy="${f1(q[1])}" rx="3.6" ry="1.7" transform="rotate(${f1((Math.PI * 1.05 + k * Math.PI * .9 / 8) * 57.3 + 90)} ${P(q)})" fill="${GOLD}" stroke="${OUT}" stroke-width="${w}"/>`).join('');
     if (pp.head === 'helmet') {
       const dome = arcPts(Math.PI * .92, Math.PI * 2.0, 2.4, 18);
-      g += `<path d="${poly([...dome, [HX + 2.4, 2], [13, 2], [13, -5], [-3, -5], [-6, 9], [-HX - 1, 9]])}" fill="#A87438" stroke="${OUT}" stroke-width="${w}" stroke-linejoin="round"/>`;
+      g += `<path d="${poly([...dome, [HX + 2.4, 2], [16.5, 2], [16.5, -12], [-12, -12], [-13.5, 9], [-HX - 1, 9]])}" fill="#A87438" stroke="${OUT}" stroke-width="${w}" stroke-linejoin="round"/>`;
       const base = onHead(Math.PI * 1.5, 2.4);
       g += `<path d="M ${P(add(base, [-9, 1]))} Q ${P(add(base, [-2, -15]))} ${P(add(base, [16, -6]))} Q ${P(add(base, [4, -6]))} ${P(add(base, [8, 1]))} Z" fill="#9E2F2A" stroke="${OUT}" stroke-width="${w}" stroke-linejoin="round"/>`;
     }

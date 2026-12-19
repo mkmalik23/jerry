@@ -1,5 +1,10 @@
 # Visual, Acting & Editing Style Rules (`Secretive History`)
 
+## 0c. THUMBNAIL STYLE CHARACTERS — 2026-12-19 (test, awaiting the creator's approval)
+Creator asked for characters like Miko's thumbnails (style only; our own cast, never his mascot). Puppets v3: bold outline,
+base + shadow + gloss shading, big glossy almond eyes with heavy lids, toothy mouths, cartoon fists, anime FX
+(anger vein, sweat drop, blush). Thumbnails: painted Flow/Imagen prompt per Short (see the script file).
+
 ## 0b. WORKFLOW PATCH — 2026-12-19
 Measured QA, word-locked camera briefs, 1 fps pacing audit: `brand/specs/workflow_patch_measurable_qa.md`.
 Word timings stay on Rhubarb voiced spans until Whisper's model host (huggingface.co) is allowed.
