@@ -1,5 +1,21 @@
 # Visual, Acting & Editing Style Rules (`Secretive History`)
 
+## 0. CURRENT LOCK — 2026-12-19: Miko Tier A (overrides sections 1–4 below where they conflict)
+- **Reference:** Miko channel (videos D6KvIriFvXQ, MGZdDZyQUGg = Tier A; i6uMvou3VYI, JjM6StimdM4 = Tier B anime moments).
+- **Characters:** round white heads, simple dot/lash eyes, flat-fill curvy bodies, soft rim light. Engine: figures (MIT) + puppet style.
+- **Sets:** clean low-texture 3D (Blender), shallow depth of field, bokeh, floating dust, warm practical lights.
+- **Palette:** twilight indigo/navy base, warm amber practicals, **one signature gold** for Cleopatra, the fate clock and badges.
+- **Edit:** flash-forward hook (0–3 s), 3–5 s shots, slow push-ins, whip/dip cuts, no dead air.
+- **Voice:** first-person Vespera monologue; court voices from `voice_cast.json`.
+- **Text:** synced captions (3–5 words), fate clock, 1–2 source badges ("Plutarch, Life of Alexander 9"), name tag on first appearance.
+- **Sound:** synthesized room tone, low drone, signature fate-clock chime, whooshes on cuts, soft hits. -14 LUFS.
+- **B moment:** one Google Flow hero shot per Short, prompted from the character reference sheet.
+- **Format:** 1080×1920, 30 fps, 60–90 s.
+
+---
+_Older lock below (2026-12-16), kept for reference._
+
+
 **Locked Date:** 2026-12-16  
 **Reference Benchmark:** `Vanta-Drama` (`3l8S-vJTo1k`)
 

@@ -1,0 +1,103 @@
+// stage.js — draws a Tier A Short as a pure function of t: plate + puppets + dust + overlays.
+(function (root) {
+  const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const eio = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  const eo = x => 1 - Math.pow(1 - cl(x), 3);
+  const hsh = (a, b = 0) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
+  const win = (t, a, b, f = .3) => Math.min(cl((t - a) / f), cl((b - t) / f));
+  const pop = (t, a) => { if (t < a) return 0; const u = t - a, w = 14; return 1 - Math.exp(-5 * u) * Math.cos(w * u); };
+  const CLOCK = `<svg viewBox="-50 -50 100 100" class="dial"><circle r="44" fill="rgba(20,14,40,.55)" stroke="#e7b555" stroke-width="4"/>
+    ${[...Array(12)].map((_, k) => { const a = k * Math.PI / 6; return `<line x1="${36 * Math.cos(a)}" y1="${36 * Math.sin(a)}" x2="${41 * Math.cos(a)}" y2="${41 * Math.sin(a)}" stroke="#e7b555" stroke-width="${k % 3 ? 2 : 4}"/>`; }).join('')}
+    <line class="hand" x1="0" y1="6" x2="0" y2="-34" stroke="#fff4dc" stroke-width="4" stroke-linecap="round"/><circle r="5" fill="#e7b555"/></svg>`;
+
+  function el(tag, cls, html = '') { const e = document.createElement(tag); if (cls) e.className = cls; e.innerHTML = html; return e; }
+
+  root.Stage = async function (host, D) {
+    const imgs = {};
+    for (const k of D.plates) { const i = el('img', 'plate'); i.src = `public/plates/${k}.png`; host.appendChild(i); imgs[k] = i; }
+    await Promise.all(Object.values(imgs).map(i => i.decode()));
+    const pup = el('div', 'layer'); host.appendChild(pup);
+    const cv = el('canvas', 'layer'); cv.width = D.W; cv.height = D.H; host.appendChild(cv); const cx = cv.getContext('2d');
+    const grade = el('div', 'layer grade'); host.appendChild(grade);
+    const tint = el('div', 'layer tint'); host.appendChild(tint);
+    const dip = el('div', 'layer dip'); host.appendChild(dip);
+    const clock = el('div', 'clock', CLOCK + '<div class="ct"><b>PHILIP II</b><span>DIES · 336 BC</span><i>ONE YEAR LEFT</i></div>'); host.appendChild(clock);
+    const hand = clock.querySelector('.hand');
+    const cup = el('div', 'cup', '<svg viewBox="-10 -12 20 20"><path d="M -6 -10 L 6 -10 Q 6 -1 0 0 Q -6 -1 -6 -10 Z" fill="#e7b555"/><line x1="0" y1="0" x2="0" y2="6" stroke="#e7b555" stroke-width="2"/><line x1="-4" y1="6" x2="4" y2="6" stroke="#e7b555" stroke-width="2"/></svg>'); host.appendChild(cup);
+    const title = el('div', 'title'); host.appendChild(title);
+    const tag = el('div', 'tag'); host.appendChild(tag);
+    const badge = el('div', 'badge'); host.appendChild(badge);
+    const cap = el('div', 'cap'); host.appendChild(cap);
+    const end = el('div', 'end', `<div class="l0">${D.end.l0}</div><div class="rule"></div><div class="l1">${D.end.l1}</div><div class="l2">${D.end.l2}</div>`); host.appendChild(end);
+    let lastCap = -1, lastShot = -1;
+
+    function dust(t, shot) {
+      cx.clearRect(0, 0, D.W, D.H);
+      const dim = shot.end ? .5 : 1;
+      for (let i = 0; i < 9; i++) { // big soft bokeh orbs (foreground)
+        const x = (hsh(i, 1) * D.W + t * (8 + 10 * hsh(i, 2))) % (D.W + 300) - 150, y = hsh(i, 3) * D.H + 30 * Math.sin(t * .3 + i);
+        const r = 60 + 90 * hsh(i, 4), g = cx.createRadialGradient(x, y, 0, x, y, r);
+        const a = (.05 + .07 * hsh(i, 5)) * dim * (.7 + .3 * Math.sin(t * .8 + i * 2));
+        g.addColorStop(0, `rgba(255,190,110,${a})`); g.addColorStop(.75, `rgba(255,170,90,${a * .7})`); g.addColorStop(1, 'rgba(255,170,90,0)');
+        cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fill();
+      }
+      for (let i = 0; i < 70; i++) { // dust motes catching the light
+        const sp = 6 + 14 * hsh(i, 7), x = (hsh(i, 8) * D.W + 25 * Math.sin(t * .4 + i)) % D.W, y = (hsh(i, 9) * D.H - t * sp + D.H * 10) % D.H;
+        const a = (.25 + .5 * hsh(i, 10)) * (.5 + .5 * Math.sin(t * 1.3 + i)) * dim;
+        cx.fillStyle = `rgba(255,226,170,${a})`; cx.beginPath(); cx.arc(x, y, 1 + 2.2 * hsh(i, 11), 0, 7); cx.fill();
+      }
+    }
+
+    function render(t) {
+      let si = D.shots.findIndex(s => t >= s.t0 && t < s.t1); if (si < 0) si = D.shots.length - 1;
+      const S = D.shots[si], lt = t - S.t0, u = lt / (S.t1 - S.t0);
+      // plate with a slow push and depth blur
+      for (const k in imgs) imgs[k].style.display = k === S.plate ? 'block' : 'none';
+      const z = S.z[0] + (S.z[1] - S.z[0]) * eio(u);
+      imgs[S.plate].style.transform = `translate(${S.pan[0] * u}px,${S.pan[1] * u}px) scale(${z})`;
+      imgs[S.plate].style.filter = `blur(${S.blur}px) brightness(.92) saturate(1.05)`;
+      // puppets (same push, a little stronger, for parallax)
+      const zp = 1 + (z - 1) * 1.35;
+      pup.style.transform = `scale(${zp})`;
+      pup.innerHTML = S.actors.length ? PUPPET.svg({ w: D.W, h: D.H, actors: S.actors, rim: '#ffbf6b' }, lt) : '';
+      dust(t, S);
+      // cut dip + hook flash
+      const sinceCut = si > 0 ? lt : 9, toCut = S.t1 - t;
+      dip.style.opacity = Math.max(cl(1 - sinceCut / .12) * .85, cl(1 - toCut / .06) * .5);
+      if (S.flash != null && lt >= S.flash) { const k = lt - S.flash; tint.style.background = k < .08 ? '#fff' : S.tint; tint.style.opacity = k < .08 ? .9 : cl(.75 - k * .4); }
+      else tint.style.opacity = 0;
+      // fate clock
+      const C = S.clock;
+      if (C && lt >= C.t0) {
+        const k = pop(lt, C.t0); let x = 790, y = 360, s = 1.25;
+        if (C.who !== 'corner') {
+          const a = S.actors.find(q => q.who === C.who), st = FIGURES._.actorState(a, lt);
+          x = st.s.x; y = st.s.y - 122 * st.sc - 40 - 150; s = 1.6;
+        }
+        clock.style.opacity = cl((lt - C.t0) / .2);
+        clock.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) scale(${s * k})`;
+        hand.setAttribute('transform', `rotate(${(lt - C.t0) * 120})`);
+      } else clock.style.opacity = 0;
+      // thrown cup
+      if (S.cup && lt >= S.cup[0] && lt <= S.cup[1] + .05) {
+        const q = cl((lt - S.cup[0]) / (S.cup[1] - S.cup[0])), [a, b] = [S.cup[2], S.cup[3]];
+        const x = a[0] + (b[0] - a[0]) * q, y = a[1] + (b[1] - a[1]) * q - 160 * Math.sin(Math.PI * q);
+        cup.style.opacity = 1; cup.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) rotate(${q * 540}deg)`;
+      } else cup.style.opacity = 0;
+      // title card, tags, source badge
+      const T = S.title; title.style.opacity = T ? win(lt, T[1], T[2], .25) : 0;
+      if (T) { title.textContent = T[0]; title.style.letterSpacing = `${.3 + .06 * cl((lt - T[1]) / (T[2] - T[1]))}em`; }
+      const G = S.tag; if (G) { tag.textContent = G[0]; const o = win(lt, G[1], G[2]); tag.style.opacity = o; tag.style.transform = `translateX(${(1 - eo((lt - G[1]) / .4)) * -40}px)`; } else tag.style.opacity = 0;
+      const B = S.badge; if (B) { badge.innerHTML = `<em>SOURCE</em>${B[0]}`; badge.style.opacity = win(lt, B[1], B[2]); } else badge.style.opacity = 0;
+      // captions
+      const ci = D.caps.findIndex(c => t >= c.s && t < c.e);
+      if (ci !== lastCap) { cap.className = 'cap ' + (ci >= 0 ? D.caps[ci].mode : ''); cap.innerHTML = ci >= 0 ? D.caps[ci].words.map(w => `<span>${w.w}</span> `).join('') : ''; lastCap = ci; }
+      if (ci >= 0) { const sp = cap.children; D.caps[ci].words.forEach((w, j) => sp[j].className = t >= w.s ? 'on' : ''); cap.style.opacity = S.end ? 0 : 1; } else cap.style.opacity = 0;
+      // end card
+      end.style.opacity = S.end ? cl(lt / .6) : 0;
+      if (S.end) end.style.transform = `scale(${1.05 - .05 * eo(lt / .8)})`;
+      lastShot = si;
+    }
+    return { render };
+  };
+})(window);

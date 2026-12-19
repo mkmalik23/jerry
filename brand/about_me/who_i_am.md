@@ -13,7 +13,7 @@ Updated: 2026-12-19 (from the grill-me interview; no old scripts yet)
 - Spend: **$0** for now. Invest more only once the channel starts working.
 
 ## Content
-- Format: YouTube Shorts, 45–60 s, 9:16.
+- Format: YouTube Shorts, 60–90 s, 9:16 (Shorts may run up to 3 min). Locked 2026-12-19.
 - Weekly mix: **4 standalone + 3 serialized** Shorts.
   - Standalone: ancient royal secrets (Egypt, Macedon, Rome, Persia). **Dramatized freely**, inspired by history. May expand to any era/palace later.
   - Serialized: continues the **Philip II assassination arc** (337–336 BC) with Cleopatra VII as "Vespera" (see `brand/story_bible/`).

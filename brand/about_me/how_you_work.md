@@ -13,14 +13,21 @@ Updated: 2026-12-19
 - Keep a **3-day buffer** of approved, scheduled Shorts so a missed approval day never breaks the streak.
 - Publish time: **US evening (~6–8 pm US Eastern = 23:00–01:00 UK)**. Creator's time zone: **UK (Europe/London)**.
 
-## Production ($0) — updated 2026-12-19
-- Look: **2D painted anime illustration** (inspiration: the creator's own earlier Short), not 3D CG.
-- Images: the creator's **Google Flow stills** (characters + sets). Claude animates them for free on CPU:
-  MiDaS depth → depth-parallax camera moves, Rhubarb lip-sync (jaw warp), blinks, breathing, torch flicker, smoke.
-- Characters don't walk or gesture (that needs a GPU or paid AI video). Revisit when the channel earns.
-- Blender is kept only for optional CG inserts; it doesn't match the painted look.
-- Images live on the creator's computer. On the **first Remote Control connection**, copy the library into a tracked repo folder (compressed) so daily runs never depend on the computer again.
-- Renderer for the final edit (Remotion vs HyperFrames): **render one test Short in each; creator picks.**
+## Production ($0) — updated 2026-12-19 (Miko Tier A look)
+- Look: **Miko Tier A**. Round-head 2D puppet characters (white round heads, flat fills, soft rim glow) inside
+  clean 3D Blender sets with bokeh, dust motes and a **twilight indigo** grade plus one gold pop colour.
+- Character engine: **cherifya/figures** (MIT), extended with a curvy "puppet" body style. Characters walk,
+  gesture, blink, emote and lip-sync from a JSON scene script. Whole cast in one style.
+- Cleopatra / Vespera: round head, Egyptian bob, gold diadem, kohl lashes, hourglass figure in a fitted
+  white-gold gown with slit and gold armbands. Attractive but YouTube-safe (no nudity).
+- Big moments ("B moments"): **1 Google Flow hero shot per Short**. Claude writes the prompt plus a character
+  reference sheet; the creator pastes it into Flow.
+- Narration: first-person Vespera (Kokoro voice cast). Synced captions stay on.
+- Signature device: **fate clock** (gold countdown above a figure to their recorded death) + code-made chime.
+- 1–2 real-history **source badges** per Short.
+- All SFX and music synthesized in code. $0.
+- Renderer: HyperFrames (recommended after the test: faster than Remotion, identical frames).
+- Images and the old painted-stills pipeline are archived as an option, not the default.
 
 ## Research
 - Ideas table is local: `brand/ideas_table.md` (the `research` skill). The old Canva table is reference only.

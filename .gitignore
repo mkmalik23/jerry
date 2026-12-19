@@ -23,6 +23,8 @@ node_modules/
 05_Projects/*/output/
 05_Projects/*/tmp_*/
 05_Projects/*/qa_*/
+05_Projects/*/qa/
+05_Projects/*/node_modules
 
 # Heavy local binaries, ML models & research downloads
 tools/models/

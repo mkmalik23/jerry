@@ -1,0 +1,146 @@
+{
+ "lines": [
+  {
+   "id": "H01",
+   "cast": "cleopatra",
+   "mode": "monologue",
+   "text": "Aegae, one year from tonight. A king walks into a theatre without his guards... and never walks out.",
+   "speaker": "CLEOPATRA VII (VESPERA)",
+   "file": "audio/H01.wav",
+   "start": 0.6,
+   "dur": 5.781
+  },
+  {
+   "id": "L01",
+   "cast": "cleopatra",
+   "mode": "monologue",
+   "text": "Every king dies twice. Once in history... and once on the night someone decides it.",
+   "speaker": "CLEOPATRA VII (VESPERA)",
+   "file": "audio/L01.wav",
+   "start": 7.331,
+   "dur": 4.992
+  },
+  {
+   "id": "L02",
+   "cast": "cleopatra",
+   "mode": "monologue",
+   "text": "Pella, three thirty-seven B.C. Philip of Macedon takes his seventh wife tonight. And I know how this marriage ends.",
+   "speaker": "CLEOPATRA VII (VESPERA)",
+   "file": "audio/L02.wav",
+   "start": 12.673,
+   "dur": 7.296
+  },
+  {
+   "id": "L03",
+   "cast": "cleopatra",
+   "mode": "monologue",
+   "text": "Her uncle, Attalus, raises his cup and prays for a legitimate heir. The hall goes silent.",
+   "speaker": "CLEOPATRA VII (VESPERA)",
+   "file": "audio/L03.wav",
+   "start": 20.319,
+   "dur": 5.525
+  },
+  {
+   "id": "L03b",
+   "cast": "cleopatra",
+   "mode": "monologue",
+   "text": "Because the king's heir is already in the room. Alexander. Nineteen years old.",
+   "speaker": "CLEOPATRA VII (VESPERA)",
+   "file": "audio/L03b.wav",
+   "start": 26.795,
+   "dur": 4.821
+  },
+  {
+   "id": "L04",
+   "cast": "alexander",
+   "mode": "dialogue",
+   "text": "Then what am I, Attalus? A bastard?",
+   "speaker": "PRINCE / KING ALEXANDER",
+   "file": "audio/L04.wav",
+   "start": 31.966,
+   "dur": 2.603
+  },
+  {
+   "id": "L04b",
+   "cast": "cleopatra",
+   "mode": "monologue",
+   "text": "He hurls his cup straight at Attalus's head.",
+   "speaker": "CLEOPATRA VII (VESPERA)",
+   "file": "audio/L04b.wav",
+   "start": 34.819,
+   "dur": 2.453
+  },
+  {
+   "id": "L05",
+   "cast": "king_philip_ii",
+   "mode": "dialogue",
+   "text": "Sit down, boy! Sit down, or by Zeus, I will put you down myself!",
+   "speaker": "KING PHILIP II",
+   "file": "audio/L05.wav",
+   "start": 37.622,
+   "dur": 3.989
+  },
+  {
+   "id": "L06",
+   "cast": "cleopatra",
+   "mode": "monologue",
+   "text": "The king draws his sword... and falls flat between the couches.",
+   "speaker": "CLEOPATRA VII (VESPERA)",
+   "file": "audio/L06.wav",
+   "start": 42.461,
+   "dur": 3.563
+  },
+  {
+   "id": "L07",
+   "cast": "alexander",
+   "mode": "dialogue",
+   "text": "Look, Macedonians. The man who would cross into Asia cannot cross from one couch to another.",
+   "speaker": "PRINCE / KING ALEXANDER",
+   "file": "audio/L07.wav",
+   "start": 46.374,
+   "dur": 5.995
+  },
+  {
+   "id": "L08",
+   "cast": "cleopatra",
+   "mode": "monologue",
+   "text": "Everyone laughs too late. But I'm watching the one guard who doesn't laugh at all.",
+   "speaker": "CLEOPATRA VII (VESPERA)",
+   "file": "audio/L08.wav",
+   "start": 52.619,
+   "dur": 4.459
+  },
+  {
+   "id": "L09",
+   "cast": "cleopatra",
+   "mode": "monologue",
+   "text": "His name is Pausanias. The king's own bodyguard. And Attalus once did something to him that nobody here will say out loud.",
+   "speaker": "CLEOPATRA VII (VESPERA)",
+   "file": "audio/L09.wav",
+   "start": 58.027,
+   "dur": 7.957
+  },
+  {
+   "id": "L10",
+   "cast": "cleopatra",
+   "mode": "monologue",
+   "text": "He begged the king for justice. The king gave him gifts... and gave Attalus an army.",
+   "speaker": "CLEOPATRA VII (VESPERA)",
+   "file": "audio/L10.wav",
+   "start": 66.335,
+   "dur": 4.864
+  },
+  {
+   "id": "L11",
+   "cast": "cleopatra",
+   "mode": "monologue",
+   "text": "Within a year, he will kill this king. Unless I stop him... or help him.",
+   "speaker": "CLEOPATRA VII (VESPERA)",
+   "file": "audio/L11.wav",
+   "start": 71.549,
+   "dur": 3.989
+  }
+ ],
+ "endCard": 76.088,
+ "total": 79.088
+}
