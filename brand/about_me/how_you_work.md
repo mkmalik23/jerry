@@ -14,6 +14,7 @@ Updated: 2026-12-19
 - Publish time: **US evening (~6–8 pm US Eastern = 23:00–01:00 UK)**. Creator's time zone: **UK (Europe/London)**.
 
 ## Production ($0) — updated 2026-12-19 (Miko Tier A look)
+- Rulebook: `brand/specs/miko_2_5d_master_spec.md` + the creator's 4 overrides in `brand/style.md` §0a.
 - Look: **Miko Tier A**. Round-head 2D puppet characters (white round heads, flat fills, soft rim glow) inside
   clean 3D Blender sets with bokeh, dust motes and a **twilight indigo** grade plus one gold pop colour.
 - Character engine: **cherifya/figures** (MIT), extended with a curvy "puppet" body style. Characters walk,

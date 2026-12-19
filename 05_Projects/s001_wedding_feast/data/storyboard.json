@@ -1,0 +1,982 @@
+{
+ "meta": {
+  "title": "S001 The Wedding Feast \u2014 Part 1",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "audio_file": "/public/audio/mix.wav",
+  "music_file": "synthesized in build_audio.py"
+ },
+ "shots": [
+  {
+   "shot_id": "S01",
+   "start_ms": 0,
+   "end_ms": 7712,
+   "scene_id": "theatre",
+   "camera": {
+    "type": "push_in",
+    "start_scale": 1.0,
+    "end_scale": 1.12,
+    "pan_x": [
+     0,
+     30
+    ],
+    "shake": false
+   },
+   "characters": [
+    {
+     "char_id": "philip",
+     "pose": "standing",
+     "expression_track": "neutral",
+     "x": 140,
+     "y": 1560,
+     "scale": 4.6,
+     "flip_x": false,
+     "rim_light": "rgba(244, 180, 41, 0.55)"
+    },
+    {
+     "char_id": "pausanias",
+     "pose": "standing",
+     "expression_track": "neutral",
+     "x": 1250,
+     "y": 1560,
+     "scale": 4.6,
+     "flip_x": true,
+     "rim_light": "rgba(244, 180, 41, 0.55)"
+    }
+   ],
+   "ui_overlay": {
+    "type": "gold_timer",
+    "label": "PHILIP II \u00b7 DIES 336 BC \u00b7 ONE YEAR LEFT",
+    "anchor_char": "philip",
+    "offset_y": -150
+   },
+   "sfx": [
+    {
+     "file": "chime.wav",
+     "at_ms": 1200,
+     "volume": 0.22
+    },
+    {
+     "file": "sting.wav",
+     "at_ms": 6809,
+     "volume": 0.45
+    },
+    {
+     "file": "whoosh.wav",
+     "at_ms": 7462,
+     "volume": 0.1
+    }
+   ]
+  },
+  {
+   "shot_id": "S02",
+   "start_ms": 7712,
+   "end_ms": 13577,
+   "scene_id": "hall_dais",
+   "camera": {
+    "type": "push_in",
+    "start_scale": 1.04,
+    "end_scale": 1.12,
+    "pan_x": [
+     0,
+     -30
+    ],
+    "shake": false
+   },
+   "characters": [
+    {
+     "char_id": "cleopatra",
+     "pose": "hands_hips",
+     "expression_track": "auto_lipsync",
+     "x": 560,
+     "y": 2560,
+     "scale": 11,
+     "flip_x": false,
+     "rim_light": "rgba(244, 180, 41, 0.55)"
+    }
+   ],
+   "ui_overlay": null,
+   "sfx": [
+    {
+     "file": "whoosh.wav",
+     "at_ms": 5615,
+     "volume": 0.1
+    }
+   ]
+  },
+  {
+   "shot_id": "S03",
+   "start_ms": 13577,
+   "end_ms": 18696,
+   "scene_id": "hall_wide",
+   "camera": {
+    "type": "push_in",
+    "start_scale": 1.0,
+    "end_scale": 1.08,
+    "pan_x": [
+     0,
+     30
+    ],
+    "shake": false
+   },
+   "characters": [
+    {
+     "char_id": "guest",
+     "pose": "standing",
+     "expression_track": "neutral",
+     "x": 150,
+     "y": 1760,
+     "scale": 5.0,
+     "flip_x": false,
+     "rim_light": "crowd"
+    },
+    {
+     "char_id": "guestf",
+     "pose": "standing",
+     "expression_track": "neutral",
+     "x": 960,
+     "y": 1760,
+     "scale": 5.0,
+     "flip_x": true,
+     "rim_light": "crowd"
+    },
+    {
+     "char_id": "bride",
+     "pose": "standing",
+     "expression_track": "happy",
+     "x": 640,
+     "y": 1470,
+     "scale": 3.6,
+     "flip_x": true,
+     "rim_light": "rgba(244, 180, 41, 0.55)"
+    },
+    {
+     "char_id": "philip",
+     "pose": "holding",
+     "expression_track": "happy",
+     "x": 420,
+     "y": 1470,
+     "scale": 3.6,
+     "flip_x": false,
+     "rim_light": "rgba(244, 180, 41, 0.55)"
+    }
+   ],
+   "ui_overlay": null,
+   "sfx": [
+    {
+     "file": "whoosh.wav",
+     "at_ms": 4869,
+     "volume": 0.1
+    }
+   ]
+  },
+  {
+   "shot_id": "S04",
+   "start_ms": 18696,
+   "end_ms": 21677,
+   "scene_id": "hall_dais",
+   "camera": {
+    "type": "push_in",
+    "start_scale": 1.02,
+    "end_scale": 1.1,
+    "pan_x": [
+     0,
+     -30
+    ],
+    "shake": false
+   },
+   "characters": [
+    {
+     "char_id": "philip",
+     "pose": "standing",
+     "expression_track": "happy",
+     "x": 540,
+     "y": 2520,
+     "scale": 10.5,
+     "flip_x": true,
+     "rim_light": "rgba(244, 180, 41, 0.55)"
+    }
+   ],
+   "ui_overlay": {
+    "type": "gold_timer",
+    "label": "PHILIP II \u00b7 DIES 336 BC \u00b7 ONE YEAR LEFT",
+    "anchor_char": "philip",
+    "offset_y": -150
+   },
+   "sfx": [
+    {
+     "file": "chime.wav",
+     "at_ms": 2473,
+     "volume": 0.24
+    },
+    {
+     "file": "whoosh.wav",
+     "at_ms": 2731,
+     "volume": 0.1
+    }
+   ]
+  },
+  {
+   "shot_id": "S05",
+   "start_ms": 21677,
+   "end_ms": 26277,
+   "scene_id": "hall_couch",
+   "camera": {
+    "type": "push_in",
+    "start_scale": 1.0,
+    "end_scale": 1.08,
+    "pan_x": [
+     0,
+     30
+    ],
+    "shake": false
+   },
+   "characters": [
+    {
+     "char_id": "attalus",
+     "pose": "holding",
+     "expression_track": "neutral",
+     "x": 470,
+     "y": 1880,
+     "scale": 7.2,
+     "flip_x": false,
+     "rim_light": "rgba(244, 180, 41, 0.55)"
+    }
+   ],
+   "ui_overlay": null,
+   "sfx": [
+    {
+     "file": "whoosh.wav",
+     "at_ms": 4350,
+     "volume": 0.1
+    }
+   ]
+  },
+  {
+   "shot_id": "S06",
+   "start_ms": 26277,
+   "end_ms": 28352,
+   "scene_id": "hall_low",
+   "camera": {
+    "type": "push_in",
+    "start_scale": 1.0,
+    "end_scale": 1.05,
+    "pan_x": [
+     0,
+     -30
+    ],
+    "shake": false
+   },
+   "characters": [
+    {
+     "char_id": "guest",
+     "pose": "standing",
+     "expression_track": "neutral",
+     "x": 220,
+     "y": 1640,
+     "scale": 4.2,
+     "flip_x": false,
+     "rim_light": "crowd"
+    },
+    {
+     "char_id": "guestf",
+     "pose": "standing",
+     "expression_track": "neutral",
+     "x": 420,
+     "y": 1600,
+     "scale": 3.6,
+     "flip_x": false,
+     "rim_light": "crowd"
+    },
+    {
+     "char_id": "guest",
+     "pose": "standing",
+     "expression_track": "neutral",
+     "x": 700,
+     "y": 1600,
+     "scale": 3.6,
+     "flip_x": true,
+     "rim_light": "crowd"
+    },
+    {
+     "char_id": "guest",
+     "pose": "standing",
+     "expression_track": "neutral",
+     "x": 900,
+     "y": 1660,
+     "scale": 4.4,
+     "flip_x": true,
+     "rim_light": "crowd"
+    }
+   ],
+   "ui_overlay": null,
+   "sfx": [
+    {
+     "file": "whoosh.wav",
+     "at_ms": 1825,
+     "volume": 0.1
+    }
+   ]
+  },
+  {
+   "shot_id": "S07",
+   "start_ms": 28352,
+   "end_ms": 33637,
+   "scene_id": "hall_low",
+   "camera": {
+    "type": "push_in",
+    "start_scale": 1.0,
+    "end_scale": 1.1,
+    "pan_x": [
+     0,
+     30
+    ],
+    "shake": false
+   },
+   "characters": [
+    {
+     "char_id": "alexander",
+     "pose": "crouch",
+     "expression_track": "sad",
+     "x": 560,
+     "y": 1760,
+     "scale": 6.6,
+     "flip_x": true,
+     "rim_light": "rgba(244, 180, 41, 0.55)"
+    }
+   ],
+   "ui_overlay": null,
+   "sfx": [
+    {
+     "file": "whoosh.wav",
+     "at_ms": 5035,
+     "volume": 0.1
+    }
+   ]
+  },
+  {
+   "shot_id": "S08",
+   "start_ms": 33637,
+   "end_ms": 36936,
+   "scene_id": "hall_door",
+   "camera": {
+    "type": "push_in",
+    "start_scale": 1.04,
+    "end_scale": 1.12,
+    "pan_x": [
+     0,
+     -30
+    ],
+    "shake": false
+   },
+   "characters": [
+    {
+     "char_id": "alexander",
+     "pose": "standing",
+     "expression_track": "auto_lipsync",
+     "x": 540,
+     "y": 2520,
+     "scale": 11,
+     "flip_x": false,
+     "rim_light": "rgba(244, 180, 41, 0.55)"
+    }
+   ],
+   "ui_overlay": null,
+   "sfx": [
+    {
+     "file": "whoosh.wav",
+     "at_ms": 3049,
+     "volume": 0.1
+    }
+   ]
+  },
+  {
+   "shot_id": "S09",
+   "start_ms": 36936,
+   "end_ms": 39719,
+   "scene_id": "hall_couch",
+   "camera": {
+    "type": "push_in",
+    "start_scale": 1.0,
+    "end_scale": 1.05,
+    "pan_x": [
+     0,
+     30
+    ],
+    "shake": false
+   },
+   "characters": [
+    {
+     "char_id": "alexander",
+     "pose": "hold_up",
+     "expression_track": "angry",
+     "x": 250,
+     "y": 1780,
+     "scale": 5.4,
+     "flip_x": false,
+     "rim_light": "rgba(244, 180, 41, 0.55)"
+    },
+    {
+     "char_id": "attalus",
+     "pose": "standing",
+     "expression_track": "smirk",
+     "x": 830,
+     "y": 1780,
+     "scale": 5.4,
+     "flip_x": true,
+     "rim_light": "rgba(244, 180, 41, 0.55)"
+    }
+   ],
+   "ui_overlay": null,
+   "sfx": [
+    {
+     "file": "whoosh_short.wav",
+     "at_ms": 440,
+     "volume": 0.12
+    },
+    {
+     "file": "clink.wav",
+     "at_ms": 840,
+     "volume": 0.35
+    },
+    {
+     "file": "whoosh.wav",
+     "at_ms": 2533,
+     "volume": 0.1
+    }
+   ]
+  },
+  {
+   "shot_id": "S10",
+   "start_ms": 39719,
+   "end_ms": 44551,
+   "scene_id": "hall_dais",
+   "camera": {
+    "type": "push_in",
+    "start_scale": 1.02,
+    "end_scale": 1.14,
+    "pan_x": [
+     0,
+     -30
+    ],
+    "shake": false
+   },
+   "characters": [
+    {
+     "char_id": "philip",
+     "pose": "standing",
+     "expression_track": "auto_lipsync",
+     "x": 540,
+     "y": 2520,
+     "scale": 10.5,
+     "flip_x": true,
+     "rim_light": "rgba(244, 180, 41, 0.55)"
+    }
+   ],
+   "ui_overlay": null,
+   "sfx": [
+    {
+     "file": "whoosh.wav",
+     "at_ms": 4582,
+     "volume": 0.1
+    }
+   ]
+  },
+  {
+   "shot_id": "S11",
+   "start_ms": 44551,
+   "end_ms": 48975,
+   "scene_id": "hall_low",
+   "camera": {
+    "type": "push_in",
+    "start_scale": 1.0,
+    "end_scale": 1.06,
+    "pan_x": [
+     0,
+     30
+    ],
+    "shake": false
+   },
+   "characters": [
+    {
+     "char_id": "philip",
+     "pose": "dagger",
+     "expression_track": "angry",
+     "x": 200,
+     "y": 1760,
+     "scale": 5.6,
+     "flip_x": false,
+     "rim_light": "rgba(244, 180, 41, 0.55)"
+    }
+   ],
+   "ui_overlay": null,
+   "sfx": [
+    {
+     "file": "thud.wav",
+     "at_ms": 2600,
+     "volume": 0.55
+    },
+    {
+     "file": "whoosh.wav",
+     "at_ms": 4174,
+     "volume": 0.1
+    }
+   ]
+  },
+  {
+   "shot_id": "S12",
+   "start_ms": 48975,
+   "end_ms": 52525,
+   "scene_id": "hall_door",
+   "camera": {
+    "type": "push_in",
+    "start_scale": 1.03,
+    "end_scale": 1.1,
+    "pan_x": [
+     0,
+     -30
+    ],
+    "shake": false
+   },
+   "characters": [
+    {
+     "char_id": "alexander",
+     "pose": "present",
+     "expression_track": "auto_lipsync",
+     "x": 540,
+     "y": 2520,
+     "scale": 11,
+     "flip_x": false,
+     "rim_light": "rgba(244, 180, 41, 0.55)"
+    }
+   ],
+   "ui_overlay": null,
+   "sfx": [
+    {
+     "file": "whoosh.wav",
+     "at_ms": 3300,
+     "volume": 0.1
+    }
+   ]
+  },
+  {
+   "shot_id": "S13",
+   "start_ms": 52525,
+   "end_ms": 55210,
+   "scene_id": "hall_low",
+   "camera": {
+    "type": "push_in",
+    "start_scale": 1.04,
+    "end_scale": 1.16,
+    "pan_x": [
+     0,
+     30
+    ],
+    "shake": false
+   },
+   "characters": [
+    {
+     "char_id": "philip",
+     "pose": "fallen",
+     "expression_track": "worried",
+     "x": 520,
+     "y": 1700,
+     "scale": 5.6,
+     "flip_x": false,
+     "rim_light": "rgba(244, 180, 41, 0.55)"
+    }
+   ],
+   "ui_overlay": null,
+   "sfx": [
+    {
+     "file": "whoosh.wav",
+     "at_ms": 2435,
+     "volume": 0.1
+    }
+   ]
+  },
+  {
+   "shot_id": "S14",
+   "start_ms": 55210,
+   "end_ms": 56538,
+   "scene_id": "hall_wide",
+   "camera": {
+    "type": "push_in",
+    "start_scale": 1.0,
+    "end_scale": 1.06,
+    "pan_x": [
+     0,
+     -30
+    ],
+    "shake": false
+   },
+   "characters": [
+    {
+     "char_id": "attalus",
+     "pose": "holding",
+     "expression_track": "laughing",
+     "x": 330,
+     "y": 1520,
+     "scale": 4.0,
+     "flip_x": false,
+     "rim_light": "rgba(244, 180, 41, 0.55)"
+    },
+    {
+     "char_id": "guest",
+     "pose": "standing",
+     "expression_track": "neutral",
+     "x": 600,
+     "y": 1500,
+     "scale": 3.8,
+     "flip_x": true,
+     "rim_light": "crowd"
+    },
+    {
+     "char_id": "guestf",
+     "pose": "standing",
+     "expression_track": "neutral",
+     "x": 790,
+     "y": 1540,
+     "scale": 4.0,
+     "flip_x": true,
+     "rim_light": "crowd"
+    },
+    {
+     "char_id": "guest",
+     "pose": "standing",
+     "expression_track": "neutral",
+     "x": 120,
+     "y": 1780,
+     "scale": 5.4,
+     "flip_x": false,
+     "rim_light": "crowd"
+    }
+   ],
+   "ui_overlay": null,
+   "sfx": [
+    {
+     "file": "whoosh.wav",
+     "at_ms": 1078,
+     "volume": 0.1
+    }
+   ]
+  },
+  {
+   "shot_id": "S15",
+   "start_ms": 56538,
+   "end_ms": 60618,
+   "scene_id": "hall_door",
+   "camera": {
+    "type": "push_in",
+    "start_scale": 1.0,
+    "end_scale": 1.14,
+    "pan_x": [
+     0,
+     30
+    ],
+    "shake": false
+   },
+   "characters": [
+    {
+     "char_id": "pausanias",
+     "pose": "arms_crossed",
+     "expression_track": "neutral",
+     "x": 620,
+     "y": 1720,
+     "scale": 6.0,
+     "flip_x": true,
+     "rim_light": "rgba(244, 180, 41, 0.55)"
+    }
+   ],
+   "ui_overlay": null,
+   "sfx": [
+    {
+     "file": "heart.wav",
+     "at_ms": 200,
+     "volume": 0.28
+    },
+    {
+     "file": "heart.wav",
+     "at_ms": 1250,
+     "volume": 0.28
+    },
+    {
+     "file": "heart.wav",
+     "at_ms": 2300,
+     "volume": 0.28
+    },
+    {
+     "file": "heart.wav",
+     "at_ms": 3350,
+     "volume": 0.28
+    },
+    {
+     "file": "whoosh.wav",
+     "at_ms": 3830,
+     "volume": 0.1
+    }
+   ]
+  },
+  {
+   "shot_id": "S16",
+   "start_ms": 60618,
+   "end_ms": 64021,
+   "scene_id": "hall_door",
+   "camera": {
+    "type": "push_in",
+    "start_scale": 1.04,
+    "end_scale": 1.12,
+    "pan_x": [
+     0,
+     -30
+    ],
+    "shake": false
+   },
+   "characters": [
+    {
+     "char_id": "pausanias",
+     "pose": "standing",
+     "expression_track": "determined",
+     "x": 540,
+     "y": 2520,
+     "scale": 11,
+     "flip_x": true,
+     "rim_light": "rgba(244, 180, 41, 0.55)"
+    }
+   ],
+   "ui_overlay": null,
+   "sfx": [
+    {
+     "file": "heart.wav",
+     "at_ms": 320,
+     "volume": 0.28
+    },
+    {
+     "file": "heart.wav",
+     "at_ms": 1370,
+     "volume": 0.28
+    },
+    {
+     "file": "heart.wav",
+     "at_ms": 2420,
+     "volume": 0.28
+    },
+    {
+     "file": "whoosh.wav",
+     "at_ms": 3153,
+     "volume": 0.1
+    }
+   ]
+  },
+  {
+   "shot_id": "S17",
+   "start_ms": 64021,
+   "end_ms": 69610,
+   "scene_id": "hall_couch",
+   "camera": {
+    "type": "push_in",
+    "start_scale": 1.02,
+    "end_scale": 1.1,
+    "pan_x": [
+     0,
+     30
+    ],
+    "shake": false
+   },
+   "characters": [
+    {
+     "char_id": "attalus",
+     "pose": "holding",
+     "expression_track": "smirk",
+     "x": 520,
+     "y": 1880,
+     "scale": 7.2,
+     "flip_x": true,
+     "rim_light": "rgba(244, 180, 41, 0.55)"
+    }
+   ],
+   "ui_overlay": null,
+   "sfx": [
+    {
+     "file": "heart.wav",
+     "at_ms": 67,
+     "volume": 0.28
+    },
+    {
+     "file": "heart.wav",
+     "at_ms": 1117,
+     "volume": 0.28
+    },
+    {
+     "file": "heart.wav",
+     "at_ms": 2167,
+     "volume": 0.28
+    },
+    {
+     "file": "heart.wav",
+     "at_ms": 3217,
+     "volume": 0.28
+    },
+    {
+     "file": "heart.wav",
+     "at_ms": 4267,
+     "volume": 0.28
+    },
+    {
+     "file": "whoosh.wav",
+     "at_ms": 5339,
+     "volume": 0.1
+    }
+   ]
+  },
+  {
+   "shot_id": "S18",
+   "start_ms": 69610,
+   "end_ms": 73662,
+   "scene_id": "hall_dais",
+   "camera": {
+    "type": "push_in",
+    "start_scale": 1.0,
+    "end_scale": 1.06,
+    "pan_x": [
+     0,
+     -30
+    ],
+    "shake": false
+   },
+   "characters": [
+    {
+     "char_id": "philip",
+     "pose": "present",
+     "expression_track": "neutral",
+     "x": 330,
+     "y": 1640,
+     "scale": 5.2,
+     "flip_x": false,
+     "rim_light": "rgba(244, 180, 41, 0.55)"
+    },
+    {
+     "char_id": "pausanias",
+     "pose": "bow",
+     "expression_track": "sad",
+     "x": 770,
+     "y": 1640,
+     "scale": 5.2,
+     "flip_x": true,
+     "rim_light": "rgba(244, 180, 41, 0.55)"
+    }
+   ],
+   "ui_overlay": null,
+   "sfx": [
+    {
+     "file": "whoosh.wav",
+     "at_ms": 3802,
+     "volume": 0.1
+    }
+   ]
+  },
+  {
+   "shot_id": "S19",
+   "start_ms": 73662,
+   "end_ms": 75406,
+   "scene_id": "hall_wide",
+   "camera": {
+    "type": "push_in",
+    "start_scale": 1.02,
+    "end_scale": 1.1,
+    "pan_x": [
+     0,
+     30
+    ],
+    "shake": false
+   },
+   "characters": [
+    {
+     "char_id": "attalus",
+     "pose": "hands_hips",
+     "expression_track": "happy",
+     "x": 540,
+     "y": 1560,
+     "scale": 5.0,
+     "flip_x": false,
+     "rim_light": "rgba(244, 180, 41, 0.55)"
+    }
+   ],
+   "ui_overlay": null,
+   "sfx": [
+    {
+     "file": "whoosh.wav",
+     "at_ms": 1494,
+     "volume": 0.1
+    }
+   ]
+  },
+  {
+   "shot_id": "S20",
+   "start_ms": 75406,
+   "end_ms": 81010,
+   "scene_id": "hall_door",
+   "camera": {
+    "type": "push_in",
+    "start_scale": 1.03,
+    "end_scale": 1.13,
+    "pan_x": [
+     0,
+     -30
+    ],
+    "shake": false
+   },
+   "characters": [
+    {
+     "char_id": "cleopatra",
+     "pose": "hands_hips",
+     "expression_track": "auto_lipsync",
+     "x": 540,
+     "y": 2560,
+     "scale": 11,
+     "flip_x": true,
+     "rim_light": "rgba(244, 180, 41, 0.55)"
+    }
+   ],
+   "ui_overlay": {
+    "type": "gold_timer",
+    "label": "PHILIP II \u00b7 DIES 336 BC \u00b7 ONE YEAR LEFT",
+    "anchor_char": "corner",
+    "offset_y": -150
+   },
+   "sfx": [
+    {
+     "file": "chime.wav",
+     "at_ms": 300,
+     "volume": 0.2
+    }
+   ]
+  },
+  {
+   "shot_id": "S21",
+   "start_ms": 81010,
+   "end_ms": 83960,
+   "scene_id": "hall_wide",
+   "camera": {
+    "type": "push_in",
+    "start_scale": 1.08,
+    "end_scale": 1.12,
+    "pan_x": [
+     0,
+     30
+    ],
+    "shake": false
+   },
+   "characters": [],
+   "ui_overlay": null,
+   "sfx": [
+    {
+     "file": "gong.wav",
+     "at_ms": 0,
+     "volume": 0.35
+    }
+   ]
+  }
+ ]
+}

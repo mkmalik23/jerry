@@ -1,7 +1,70 @@
 {
-  "cleopatra": {"label":"CLEOPATRA (VESPERA)","pup":{"body":"f","hair":"bob","hairCol":"#15121f","head":"diadem","outfit":"gown","cloth":"#e3b255","trim":"#fff4dc","lips":"#b23a4b","aura":true}},
-  "philip":    {"label":"PHILIP II","pup":{"body":"m","hair":"short","hairCol":"#3a2a22","beard":"full","beardCol":"#3a2a22","head":"wreath","outfit":"chiton","cloth":"#7a2234","trim":"#e7b555","cloak":"#4b1626","scar":"right"}},
-  "alexander": {"label":"ALEXANDER","pup":{"body":"m","hair":"curls","hairCol":"#c9963a","outfit":"chiton","cloth":"#e9e1d2","trim":"#e7b555","cloak":"#a8322d"}},
-  "attalus":   {"label":"ATTALUS","pup":{"body":"m","hair":"grey","hairCol":"#9a958f","beard":"point","beardCol":"#a9a49c","outfit":"chiton","cloth":"#2f5d55","trim":"#c9a04a","cloak":"#1e3b37"}},
-  "pausanias": {"label":"PAUSANIAS","pup":{"body":"m","hair":"none","beard":"full","beardCol":"#2a1d16","head":"helmet","outfit":"armor","cloth":"#b07a3a","cloak":"#7d1f1f"}}
+ "cleopatra": {
+  "label": "CLEOPATRA (VESPERA)",
+  "pup": {
+   "body": "f",
+   "curvy": true,
+   "hair": "bob",
+   "hairCol": "#17141F",
+   "head": "diadem",
+   "outfit": "gown",
+   "cloth": "#E3C27A",
+   "trim": "#F4B429"
+  }
+ },
+ "philip": {
+  "label": "PHILIP II",
+  "pup": {
+   "body": "m",
+   "hair": "short",
+   "hairCol": "#3a2a22",
+   "beard": "full",
+   "beardCol": "#3a2a22",
+   "head": "wreath",
+   "outfit": "chiton",
+   "cloth": "#7A2E3B",
+   "trim": "#E7B555",
+   "cloak": "#4E2430",
+   "scar": "right"
+  }
+ },
+ "alexander": {
+  "label": "ALEXANDER",
+  "pup": {
+   "body": "m",
+   "hair": "curls",
+   "hairCol": "#c9963a",
+   "outfit": "chiton",
+   "cloth": "#E6E0D4",
+   "trim": "#e7b555",
+   "cloak": "#9A3A34"
+  }
+ },
+ "attalus": {
+  "label": "ATTALUS",
+  "pup": {
+   "body": "m",
+   "hair": "grey",
+   "hairCol": "#9a958f",
+   "beard": "point",
+   "beardCol": "#a9a49c",
+   "outfit": "chiton",
+   "cloth": "#3D5F59",
+   "trim": "#c9a04a",
+   "cloak": "#2A403D"
+  }
+ },
+ "pausanias": {
+  "label": "PAUSANIAS",
+  "pup": {
+   "body": "m",
+   "hair": "none",
+   "beard": "full",
+   "beardCol": "#2a1d16",
+   "head": "helmet",
+   "outfit": "armor",
+   "cloth": "#b07a3a",
+   "cloak": "#7A2B28"
+  }
+ }
 }

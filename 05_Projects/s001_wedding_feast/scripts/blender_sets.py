@@ -17,7 +17,7 @@ sc.render.engine = 'BLENDER_EEVEE'
 sc.render.resolution_x, sc.render.resolution_y = 1080, 1920
 sc.render.resolution_percentage = 50 if FAST else 100
 try:
-    sc.eevee.taa_render_samples = 16 if FAST else 64
+    sc.eevee.taa_render_samples = 16 if FAST else 32
     sc.eevee.use_shadows = True
     sc.eevee.use_raytracing = True
 except Exception:
@@ -27,7 +27,7 @@ sc.view_settings.look = 'AgX - Medium High Contrast'
 sc.view_settings.exposure = 0.3
 
 world = bpy.data.worlds.new('w'); sc.world = world; world.use_nodes = True
-world.node_tree.nodes['Background'].inputs[0].default_value = (0.012, 0.012, 0.04, 1)
+world.node_tree.nodes['Background'].inputs[0].default_value = (0.013, 0.016, 0.035, 1)
 world.node_tree.nodes['Background'].inputs[1].default_value = 1.0
 
 
@@ -42,15 +42,15 @@ def mat(name, col, rough=0.5, metal=0.0, emit=None, es=0.0):
 
 
 M = {
-    'floor': mat('floor', (0.05, 0.045, 0.09), 0.32),
-    'stone': mat('stone', (0.20, 0.18, 0.30), 0.7),
-    'wall': mat('wall', (0.07, 0.065, 0.13), 0.8),
+    'floor': mat('floor', (0.055, 0.06, 0.085), 0.32),
+    'stone': mat('stone', (0.19, 0.20, 0.26), 0.7),
+    'wall': mat('wall', (0.07, 0.075, 0.10), 0.8),
     'trim': mat('trim', (0.75, 0.52, 0.18), 0.3, 1.0),
-    'couch': mat('couch', (0.30, 0.05, 0.09), 0.85),
-    'cushion': mat('cushion', (0.55, 0.32, 0.12), 0.8),
+    'couch': mat('couch', (0.20, 0.09, 0.11), 0.85),
+    'cushion': mat('cushion', (0.38, 0.28, 0.18), 0.8),
     'wood': mat('wood', (0.12, 0.06, 0.04), 0.6),
-    'cloth': mat('cloth', (0.45, 0.06, 0.10), 0.9),
-    'sky': mat('sky', (0, 0, 0), 1, emit=(0.06, 0.08, 0.34), es=1.0),
+    'cloth': mat('cloth', (0.26, 0.09, 0.11), 0.9),
+    'sky': mat('sky', (0, 0, 0), 1, emit=(0.11, 0.13, 0.24), es=1.0),
     'moon': mat('moon', (0, 0, 0), 1, emit=(0.85, 0.85, 1.0), es=6),
     'lamp': mat('lamp', (0, 0, 0), 1, emit=(1.0, 0.36, 0.06), es=5),
     'flame': mat('flame', (0, 0, 0), 1, emit=(1.0, 0.33, 0.05), es=8),
@@ -59,12 +59,25 @@ M = {
 }
 
 
+CLS = ['prop']
+
+
+def struct(fn):
+    def w(*a, **k):
+        CLS[0] = 'struct'
+        try:
+            return fn(*a, **k)
+        finally:
+            CLS[0] = 'prop'
+    return w
+
+
 def add(kind, loc, scale=(1, 1, 1), m=None, rot=(0, 0, 0), **kw):
     fn = {'cube': bpy.ops.mesh.primitive_cube_add, 'cyl': bpy.ops.mesh.primitive_cylinder_add,
           'sph': bpy.ops.mesh.primitive_uv_sphere_add, 'plane': bpy.ops.mesh.primitive_plane_add,
           'torus': bpy.ops.mesh.primitive_torus_add}[kind]
     fn(location=loc, rotation=rot, **kw)
-    o = bpy.context.object; o.scale = scale
+    o = bpy.context.object; o.scale = scale; o['cls'] = CLS[0]
     if m: o.data.materials.append(M[m])
     if kind in ('cyl', 'sph', 'torus'):
         bpy.ops.object.shade_smooth()
@@ -101,14 +114,15 @@ def couch(x, y, rot=0):
 
 
 def hall():
-    add('plane', (0, 6, 0), (14, 20, 1), 'floor')
-    add('cube', (0, 18, 4), (14, 0.3, 4), 'wall')
+    S = struct(add)
+    S('plane', (0, 6, 0), (14, 20, 1), 'floor')
+    S('cube', (0, 18, 4), (14, 0.3, 4), 'wall')
     for x in (-8, 8):
-        add('cube', (x, 6, 4), (0.3, 14, 4), 'wall')
+        S('cube', (x, 6, 4), (0.3, 14, 4), 'wall')
     for i, x in enumerate((-4.5, -1.5, 1.5, 4.5)):  # tall windows on the back wall, night sky + moon
-        add('cube', (x, 17.68, 4.6), (0.9, 0.02, 2.2), 'sky')
-        add('cube', (x, 17.66, 2.35), (1.05, 0.05, 0.08), 'trim')
-    add('sph', (2.6, 17.6, 6.0), (0.35, 0.02, 0.35), 'moon', segments=24, ring_count=12)
+        S('cube', (x, 17.68, 4.6), (0.9, 0.02, 2.2), 'sky')
+        S('cube', (x, 17.66, 2.35), (1.05, 0.05, 0.08), 'trim')
+    S('sph', (2.6, 17.6, 6.0), (0.35, 0.02, 0.35), 'moon', segments=24, ring_count=12)
     light((0, 15, 6), 900, (0.35, 0.42, 1.0), 3, 'AREA').rotation_euler = (math.radians(-60), 0, 0)
     for y in (1, 5, 9, 13):
         for x in (-6, 6):
@@ -125,12 +139,13 @@ def hall():
         for y in (3, 7, 11):
             add('cube', (x, y, 4.2), (0.04, 0.55, 1.6), 'cloth')
     light((0, -2, 6), 120, (0.5, 0.55, 1.0), 6, 'AREA').rotation_euler = (math.radians(40), 0, 0)
-    add('plane', (0, 6, 7.5), (14, 20, 1), 'wall', rot=(math.pi, 0, 0))  # ceiling with gold beams
+    S('plane', (0, 6, 7.5), (14, 20, 1), 'wall', rot=(math.pi, 0, 0))  # ceiling with gold beams
     for y in range(-2, 18, 3):
-        add('cube', (0, y, 7.35), (8, 0.12, 0.15), 'trim')
+        S('cube', (0, y, 7.35), (8, 0.12, 0.15), 'trim')
 
 
 def theatre():
+    CLS[0] = 'struct'
     add('plane', (0, 6, 0), (30, 30, 1), 'theatre')
     for i in range(9):  # stone tiers in an arc
         r = 7 + i * 1.1
@@ -140,7 +155,8 @@ def theatre():
     column(-3, -3, 4); column(3, -3, 4)
     light((0, 25, 10), 3000, (1.0, 0.55, 0.4), 10, 'AREA').rotation_euler = (math.radians(-70), 0, 0)
     light((0, -8, 6), 400, (0.45, 0.5, 1.0), 6, 'AREA').rotation_euler = (math.radians(60), 0, 0)
-    world.node_tree.nodes['Background'].inputs[0].default_value = (0.08, 0.06, 0.12, 1)
+    world.node_tree.nodes['Background'].inputs[0].default_value = (0.05, 0.05, 0.09, 1)
+    CLS[0] = 'prop'
 
 
 cam_d = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cam_d); sc.collection.objects.link(cam); sc.camera = cam
@@ -162,6 +178,29 @@ PLATES = {
     'hall_door':   ('hall', (2.0, 12.5, 1.5), (5.5, 2, 1.6), 32, 3.0, 1.2),
     'theatre':     ('theatre', (0, 1.5, 1.4), (0, 16, 4.0), 24, 4.0, 1.6),
 }
+# foreground framing per plate (rendered only on its own fg layer, moves 1.2x)
+def fg_for(name):
+    CLS[0] = 'fg'
+    try:
+        if name in ('hall_wide', 'hall_dais'):
+            column(-2.2 if name == 'hall_wide' else 2.0, -1.2 if name == 'hall_wide' else 8.6, 7)
+        elif name in ('hall_couch', 'hall_door'):
+            add('cube', (0.2, 2.4, 0.45), (0.5, 0.35, 0.04), 'wood') if name == 'hall_couch' else column(1.0, 11.2, 7)
+        elif name == 'hall_low':
+            add('cube', (0.7, 2.9, 0.08), (0.45, 0.3, 0.08), 'cushion')
+    finally:
+        CLS[0] = 'prop'
+
+
+def layer_render(path, show, transparent):
+    for o in bpy.data.objects:
+        if o.type != 'CAMERA' and o.type != 'LIGHT':
+            o.hide_render = o.get('lyr') not in show
+    sc.render.film_transparent = transparent
+    sc.render.filepath = path
+    bpy.ops.render.render(write_still=True)
+
+
 want = [a for a in sys.argv[1:] if a in PLATES] or list(PLATES)
 built = None
 for name in want:
@@ -170,9 +209,22 @@ for name in want:
         for o in list(bpy.data.objects):
             if o.name != 'cam':
                 bpy.data.objects.remove(o, do_unlink=True)
-        world.node_tree.nodes['Background'].inputs[0].default_value = (0.012, 0.012, 0.04, 1)
+        world.node_tree.nodes['Background'].inputs[0].default_value = (0.013, 0.016, 0.035, 1)
         (hall if kind == 'hall' else theatre)(); built = kind
+    for o in [o for o in bpy.data.objects if o.get('cls') == 'fg']:
+        bpy.data.objects.remove(o, do_unlink=True)
+    fg_for(name)
     aim(loc, tgt, lens, focus, f)
-    sc.render.filepath = os.path.join(OUT, name + '.png')
-    bpy.ops.render.render(write_still=True)
+    cp = Vector(loc)
+    for o in bpy.data.objects:
+        c = o.get('cls')
+        if c == 'prop':
+            o['lyr'] = 'mid' if (o.location - cp).length < focus * 2.3 else 'far'
+        elif c:
+            o['lyr'] = 'fg' if c == 'fg' else 'far'
+    layer_render(os.path.join(OUT, name + '.png'), {'far'}, False)
+    if any(o.get('lyr') == 'mid' for o in bpy.data.objects):
+        layer_render(os.path.join(OUT, name + '_mid.png'), {'mid'}, True)
+    if any(o.get('lyr') == 'fg' for o in bpy.data.objects):
+        layer_render(os.path.join(OUT, name + '_fg.png'), {'fg'}, True)
     print('wrote', name, flush=True)

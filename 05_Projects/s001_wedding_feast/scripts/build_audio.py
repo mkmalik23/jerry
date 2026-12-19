@@ -98,28 +98,28 @@ def gong():
 
 
 fx = np.zeros(N)
-for s in D['shots'][1:]:
-    if not s.get('end'):
-        put(fx, whoosh(), s['t0'] - .25, .10)
-for s in D['shots']:
-    if s.get('clock'):
-        put(fx, chime(), s['t0'] + s['clock']['t0'], .22)
-    if s.get('flash') is not None:
-        put(fx, sting(), s['t0'] + s['flash'], .45)
-    if s.get('cup'):
-        put(fx, whoosh(.3), s['t0'] + s['cup'][0], .12); put(fx, clink(), s['t0'] + s['cup'][1], .35)
-    if s.get('thud') is not None:
-        pass
-    if s.get('end'):
-        put(fx, gong(), s['t0'], .35)
-put(fx, thud(55, .6, .5), 44.05, .55)                      # the king falls (shot 11, key t=1.75)
-for k in range(10):                                         # heartbeat under the Pausanias reveal
-    t0 = 55.8 + k * 1.05
-    put(fx, thud(48, .25, 0), t0, .28); put(fx, thud(44, .25, 0), t0 + .22, .18)
+MAKE = {'whoosh': lambda: whoosh(), 'whoosh_short': lambda: whoosh(.3), 'chime': chime, 'sting': sting, 'clink': clink,
+        'thud': lambda: thud(55, .6, .5), 'gong': gong, 'heart': lambda: np.concatenate([thud(48, .22, 0), 0.65 * thud(44, .25, 0)])}
+for e in D['sfx']:                      # every effect sits on a word time from the storyboard
+    put(fx, MAKE[e['file']](), e['at'], e['volume'])
 
+# music bed sits 24 dB under the voice and drops to near-silence 0.7 s before each twist
+voiced = np.abs(mix) > 0.02
+vr = np.sqrt(np.mean(mix[voiced] ** 2)) if voiced.any() else .1
+twists = [e['at'] for e in D['sfx'] if e['file'] in ('sting', 'thud', 'clink', 'gong')]
+duck = np.ones(N)
+for tw in twists:
+    duck[(tt > tw - .7) & (tt < tw + .1)] = .08
+duck = np.convolve(duck, np.ones(int(.15 * SR)) / int(.15 * SR), 'same')
+br = np.sqrt(np.mean(bed ** 2)) + 1e-9
+bed = bed / br * vr * 10 ** (-24 / 20) * duck
 out = mix + bed + fx
 sf.write(f'{P}/public/audio/_premix.wav', out / np.abs(out).max() * .9, SR)
-subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', f'{P}/public/audio/_premix.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
-                '-ar', '48000', f'{P}/public/audio/mix.wav'], check=True)
+pre = f'{P}/public/audio/_premix.wav'
+m = subprocess.run(['ffmpeg', '-hide_banner', '-i', pre, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+m = json.loads(m[m.rindex('{'):m.rindex('}') + 1])                                     # two-pass loudnorm
+af = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
+      f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', pre, '-af', af, '-ar', '48000', f'{P}/public/audio/mix.wav'], check=True)
 os.remove(f'{P}/public/audio/_premix.wav')
 print('mix.wav', round(len(out) / SR, 2), 's')

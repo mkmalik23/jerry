@@ -36,10 +36,11 @@ Dramatized story inspired by history.
 Paste with the reference image `brand/characters/cast_sheet_tierA.jpg` (Alexander and Attalus), 9:16, 4–6 s.
 Use it to replace shot 9 (34.7–37.5 s) if it comes out clean.
 
-> Stylized 2.5D puppet animation, minimalist characters with large perfectly round white heads, simple black dot
-> eyes, flat-colour bodies and soft warm rim light, exactly matching the reference sheet. Inside a moonlit
-> Macedonian banquet hall at night: deep indigo and navy shadows, warm amber oil lamps, red couches, stone
-> columns, heavy bokeh and floating dust. Slow-motion: young Alexander (golden curly hair, cream tunic, red cloak)
-> hurls a golden wine cup across the frame; wine arcs through the lamplight in glittering droplets; an old
-> grey-bearded man in a dark green tunic (Attalus) flinches backwards from his couch, eyes wide. Camera: low angle,
-> slow push-in, shallow depth of field, cinematic. No text, no subtitles, no speech, no realistic human faces.
+> Minimalist 2.5D stickman animation matching the reference sheet exactly: large off-white (#F4F6FA) oval heads with
+> crisp uniform dark charcoal outlines (#1B1E2B) on every shape, solid dark vertical-oval eyes, short rounded
+> eyebrows, flat slightly desaturated colour fills, capsule limbs with round white mitten hands, no gradients, no glow.
+> Set: a clean low-texture 3D Macedonian banquet hall at night, cool slate blue-grey and deep indigo, warm amber
+> oil lamps in the distance, soft depth haze and floating dust, shallow depth of field.
+> Action, slow motion: young Alexander (golden curls, cream tunic, red cloak) hurls a golden wine cup across the
+> frame; wine arcs through the lamplight; an old grey-bearded man in a dark green tunic (Attalus) recoils from his
+> couch, eyebrows shooting up. Camera: low angle, slow push-in. 9:16. No text, no subtitles, no speech.

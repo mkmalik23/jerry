@@ -64,6 +64,10 @@ const POSES={
  sit_think:mk({ra:[[16,-26],[6,-46]],ll:[[-22,2],[-24,30]],rl:[[24,2],[24,30]]}),
  sit_handshake:mk({ra:[[24,-26],[40,-24]],ll:[[-22,2],[-24,30]],rl:[[24,2],[24,30]]}),
  stride:mk({la:[[-14,-20],[-8,-6]],ra:[[16,-20],[24,-10]],ll:[[-16,30],[-22,52]],rl:[[14,32],[14,53]]}),
+ // Secretive History: dedicated poses (never rotate a standing rig to fake a fall)
+ fallen:{neck:[-24,-34],head:[-33,-50],la:[[-36,-14],[-40,6]],ra:[[-4,-16],[10,-6]],ll:[[16,-12],[34,12]],rl:[[22,-6],[44,14]]},
+ recoil:mk({neck:[-6,-41],head:[-10,-58],la:[[-22,-34],[-14,-50]],ra:[[18,-34],[26,-50]],ll:[[-17,34],[-24,53]],rl:[[12,35],[18,53]]}),
+ throw:mk({neck:[6,-41],head:[9,-58],ra:[[26,-40],[50,-46]],la:[[-20,-24],[-30,-12]],ll:[[-18,32],[-26,53]],rl:[[16,33],[22,53]]}),
 };
 function lp(a,b,u){const r={};for(const k of ['neck','head'])r[k]=[lerp(a[k][0],b[k][0],u),lerp(a[k][1],b[k][1],u)];
  for(const k of ['la','ra','ll','rl'])r[k]=[0,1].map(j=>[lerp(a[k][j][0],b[k][j][0],u),lerp(a[k][j][1],b[k][j][1],u)]);return r}

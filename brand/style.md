@@ -1,5 +1,13 @@
 # Visual, Acting & Editing Style Rules (`Secretive History`)
 
+## 0a. MASTER SPEC — 2026-12-19 (overrides section 0 where they conflict)
+Full spec: `brand/specs/miko_2_5d_master_spec.md`. Followed as written **except these four creator overrides**:
+1. **Narration:** first-person Vespera (Cleopatra) "I", not second-person "you".
+2. **Captions:** kept, but calm: one whole phrase at a time, no word-by-word highlight, smaller, inside the safe zone.
+3. **Cleopatra:** keeps a curvy hourglass figure and slit gold gown, drawn in the spec style (outlines, flat fills, capsule limbs). Other women follow the spec's near-identical bodies.
+4. **Voice engine:** Kokoro (not Chatterbox). Script lines may carry delivery tags (`[pause=0.4]`, `[slow]…[/slow]`, `[soft]…[/soft]`, `[strong]…[/strong]`); the creator judges an A/B before tags are locked.
+Lip-sync and word timing stay on Rhubarb voiced spans unless Whisper models become reachable.
+
 ## 0. CURRENT LOCK — 2026-12-19: Miko Tier A (overrides sections 1–4 below where they conflict)
 - **Reference:** Miko channel (videos D6KvIriFvXQ, MGZdDZyQUGg = Tier A; i6uMvou3VYI, JjM6StimdM4 = Tier B anime moments).
 - **Characters:** round white heads, simple dot/lash eyes, flat-fill curvy bodies, soft rim light. Engine: figures (MIT) + puppet style.

@@ -13,10 +13,12 @@
   function el(tag, cls, html = '') { const e = document.createElement(tag); if (cls) e.className = cls; e.innerHTML = html; return e; }
 
   root.Stage = async function (host, D) {
-    const imgs = {};
-    for (const k of D.plates) { const i = el('img', 'plate'); i.src = `public/plates/${k}.png`; host.appendChild(i); imgs[k] = i; }
+    const imgs = {}, mk = k => { const i = el('img', 'plate'); i.src = `public/plates/${k}.png`; i.style.display = 'none'; imgs[k] = i; return i; };
+    D.images.filter(k => !/_(mid|fg)$/.test(k)).forEach(k => host.appendChild(mk(k)));   // far
+    D.images.filter(k => /_mid$/.test(k)).forEach(k => host.appendChild(mk(k)));          // mid
+    const pup = el('div', 'layer'); host.appendChild(pup);                                // characters + diegetic UI
+    D.images.filter(k => /_fg$/.test(k)).forEach(k => host.appendChild(mk(k)));           // foreground framing
     await Promise.all(Object.values(imgs).map(i => i.decode()));
-    const pup = el('div', 'layer'); host.appendChild(pup);
     const cv = el('canvas', 'layer'); cv.width = D.W; cv.height = D.H; host.appendChild(cv); const cx = cv.getContext('2d');
     const grade = el('div', 'layer grade'); host.appendChild(grade);
     const tint = el('div', 'layer tint'); host.appendChild(tint);
@@ -52,14 +54,15 @@
       let si = D.shots.findIndex(s => t >= s.t0 && t < s.t1); if (si < 0) si = D.shots.length - 1;
       const S = D.shots[si], lt = t - S.t0, u = lt / (S.t1 - S.t0);
       // plate with a slow push and depth blur
-      for (const k in imgs) imgs[k].style.display = k === S.plate ? 'block' : 'none';
-      const z = S.z[0] + (S.z[1] - S.z[0]) * eio(u);
-      imgs[S.plate].style.transform = `translate(${S.pan[0] * u}px,${S.pan[1] * u}px) scale(${z})`;
-      imgs[S.plate].style.filter = `blur(${S.blur}px) brightness(.92) saturate(1.05)`;
-      // puppets (same push, a little stronger, for parallax)
-      const zp = 1 + (z - 1) * 1.35;
-      pup.style.transform = `scale(${zp})`;
-      pup.innerHTML = S.actors.length ? PUPPET.svg({ w: D.W, h: D.H, actors: S.actors, rim: '#ffbf6b' }, lt) : '';
+      // 2.5D parallax: far 0.5x, mid 0.85x, characters 1.0x, foreground 1.2x of the camera pan
+      const z = S.z[0] + (S.z[1] - S.z[0]) * eio(u), px = S.pan[0] * eio(u), py = S.pan[1] * eio(u);
+      const lay = (k, m, extra = '') => { const i = imgs[k]; if (!i) return; i.style.display = 'block'; i.style.transform = `translate(${px * m}px,${py * m}px) scale(${z * (m > 1 ? 1.03 : 1)})`; i.style.filter = extra; };
+      for (const k in imgs) imgs[k].style.display = 'none';
+      lay(S.plate, .5, `blur(${S.blur}px) saturate(.8) brightness(.9)`);
+      if (S.layers.includes('mid')) lay(S.plate + '_mid', .85, 'saturate(.8) brightness(.9)');
+      if (S.layers.includes('fg')) lay(S.plate + '_fg', 1.2, 'blur(3px) saturate(.75) brightness(.75)');
+      pup.style.transform = `translate(${px}px,${py}px) scale(${z})`;
+      pup.innerHTML = S.actors.length ? PUPPET.svg({ w: D.W, h: D.H, actors: S.actors }, lt) : '';
       dust(t, S);
       // cut dip + hook flash
       const sinceCut = si > 0 ? lt : 9, toCut = S.t1 - t;
@@ -91,8 +94,8 @@
       const B = S.badge; if (B) { badge.innerHTML = `<em>SOURCE</em>${B[0]}`; badge.style.opacity = win(lt, B[1], B[2]); } else badge.style.opacity = 0;
       // captions
       const ci = D.caps.findIndex(c => t >= c.s && t < c.e);
-      if (ci !== lastCap) { cap.className = 'cap ' + (ci >= 0 ? D.caps[ci].mode : ''); cap.innerHTML = ci >= 0 ? D.caps[ci].words.map(w => `<span>${w.w}</span> `).join('') : ''; lastCap = ci; }
-      if (ci >= 0) { const sp = cap.children; D.caps[ci].words.forEach((w, j) => sp[j].className = t >= w.s ? 'on' : ''); cap.style.opacity = S.end ? 0 : 1; } else cap.style.opacity = 0;
+      if (ci !== lastCap) { cap.className = 'cap ' + (ci >= 0 ? D.caps[ci].mode : ''); cap.textContent = ci >= 0 ? D.caps[ci].text : ''; lastCap = ci; }
+      cap.style.opacity = ci >= 0 && !S.end ? 1 : 0;
       // end card
       end.style.opacity = S.end ? cl(lt / .6) : 0;
       if (S.end) end.style.transform = `scale(${1.05 - .05 * eo(lt / .8)})`;

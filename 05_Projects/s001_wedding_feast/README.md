@@ -1,14 +1,16 @@
 # S001 — The Wedding Feast (Tier A look)
 
-Round-head puppet characters in Blender twilight sets. $0, CPU only.
+Built to `brand/specs/miko_2_5d_master_spec.md` with the creator's overrides (`brand/style.md` §0a). $0, CPU only.
 
 | Step | Command | Output |
 |---|---|---|
-| Voices (Kokoro) | `python 05_Projects/s001_wedding_feast/scripts/voices.py` | `public/audio/*.wav`, `data/timeline.json` |
+| Voices (Kokoro + delivery tags) | `python 05_Projects/s001_wedding_feast/scripts/voices.py` (`TAGS=0` for plain) | `public/audio/*.wav`, `data/timeline.json` |
+| Tag A/B | `python scripts/voice_tags.py ab` | `public/audio/ab_tags.wav` |
 | Lip-sync cues | Rhubarb, phonetic, `--dialogFile` per line | `data/vis_<line>.json` |
-| Sets (Blender Eevee) | `python scripts/blender_sets.py [plates] [--fast]` | `public/plates/*.png` (~2–3 min each) |
+| Sets (Blender Eevee, 3 parallax layers) | `python scripts/blender_sets.py [plates] [--fast]` | `public/plates/<plate>{,_mid,_fg}.png` (~10 min per plate) |
 | Cast sheet | `node scripts/sheet.js qa/sheet.png` | character reference |
-| Shot list + page | `python scripts/build_short.py` | `data/shots.json`, `index.html` |
+| Storyboard + page | `python scripts/build_short.py` | `data/storyboard.json` (spec schema), `data/shots.json`, `index.html` |
+| QA gate | `python scripts/qa_gate.py` | `qa_frames/S01.png…`, `qa/qa_sheet.png` |
 | Sound (all synthesized) | `python scripts/build_audio.py` | `public/audio/mix.wav` (-14 LUFS target) |
 | Preview | `npx hyperframes snapshot -o qa/snap --at 5,20,40 .` | stills |
 | Render | `npx hyperframes render -o renders/S001_tierA.mp4 .` | 1080×1920, 30 fps |
