@@ -41,7 +41,8 @@
   const onHead = (a, o = 0) => [(HX + o) * Math.cos(a), (HY + o) * Math.sin(a)];
 
   const PROF = {
-    f: [[-.22, 8.5, 12], [0, 12.5, 15], [.2, 9, 9.8], [.38, 6.6, 7.2], [.55, 8.6, 7.8], [.68, 12.8, 8.6], [.8, 10.4, 9.2], [.9, 9.6, 9.6], [.97, 4.4, 4.6], [1.02, 3, 3]],
+    f: [[-.22, 9.5, 13.5], [0, 14, 17], [.2, 9.6, 10.6], [.38, 6.8, 7.4], [.55, 9.6, 8], [.68, 14.2, 8.8], [.8, 11.4, 9.4], [.9, 9.8, 9.8], [.97, 4.4, 4.6], [1.02, 3, 3]],
+    mm: [[-.2, 10.5, 11], [0, 11, 11], [.35, 10, 10], [.6, 12.8, 11.6], [.82, 15.4, 13.8], [.93, 11.4, 10.4], [1.02, 3.4, 3.4]],   // v3: muscular V-taper
     m: [[-.2, 10.5, 11], [0, 11.5, 11.5], [.35, 10.5, 10.5], [.65, 11.5, 11], [.85, 12.5, 12.5], [.95, 9, 9], [1.02, 3.2, 3.2]],
   };
 
@@ -86,10 +87,26 @@
     const ln = (A, B, col, w, x = '') => `<line x1="${f1(A[0])}" y1="${f1(A[1])}" x2="${f1(B[0])}" y2="${f1(B[1])}" stroke="${col}" stroke-width="${f1(w * 100) / 100}" stroke-linecap="round"${x}/>`;
     const dot = (c, r, col) => `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(r * 100) / 100}" fill="${col}"/>`;
     // shaded limb: outline, base, a shadow band on one side and a thin gloss streak on the other
-    const limb = (pts, ws, fill, shade) => {
-      const W = i => Array.isArray(ws) ? ws[i] : ws;
+    // muscle masses on a two-bone limb: k = 0 plain tube .. 1 heroic (shoulder cap, biceps, forearm / thigh, calf)
+    const muscles = (pts, W, kind, k) => {
+      if (!k) return [];
+      const [a, b, c] = pts, d1 = sub(b, a), d2 = sub(c, b), L1 = len(d1), L2 = len(d2), n1 = perp(nrm(d1)), n2 = perp(nrm(d2));
+      const r1 = Math.atan2(d1[1], d1[0]) * 57.2958, r2 = Math.atan2(d2[1], d2[0]) * 57.2958;
+      if (kind === 'arm') return [
+        { c: add(a, mul(nrm(d1), W(0) * .15)), rx: W(0) * (.5 + .38 * k), ry: W(0) * (.5 + .38 * k), r: 0 },
+        { c: add(mix(a, b, .48), mul(n1, -W(0) * .14 * k)), rx: L1 * .36, ry: W(0) * (.5 + .36 * k), r: r1, gloss: 1 },
+        { c: add(mix(b, c, .3), mul(n2, W(1) * .08 * k)), rx: L2 * .32, ry: W(1) * (.5 + .26 * k), r: r2 }];
+      return [
+        { c: add(mix(a, b, .42), mul(n1, -W(0) * .06 * k)), rx: L1 * .4, ry: W(0) * (.5 + .24 * k), r: r1, gloss: 1 },
+        { c: add(mix(b, c, .32), mul(n2, W(1) * .16 * k)), rx: L2 * .3, ry: W(1) * (.5 + .32 * k), r: r2 }];
+    };
+    const ell = (m, col, grow = 0, x = '') => `<ellipse cx="${f1(m.c[0])}" cy="${f1(m.c[1])}" rx="${f1((m.rx + grow) * 100) / 100}" ry="${f1((m.ry + grow) * 100) / 100}" transform="rotate(${f1(m.r)} ${f1(m.c[0])} ${f1(m.c[1])})" fill="${col}"${x}/>`;
+    const limb = (pts, ws, fill, shade, kind = '', k = 0) => {
+      const W = i => Array.isArray(ws) ? ws[i] : ws, M = muscles(pts, W, kind, k);
       const seg = (col, f, off = 0, a0 = 0, a1 = 1, x = '') => pts.slice(1).map((q, i) => { const p0 = pts[i], n = mul(perp(nrm(sub(q, p0))), off * W(i)); return ln(add(mix(p0, q, a0), n), add(mix(p0, q, a1), n), col, f(W(i)), x); }).join('');
-      let r = seg(LINE, w => w + 2 * ow) + seg(fill, w => w);
+      let r = seg(LINE, w => w + 2 * ow) + M.map(m => ell(m, LINE, ow)).join('') + seg(fill, w => w) + M.map(m => ell(m, fill)).join('');
+      if (!crowd && M.length) r += M.filter(m => m.gloss).map(m => ell({ ...m, c: add(m.c, mul(perp([Math.cos(m.r / 57.2958), Math.sin(m.r / 57.2958)]), m.ry * .35)), rx: m.rx * .5, ry: m.ry * .22 }, '#FFFFFF', 0, ' opacity=".5"')).join('') +
+        M.filter(m => m.gloss).map(m => { const e = [Math.cos(m.r / 57.2958), Math.sin(m.r / 57.2958)], q = add(m.c, mul(perp(e), -m.ry * .55)); return ln(add(q, mul(e, -m.rx * .55)), add(q, mul(e, m.rx * .45)), shade || darker(fill, .8), m.ry * .28, ' opacity=".9"'); }).join('');
       if (!crowd) r += seg(shade || darker(fill, .8), w => w * .4, .25) + seg('#FFFFFF', w => w * .14, -.25, .22, .7, ' opacity=".55"');
       return r;
     };
@@ -105,7 +122,8 @@
     const at = (a, off) => add(add(mul(u, a * L), mul(v, off)), HIP);
     const torso = prof => smooth([...prof.map(([a, f]) => at(a, f)), ...prof.slice().reverse().map(([a, , b]) => at(a, -b))]);
     const clip = (cid, d) => `<clipPath id="${cid}"><path d="${d}"/></clipPath>`;
-    const AW = fem ? [5.6, 4.8] : [7.4, 6.2], LW = fem ? [7.2, 5.6] : [8.2, 7];   // v3: fuller limbs (upper, lower)
+    const AW = fem ? [5.6, 4.8] : [7.4, 6.2], LW = fem ? (curvy ? [9.4, 5.8] : [7.6, 5.8]) : [8.2, 7];   // v3: fuller limbs (upper, lower)
+    const MK = pp.muscle ?? (fem ? 0 : 1), LK2 = fem ? .6 : MK;   // muscle strength: arms, legs
     let g = '', defs = '';
 
     // cloak (behind everything)
@@ -115,9 +133,9 @@
     }
     // far arm and far leg
     const shF = add(p.sh, mul(v, 3)), shB = add(p.sh, mul(v, -4));
-    g += limb([shB, p.la[0], p.la[1]], AW, C(darker(HEAD, .92)), SHADE) + mitten(p.la[1], p.la[0]);
+    g += limb([shB, p.la[0], p.la[1]], AW, C(darker(HEAD, .92)), SHADE, 'arm', MK) + mitten(p.la[1], p.la[0]);
     const legTop = off => [off, p.dy + 2];
-    if (pp.outfit !== 'gown') g += limb([legTop(-4), p.ll[0], p.ll[1]], LW, C(darker(HEAD, .95)), SHADE) + shoe(p.ll[1]);
+    if (pp.outfit !== 'gown') g += limb([legTop(-4), p.ll[0], p.ll[1]], LW, C(darker(HEAD, .95)), SHADE, 'leg', LK2) + shoe(p.ll[1]);
     // skirt / tunic with one cel-shadow edge
     const celEdge = (cid, d, fill) => {
       defs += clip(cid, d);
@@ -126,20 +144,24 @@
         `<rect x="${f1(5 - lag * .2)}" y="-200" width="2.4" height="400" fill="${lighter(fill, .45)}" opacity=".7" transform="rotate(8)"/></g>` +
         `<path d="${d}" fill="none" stroke="${LINE}" stroke-width="${f1(ow * 1000) / 1000}" stroke-linejoin="round"/>`;
     };
+    let slit = null;
+    if (pp.outfit === 'gown') {
+      const sl = mix(legTop(4), p.rl[0], .45), fyy = Math.max(p.ll[1][1], p.rl[1][1]) + 3;
+      slit = [sl, [p.rl[1][0] - 5, fyy], [p.rl[1][0] + 9, fyy]];
+      g += limb([legTop(4), p.rl[0], p.rl[1]], LW, SK, SHADE, 'leg', LK2) + shoe(p.rl[1]);
+    }
     if (pp.outfit === 'gown') {
       const fy = Math.max(p.ll[1][1], p.rl[1][1]), xs = [p.ll[1][0], p.rl[1][0]], x0 = Math.min(...xs) - 7 - lag * .5, x1 = Math.max(...xs) + 6;
       const kn = mix(p.ll[0], p.rl[0], .5), kb = Math.min(p.ll[0][0], p.rl[0][0]), kf = Math.max(p.ll[0][0], p.rl[0][0]);
       const hw = curvy ? [15, 12.5] : [12, 11];
       const d = smooth([at(.12, -9.5), at(-.08, -hw[0]), [kb - 6, kn[1] - 4], [x0, fy - 6], [x0 - 4, fy + 1], [(x0 + x1) / 2, fy + 2.5], [x1 + 3, fy + 1], [x1 - 1, fy - 6], [kf + 5, kn[1] - 4], at(-.08, hw[1]), at(.12, 9)]);
-      g += crowd ? shape(d, CL) : celEdge(id + 'k', d, CL);
+      defs += `<mask id="${id}sl" maskUnits="userSpaceOnUse" x="-200" y="-300" width="400" height="600"><rect x="-200" y="-300" width="400" height="600" fill="#fff"/><path d="M ${slit.map(P).join(' L ')} Z" fill="#000"/></mask>`;
+      g += `<g mask="url(#${id}sl)">${crowd ? shape(d, CL) : celEdge(id + 'k', d, CL)}</g>`;
+      if (!crowd) g += `<path d="M ${P(slit[1])} L ${P(slit[0])} L ${P(slit[2])}" stroke="${OUT}" stroke-width="${f1(ow * 1000) / 1000}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
     }
-    // near leg: full for tunics; for a gown only below the slit, which opens at mid-thigh
-    if (pp.outfit === 'gown') {
-      const sl = mix(legTop(4), p.rl[0], .5);
-      g += limb([sl, p.rl[0], p.rl[1]], LW, SK, SHADE) + shoe(p.rl[1]);
-      if (!crowd) g += `<path d="M ${P(add(sl, [-5, -4]))} Q ${P(add(sl, [0, -1.5]))} ${P(add(sl, [6, -5]))}" stroke="${OUT}" stroke-width="${f1(ow * 1000) / 1000}" fill="none" stroke-linecap="round"/>`;
-    } else g += limb([legTop(4), p.rl[0], p.rl[1]], LW, SK, SHADE) + shoe(p.rl[1]);
-    if (pp.outfit === 'chiton' || pp.outfit === 'armor') {
+    // near leg (tunics; a gown's leg was drawn behind it above)
+    if (pp.outfit === 'gown') { /* drawn behind the gown */ } else g += limb([legTop(4), p.rl[0], p.rl[1]], LW, SK, SHADE, 'leg', LK2) + shoe(p.rl[1]);
+    if (pp.outfit === 'chiton' || pp.outfit === 'armor' || pp.outfit === 'exomis') {
       const hy = Math.max(p.ll[0][1], p.rl[0][1]) - 4, a = Math.min(p.ll[0][0], p.rl[0][0]) - 8 - lag * .4, b = Math.max(p.ll[0][0], p.rl[0][0]) + 8;
       const d = smooth([at(.2, -12), [a, hy], [(a + b) / 2, hy + 2], [b, hy], at(.2, 12)]);
       const fill = pp.outfit === 'armor' ? C('#D9CFB8') : CL;
@@ -159,6 +181,18 @@
         g += [[8, '#3FB6A8'], [5.6, GOLD], [3.4, '#C0453B']].map(([r, col]) => `<path d="M ${P(add(c0, [-r - 3, 1]))} Q ${P(add(c0, [1, r * 1.5 + 2]))} ${P(add(c0, [r + 4, 1]))}" stroke="${OUT}" stroke-width="${f1(2.4 + 2 * ow)}" fill="none" stroke-linecap="round"/><path d="M ${P(add(c0, [-r - 3, 1]))} Q ${P(add(c0, [1, r * 1.5 + 2]))} ${P(add(c0, [r + 4, 1]))}" stroke="${col}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`).join('');
         g += shape(`M ${P(at(.36, 8))} L ${P(at(.36, -8.5))} L ${P(at(.40, -8.2))} L ${P(at(.40, 7.6))} Z`, TR);
       }
+    } else if (pp.outfit === 'exomis') {   // one-shoulder tunic: front shoulder, arm and half the chest bare
+      const d = torso(PROF.mm);
+      g += crowd ? shape(d, SK) : celEdge(id + 'b', d, SK);
+      if (!crowd) {   // pecs, abs, navel
+        const sd = (A, B, Cc, w = .9) => `<path d="M ${P(A)} Q ${P(B)} ${P(Cc)}" stroke="${SHADE}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+        g += sd(at(.8, -1), at(.66, 4), at(.72, 12.5), 1.2) + sd(at(.6, 3), at(.58, 6.5), at(.6, 10)) + sd(at(.5, 3.2), at(.48, 6.5), at(.5, 9.8)) + sd(at(.6, 6.6), at(.52, 6.4), at(.42, 6.6), .8);
+        g += `<ellipse cx="${f1(at(.38, 6.5)[0])}" cy="${f1(at(.38, 6.5)[1])}" rx=".7" ry="1" fill="${SHADE}"/>` + `<ellipse cx="${f1(at(.74, 6)[0])}" cy="${f1(at(.74, 6)[1])}" rx="3.2" ry="1.4" fill="#FFFFFF" opacity=".5"/>`;
+      }
+      const cloth = `M ${[at(1.12, -16), at(1.04, -8), at(.7, -1), at(.42, 6), at(.3, 17), at(-.3, 17), at(-.3, -16)].map(P).join(' L ')} Z`;   // bare from the front shoulder down to the belt
+      defs += clip(id + 'tx', d);
+      g += `<g clip-path="url(#${id}tx)">${crowd ? `<path d="${cloth}" fill="${CL}"/>` : celEdge(id + 'x', cloth, CL)}</g>` + shape(d, 'none');
+      if (!crowd) g += shape(`M ${P(at(.3, 12))} L ${P(at(.3, -12))} L ${P(at(.34, -12))} L ${P(at(.34, 12))} Z`, TR) + `<circle cx="${f1(at(1.0, -4)[0])}" cy="${f1(at(1.0, -4)[1])}" r="1.8" fill="${GOLD}" stroke="${OUT}" stroke-width="${f1(ow * 1000) / 1000}"/>`;
     } else {
       const prof = PROF.m;
       const d = torso(prof);
@@ -169,7 +203,7 @@
       }
     }
     // near arm: arm, then prop, then mitten on top so the hand grips it
-    g += limb([shF, p.ra[0], p.ra[1]], AW, SK, SHADE);
+    g += limb([shF, p.ra[0], p.ra[1]], AW, SK, SHADE, 'arm', MK);
     if (fem && !crowd) {
       const b1 = mix(shF, p.ra[0], .55), d1 = perp(nrm(sub(p.ra[0], shF)));
       g += chain([add(b1, mul(d1, 3.6)), add(b1, mul(d1, -3.6))], 1.8, GOLD);

@@ -21,7 +21,7 @@
    "beard": "full",
    "beardCol": "#3a2a22",
    "head": "wreath",
-   "outfit": "chiton",
+   "outfit": "exomis",
    "cloth": "#7A2E3B",
    "trim": "#E7B555",
    "cloak": "#4E2430",
@@ -34,7 +34,7 @@
    "body": "m",
    "hair": "curls",
    "hairCol": "#c9963a",
-   "outfit": "chiton",
+   "outfit": "exomis",
    "cloth": "#E6E0D4",
    "trim": "#e7b555",
    "cloak": "#9A3A34"
@@ -51,7 +51,8 @@
    "outfit": "chiton",
    "cloth": "#3D5F59",
    "trim": "#c9a04a",
-   "cloak": "#2A403D"
+   "cloak": "#2A403D",
+   "muscle": 0.5
   }
  },
  "pausanias": {
@@ -62,8 +63,8 @@
    "beard": "full",
    "beardCol": "#2a1d16",
    "head": "helmet",
-   "outfit": "armor",
-   "cloth": "#b07a3a",
+   "outfit": "exomis",
+   "cloth": "#8A6A44",
    "cloak": "#7A2B28"
   }
  }

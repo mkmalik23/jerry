@@ -4,6 +4,9 @@
 Creator asked for characters like Miko's thumbnails (style only; our own cast, never his mascot). Puppets v3: bold outline,
 base + shadow + gloss shading, big glossy almond eyes with heavy lids, toothy mouths, cartoon fists, anime FX
 (anger vein, sweat drop, blush). Thumbnails: painted Flow/Imagen prompt per Short (see the script file).
+Bodies (creator, 2026-12-20): drawn muscles on men (shoulder caps, biceps, forearms, thighs, calves, V-taper torso);
+warriors wear the one-shoulder exomis (bare shoulder and chest with pec and ab lines); older men robed with lighter muscles;
+women curvier but advertiser-friendly; the gown has a real slit with the whole leg behind it.
 
 ## 0b. WORKFLOW PATCH — 2026-12-19
 Measured QA, word-locked camera briefs, 1 fps pacing audit: `brand/specs/workflow_patch_measurable_qa.md`.
