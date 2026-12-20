@@ -1,10 +1,10 @@
 # Workflow upgrade patch — measurable QA, word-locked cameras, pacing audit (locked 2026-12-19)
 
-Applies on top of `miko_2_5d_master_spec.md`. Never fix by taste: write a script that measures the defect,
+Applies to every Short. Never fix by taste: write a script that measures the defect,
 change the parameter, re-measure until the metric passes.
 
 ## 1. Measurable QA gate (before every final render) — `scripts/qa_metrics.py`
-1. Head aspect (bbox width ÷ height of the head oval): 1.02–1.12.
+1. Head aspect: retired 2026-12-20 with the stickman look (lifelike faces are checked by eye against the reference portrait).
 2. Rim light: light-side edge band ≥ 1.20× the adjacent luminance (fail < 1.15×); glow bleed ≤ 4 px outside the outline.
 3. Foot-lock and prop pinning: planted feet and floor props drift < 1 px against the floor plane through pans and zooms.
 4. 1 fps contact sheet `qa_frames/contact_sheet_1fps.png`; flag any 3+ s stretch where the picture stops advancing while words play.

@@ -1,41 +1,24 @@
 # Visual, Acting & Editing Style Rules (`Secretive History`)
 
-## 0c. THUMBNAIL STYLE CHARACTERS — 2026-12-19 (test, awaiting the creator's approval)
-Creator asked for characters like Miko's thumbnails (style only; our own cast, never his mascot). Puppets v3: bold outline,
-base + shadow + gloss shading, big glossy almond eyes with heavy lids, toothy mouths, cartoon fists, anime FX
-(anger vein, sweat drop, blush). Thumbnails: painted Flow/Imagen prompt per Short (see the script file).
-Bodies (creator, 2026-12-20): drawn muscles on men (shoulder caps, biceps, forearms, thighs, calves, V-taper torso);
-warriors wear the one-shoulder exomis (bare shoulder and chest with pec and ab lines); older men robed with lighter muscles;
-women curvier but advertiser-friendly; the gown has a real slit with the whole leg behind it.
+## 0. CURRENT LOCK — 2026-12-20: LIFELIKE characters
+The stickman / round-head puppet look (Miko Tier A, the 2.5D master spec, the figures skill, thumbnail-style puppets)
+was **deleted permanently by the creator on 2026-12-20**. Never bring it back or suggest it.
+- **Characters:** lifelike, AI-generated photoreal people (Google Flow / Imagen). One locked reference portrait per character;
+  every later image or clip is made from that reference so the face never drifts.
+- **Cleopatra / Vespera:** attractive, curvy, regal; revealing but YouTube advertiser-safe (no nudity).
+- **Men:** warriors may wear the one-shoulder exomis (bare shoulder, arms and part of the chest), as Greek soldiers did.
+- **Sets:** lifelike candlelit palaces and halls, warm practical light, shallow depth of field.
+
+## 0a. Creator decisions that still stand (2026-12-19)
+1. **Narration:** first-person Vespera (Cleopatra) "I", not second-person "you".
+2. **Captions:** calm: one whole phrase at a time, no word-by-word highlight, inside the safe zone.
+3. **Voice engine:** Kokoro, with delivery tags (`[pause=0.4]`, `[slow]`, `[soft]`, `[strong]`) at synthesis speed. Never time-stretch audio in post.
+4. **Format:** 1080×1920, 30 fps, 60–90 s Shorts. Flash-forward hook, 3–5 s shots, no dead air.
+5. **Text and sound:** fate clock, 1–2 source badges, name tag on first appearance; synthesized SFX and music; -14 LUFS.
 
 ## 0b. WORKFLOW PATCH — 2026-12-19
 Measured QA, word-locked camera briefs, 1 fps pacing audit: `brand/specs/workflow_patch_measurable_qa.md`.
 Word timings stay on Rhubarb voiced spans until Whisper's model host (huggingface.co) is allowed.
-Locked by measurement on S001 (2026-12-19):
-- Rim light is a crisp gold band (silhouette dilated 2.0 px, 0.4 px soft, rgba(244,180,41,.6)), not a Gaussian glow. Measured 1.23x min, bleed 2.8 px.
-- Floor + floor props move 1:1 with the cast; only walls, windows and ceiling get the 0.5x parallax. All layers share one transform origin.
-- Cast feet never hop or jitter; squash pivots on the feet; the head oval is never squashed or turn-scaled (aspect 1.06-1.07).
-- A foot counts as planted once the pose spring is within 0.5% of rest (3.32 x the transition time).
-
-## 0a. MASTER SPEC — 2026-12-19 (overrides section 0 where they conflict)
-Full spec: `brand/specs/miko_2_5d_master_spec.md`. Followed as written **except these four creator overrides**:
-1. **Narration:** first-person Vespera (Cleopatra) "I", not second-person "you".
-2. **Captions:** kept, but calm: one whole phrase at a time, no word-by-word highlight, smaller, inside the safe zone.
-3. **Cleopatra:** keeps a curvy hourglass figure and slit gold gown, drawn in the spec style (outlines, flat fills, capsule limbs). Other women follow the spec's near-identical bodies.
-4. **Voice engine:** Kokoro (not Chatterbox). Script lines may carry delivery tags (`[pause=0.4]`, `[slow]…[/slow]`, `[soft]…[/soft]`, `[strong]…[/strong]`); the creator judges an A/B before tags are locked.
-Lip-sync and word timing stay on Rhubarb voiced spans unless Whisper models become reachable.
-
-## 0. CURRENT LOCK — 2026-12-19: Miko Tier A (overrides sections 1–4 below where they conflict)
-- **Reference:** Miko channel (videos D6KvIriFvXQ, MGZdDZyQUGg = Tier A; i6uMvou3VYI, JjM6StimdM4 = Tier B anime moments).
-- **Characters:** round white heads, simple dot/lash eyes, flat-fill curvy bodies, soft rim light. Engine: figures (MIT) + puppet style.
-- **Sets:** clean low-texture 3D (Blender), shallow depth of field, bokeh, floating dust, warm practical lights.
-- **Palette:** twilight indigo/navy base, warm amber practicals, **one signature gold** for Cleopatra, the fate clock and badges.
-- **Edit:** flash-forward hook (0–3 s), 3–5 s shots, slow push-ins, whip/dip cuts, no dead air.
-- **Voice:** first-person Vespera monologue; court voices from `voice_cast.json`.
-- **Text:** synced captions (3–5 words), fate clock, 1–2 source badges ("Plutarch, Life of Alexander 9"), name tag on first appearance.
-- **Sound:** synthesized room tone, low drone, signature fate-clock chime, whooshes on cuts, soft hits. -14 LUFS.
-- **B moment:** one Google Flow hero shot per Short, prompted from the character reference sheet.
-- **Format:** 1080×1920, 30 fps, 60–90 s.
 
 ---
 _Older lock below (2026-12-16), kept for reference._
