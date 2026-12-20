@@ -1,4 +1,4 @@
-// stage.js — draws a Tier A Short as a pure function of t: plate + puppets + dust + overlays.
+// stage.js — draws a Short as a pure function of t: layered plates + dust + overlays (captions, clock, badges).
 (function (root) {
   const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const eio = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
@@ -16,11 +16,7 @@
     const imgs = {}, mk = k => { const i = el('img', 'plate'); i.src = `public/plates/${k}.png`; i.style.display = 'none'; imgs[k] = i; return i; };
     D.images.filter(k => !/_(mid|fg|floor)$/.test(k)).forEach(k => host.appendChild(mk(k)));   // far: walls, windows, ceiling (0.5x)
     D.images.filter(k => /_floor$/.test(k)).forEach(k => host.appendChild(mk(k)));        // floor + what stands on it (1:1 with the cast)
-    const NS = 'http://www.w3.org/2000/svg', qaLayer = () => { const d = el('div', 'plate qa'); d.style.display = 'none'; d.innerHTML = `<svg viewBox="0 0 ${D.W} ${D.H}" xmlns="${NS}" style="width:100%;height:100%;display:block;overflow:visible"></svg>`; host.appendChild(d); return d; };
-    const qaFloor = qaLayer();                                                            // QA: anchors pinned to the floor layer
     D.images.filter(k => /_mid$/.test(k)).forEach(k => host.appendChild(mk(k)));          // mid
-    const qaMid = qaLayer();                                                              // QA: a dot pinned to the mid (prop) layer
-    const pup = el('div', 'layer'); host.appendChild(pup);                                // characters + diegetic UI
     D.images.filter(k => /_fg$/.test(k)).forEach(k => host.appendChild(mk(k)));           // foreground framing
     await Promise.all(Object.values(imgs).map(i => i.decode()));
     const cv = el('canvas', 'layer'); cv.width = D.W; cv.height = D.H; host.appendChild(cv); const cx = cv.getContext('2d');
@@ -76,8 +72,6 @@
       if (S.layers.includes('floor')) lay(S.plate + '_floor', 1, `blur(${S.blur}px) saturate(.8) brightness(.9)`);
       if (S.layers.includes('mid')) lay(S.plate + '_mid', 1, 'saturate(.8) brightness(.9)');
       if (S.layers.includes('fg')) lay(S.plate + '_fg', 1.2, 'blur(3px) saturate(.75) brightness(.75)');
-      pup.style.transform = `translate(${px}px,${py}px) scale(${z})`;
-      pup.innerHTML = S.actors.length ? PUPPET.svg({ w: D.W, h: D.H, actors: S.actors }, lt) : '';
       dust(t, S);
       // cut dip + hook flash
       const sinceCut = si > 0 ? lt : 9, toCut = S.t1 - t;
@@ -88,12 +82,6 @@
       const C = S.clock;
       if (C && lt >= C.t0) {
         const k = pop(lt, C.t0); let x = 790, y = 360, s = 1.25;
-        if (C.who !== 'corner') {
-          const a = S.actors.find(q => q.who === C.who), st = FIGURES._.actorState(a, lt);
-          x = st.s.x; y = st.s.y - 122 * st.sc - 40 - 150; s = 1.6;
-          // scene -> screen through the same camera as the cast, so the timer rides with its owner
-          x = 540 + (x - 540) * z + px; y = 1056 + (y - 1056) * z + py;
-        }
         clock.style.opacity = cl((lt - C.t0) / .2);
         clock.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) scale(${s * k})`;
         hand.setAttribute('transform', `rotate(${(lt - C.t0) * 120})`);
@@ -117,51 +105,8 @@
       end.style.opacity = S.end ? cl(lt / .6) : 0;
       if (S.end) end.style.transform = `scale(${1.05 - .05 * eo(lt / .8)})`;
       lastShot = si;
-      if (root.QA) qa(root.QA, t, si, S, lt, tf);
     }
 
-    // ---------- measurable QA modes (scripts/qa_capture.js) ----------
-    // heads: head ovals only | mask: flat cast silhouettes | actors: cast with rim light on black | markers: foot-lock dots
-    const anchors = {}; root.__qaLog = [];
-    function qa(Q, t, si, S, lt, tf) {
-      host.style.background = '#000';
-      for (const e of [...Object.values(imgs), cv, grade, tint, dip, clock, cup, title, tag, badge, cap, end]) e.style.display = 'none';
-      host.querySelectorAll('.plate:not(.qa)').forEach(e => e.style.display = 'none');
-      pup.style.filter = Q === 'mask' ? 'brightness(0) invert(1)' : '';
-      pup.style.mixBlendMode = Q === 'markers' ? 'lighten' : '';
-      pup.innerHTML = S.actors.length ? PUPPET.svg({ w: D.W, h: D.H, actors: S.actors, qa: Q }, lt) : '';
-      qaFloor.style.display = qaMid.style.display = Q === 'markers' ? 'block' : 'none';
-      if (Q !== 'markers') return;
-      const F = root.QA_FLOOR || { m: .5 };                    // which layer factor carries the floor
-      qaFloor.style.transform = tf(F.m); qaMid.style.transform = tf(F.mid ?? .85);
-      qaMid.style.display = S.layers.includes('mid') ? 'block' : 'none';
-      const fsvg = qaFloor.firstChild, inv = fsvg.getScreenCTM().inverse();
-      const toFloor = r => { const q = new DOMPoint(r.x + r.width / 2, r.y + r.height / 2).matrixTransform(inv); return [q.x, q.y]; };
-      qaMid.firstChild.innerHTML = `<circle cx="540" cy="1650" r="6" fill="rgb(${250 - 20 * 8},0,0)"/>`;
-      let dots = '';
-      const anchor = (key, sig, pts) => { if (!anchors[key] || anchors[key].sig !== sig) anchors[key] = { sig, pts: pts() }; return anchors[key].pts; };
-      if (S.layers.includes('mid')) {
-        const [x, y] = anchor(si + '|mid', 'shot', () => [toFloor(qaMid.firstChild.firstChild.getBoundingClientRect())])[0];
-        dots += `<circle cx="${x}" cy="${y}" r="6" fill="rgb(0,0,${250 - 20 * 8})"/>`;
-        root.__qaLog.push({ t, shot: S.id, code: 8, planted: true });
-      }
-      S.actors.forEach((a, i) => {
-        if (a.shadow) return;
-        const st = FIGURES._.actorState(a, lt), s = st.s, A = s._a, B = s._b, V = st.V;
-        const moving = st.amp > 0 || (B && s._u > 0 && s._u < 1 && (Math.abs(B.x - A.x) > .01 || Math.abs((B.y ?? A.y) - A.y) > .01));
-        let j = -1; while (j + 1 < V.TR.length && V.TR[j + 1].ts <= lt) j++;
-        const tr = V.TR[j], settling = j >= 0 && lt < tr.ts + tr.A + 3.32 * (tr.D - tr.A) + .05;   // spring (zeta .62) within 0.5% of rest
-        const planted = !moving && !settling && (s.op ?? 1) > .5, key = si + '|' + i;
-        for (const f of [0, 1]) root.__qaLog.push({ t, shot: S.id, code: i * 2 + f, planted });
-        if (!planted) { delete anchors[key]; return; }
-        const pts = anchor(key, `${j}|${s.x.toFixed(1)}|${s.y.toFixed(1)}`, () => [0, 1].map(f => {
-          const c = pup.querySelectorAll('circle')[[...pup.querySelectorAll('circle')].findIndex(e => e.getAttribute('fill') === `rgb(0,${250 - 20 * (i * 2 + f)},0)`)];
-          return toFloor(c.getBoundingClientRect());
-        }));
-        pts.forEach(([x, y], f) => dots += `<circle cx="${x}" cy="${y}" r="6" fill="rgb(0,0,${250 - 20 * (i * 2 + f)})"/>`);
-      });
-      fsvg.innerHTML = dots;
-    }
     root.__stageRender = render;
     return { render };
   };

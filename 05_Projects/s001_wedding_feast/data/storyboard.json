@@ -56,32 +56,11 @@
     "brief": "data/camera_briefs.md",
     "shake": false
    },
-   "characters": [
-    {
-     "char_id": "philip",
-     "pose": "standing",
-     "expression_track": "neutral",
-     "x": 140,
-     "y": 1560,
-     "scale": 4.6,
-     "flip_x": false,
-     "rim_light": "gold band rgba(244,180,41,0.6), 2 px, 0.4 px soft"
-    },
-    {
-     "char_id": "pausanias",
-     "pose": "standing",
-     "expression_track": "neutral",
-     "x": 1250,
-     "y": 1560,
-     "scale": 4.6,
-     "flip_x": true,
-     "rim_light": "gold band rgba(244,180,41,0.6), 2 px, 0.4 px soft"
-    }
-   ],
+   "characters": [],
    "ui_overlay": {
     "type": "gold_timer",
     "label": "PHILIP II \u00b7 DIES 336 BC \u00b7 ONE YEAR LEFT",
-    "anchor_char": "philip",
+    "anchor_char": "corner",
     "offset_y": -150
    },
    "sfx": [
@@ -117,18 +96,7 @@
     ],
     "shake": false
    },
-   "characters": [
-    {
-     "char_id": "cleopatra",
-     "pose": "hands_hips",
-     "expression_track": "auto_lipsync",
-     "x": 560,
-     "y": 2560,
-     "scale": 11,
-     "flip_x": false,
-     "rim_light": "gold band rgba(244,180,41,0.6), 2 px, 0.4 px soft"
-    }
-   ],
+   "characters": [],
    "ui_overlay": null,
    "sfx": [
     {
@@ -153,48 +121,7 @@
     ],
     "shake": false
    },
-   "characters": [
-    {
-     "char_id": "guest",
-     "pose": "standing",
-     "expression_track": "neutral",
-     "x": 150,
-     "y": 1760,
-     "scale": 5.0,
-     "flip_x": false,
-     "rim_light": "crowd"
-    },
-    {
-     "char_id": "guestf",
-     "pose": "standing",
-     "expression_track": "neutral",
-     "x": 960,
-     "y": 1760,
-     "scale": 5.0,
-     "flip_x": true,
-     "rim_light": "crowd"
-    },
-    {
-     "char_id": "bride",
-     "pose": "standing",
-     "expression_track": "happy",
-     "x": 640,
-     "y": 1470,
-     "scale": 3.6,
-     "flip_x": true,
-     "rim_light": "gold band rgba(244,180,41,0.6), 2 px, 0.4 px soft"
-    },
-    {
-     "char_id": "philip",
-     "pose": "holding",
-     "expression_track": "happy",
-     "x": 420,
-     "y": 1470,
-     "scale": 3.6,
-     "flip_x": false,
-     "rim_light": "gold band rgba(244,180,41,0.6), 2 px, 0.4 px soft"
-    }
-   ],
+   "characters": [],
    "ui_overlay": null,
    "sfx": [
     {
@@ -219,22 +146,11 @@
     ],
     "shake": false
    },
-   "characters": [
-    {
-     "char_id": "philip",
-     "pose": "standing",
-     "expression_track": "happy",
-     "x": 540,
-     "y": 2520,
-     "scale": 10.5,
-     "flip_x": true,
-     "rim_light": "gold band rgba(244,180,41,0.6), 2 px, 0.4 px soft"
-    }
-   ],
+   "characters": [],
    "ui_overlay": {
     "type": "gold_timer",
     "label": "PHILIP II \u00b7 DIES 336 BC \u00b7 ONE YEAR LEFT",
-    "anchor_char": "philip",
+    "anchor_char": "corner",
     "offset_y": -150
    },
    "sfx": [
@@ -265,18 +181,7 @@
     ],
     "shake": false
    },
-   "characters": [
-    {
-     "char_id": "attalus",
-     "pose": "holding",
-     "expression_track": "neutral",
-     "x": 470,
-     "y": 1880,
-     "scale": 7.2,
-     "flip_x": false,
-     "rim_light": "gold band rgba(244,180,41,0.6), 2 px, 0.4 px soft"
-    }
-   ],
+   "characters": [],
    "ui_overlay": null,
    "sfx": [
     {
@@ -301,48 +206,7 @@
     ],
     "shake": false
    },
-   "characters": [
-    {
-     "char_id": "guest",
-     "pose": "standing",
-     "expression_track": "neutral",
-     "x": 220,
-     "y": 1640,
-     "scale": 4.2,
-     "flip_x": false,
-     "rim_light": "crowd"
-    },
-    {
-     "char_id": "guestf",
-     "pose": "standing",
-     "expression_track": "neutral",
-     "x": 420,
-     "y": 1600,
-     "scale": 3.6,
-     "flip_x": false,
-     "rim_light": "crowd"
-    },
-    {
-     "char_id": "guest",
-     "pose": "standing",
-     "expression_track": "neutral",
-     "x": 700,
-     "y": 1600,
-     "scale": 3.6,
-     "flip_x": true,
-     "rim_light": "crowd"
-    },
-    {
-     "char_id": "guest",
-     "pose": "standing",
-     "expression_track": "neutral",
-     "x": 900,
-     "y": 1660,
-     "scale": 4.4,
-     "flip_x": true,
-     "rim_light": "crowd"
-    }
-   ],
+   "characters": [],
    "ui_overlay": null,
    "sfx": [
     {
@@ -367,18 +231,7 @@
     ],
     "shake": false
    },
-   "characters": [
-    {
-     "char_id": "alexander",
-     "pose": "crouch",
-     "expression_track": "sad",
-     "x": 560,
-     "y": 1760,
-     "scale": 6.6,
-     "flip_x": true,
-     "rim_light": "gold band rgba(244,180,41,0.6), 2 px, 0.4 px soft"
-    }
-   ],
+   "characters": [],
    "ui_overlay": null,
    "sfx": [
     {
@@ -403,18 +256,7 @@
     ],
     "shake": false
    },
-   "characters": [
-    {
-     "char_id": "alexander",
-     "pose": "standing",
-     "expression_track": "auto_lipsync",
-     "x": 540,
-     "y": 2520,
-     "scale": 11,
-     "flip_x": false,
-     "rim_light": "gold band rgba(244,180,41,0.6), 2 px, 0.4 px soft"
-    }
-   ],
+   "characters": [],
    "ui_overlay": null,
    "sfx": [
     {
@@ -466,28 +308,7 @@
     "brief": "data/camera_briefs.md",
     "shake": false
    },
-   "characters": [
-    {
-     "char_id": "alexander",
-     "pose": "hold_up",
-     "expression_track": "angry",
-     "x": 250,
-     "y": 1780,
-     "scale": 5.4,
-     "flip_x": false,
-     "rim_light": "gold band rgba(244,180,41,0.6), 2 px, 0.4 px soft"
-    },
-    {
-     "char_id": "attalus",
-     "pose": "standing",
-     "expression_track": "smirk",
-     "x": 830,
-     "y": 1780,
-     "scale": 5.4,
-     "flip_x": true,
-     "rim_light": "gold band rgba(244,180,41,0.6), 2 px, 0.4 px soft"
-    }
-   ],
+   "characters": [],
    "ui_overlay": null,
    "sfx": [
     {
@@ -522,18 +343,7 @@
     ],
     "shake": false
    },
-   "characters": [
-    {
-     "char_id": "philip",
-     "pose": "standing",
-     "expression_track": "auto_lipsync",
-     "x": 540,
-     "y": 2520,
-     "scale": 10.5,
-     "flip_x": true,
-     "rim_light": "gold band rgba(244,180,41,0.6), 2 px, 0.4 px soft"
-    }
-   ],
+   "characters": [],
    "ui_overlay": null,
    "sfx": [
     {
@@ -591,18 +401,7 @@
     "brief": "data/camera_briefs.md",
     "shake": false
    },
-   "characters": [
-    {
-     "char_id": "philip",
-     "pose": "dagger",
-     "expression_track": "angry",
-     "x": 200,
-     "y": 1760,
-     "scale": 5.6,
-     "flip_x": false,
-     "rim_light": "gold band rgba(244,180,41,0.6), 2 px, 0.4 px soft"
-    }
-   ],
+   "characters": [],
    "ui_overlay": null,
    "sfx": [
     {
@@ -632,18 +431,7 @@
     ],
     "shake": false
    },
-   "characters": [
-    {
-     "char_id": "alexander",
-     "pose": "present",
-     "expression_track": "auto_lipsync",
-     "x": 540,
-     "y": 2520,
-     "scale": 11,
-     "flip_x": false,
-     "rim_light": "gold band rgba(244,180,41,0.6), 2 px, 0.4 px soft"
-    }
-   ],
+   "characters": [],
    "ui_overlay": null,
    "sfx": [
     {
@@ -668,18 +456,7 @@
     ],
     "shake": false
    },
-   "characters": [
-    {
-     "char_id": "philip",
-     "pose": "fallen",
-     "expression_track": "worried",
-     "x": 520,
-     "y": 1700,
-     "scale": 5.6,
-     "flip_x": false,
-     "rim_light": "gold band rgba(244,180,41,0.6), 2 px, 0.4 px soft"
-    }
-   ],
+   "characters": [],
    "ui_overlay": null,
    "sfx": [
     {
@@ -704,48 +481,7 @@
     ],
     "shake": false
    },
-   "characters": [
-    {
-     "char_id": "attalus",
-     "pose": "holding",
-     "expression_track": "laughing",
-     "x": 330,
-     "y": 1520,
-     "scale": 4.0,
-     "flip_x": false,
-     "rim_light": "gold band rgba(244,180,41,0.6), 2 px, 0.4 px soft"
-    },
-    {
-     "char_id": "guest",
-     "pose": "standing",
-     "expression_track": "neutral",
-     "x": 600,
-     "y": 1500,
-     "scale": 3.8,
-     "flip_x": true,
-     "rim_light": "crowd"
-    },
-    {
-     "char_id": "guestf",
-     "pose": "standing",
-     "expression_track": "neutral",
-     "x": 790,
-     "y": 1540,
-     "scale": 4.0,
-     "flip_x": true,
-     "rim_light": "crowd"
-    },
-    {
-     "char_id": "guest",
-     "pose": "standing",
-     "expression_track": "neutral",
-     "x": 120,
-     "y": 1780,
-     "scale": 5.4,
-     "flip_x": false,
-     "rim_light": "crowd"
-    }
-   ],
+   "characters": [],
    "ui_overlay": null,
    "sfx": [
     {
@@ -770,18 +506,7 @@
     ],
     "shake": false
    },
-   "characters": [
-    {
-     "char_id": "pausanias",
-     "pose": "arms_crossed",
-     "expression_track": "neutral",
-     "x": 620,
-     "y": 1720,
-     "scale": 6.0,
-     "flip_x": true,
-     "rim_light": "gold band rgba(244,180,41,0.6), 2 px, 0.4 px soft"
-    }
-   ],
+   "characters": [],
    "ui_overlay": null,
    "sfx": [
     {
@@ -826,18 +551,7 @@
     ],
     "shake": false
    },
-   "characters": [
-    {
-     "char_id": "pausanias",
-     "pose": "standing",
-     "expression_track": "determined",
-     "x": 540,
-     "y": 2520,
-     "scale": 11,
-     "flip_x": true,
-     "rim_light": "gold band rgba(244,180,41,0.6), 2 px, 0.4 px soft"
-    }
-   ],
+   "characters": [],
    "ui_overlay": null,
    "sfx": [
     {
@@ -877,18 +591,7 @@
     ],
     "shake": false
    },
-   "characters": [
-    {
-     "char_id": "attalus",
-     "pose": "holding",
-     "expression_track": "smirk",
-     "x": 520,
-     "y": 1880,
-     "scale": 7.2,
-     "flip_x": true,
-     "rim_light": "gold band rgba(244,180,41,0.6), 2 px, 0.4 px soft"
-    }
-   ],
+   "characters": [],
    "ui_overlay": null,
    "sfx": [
     {
@@ -938,28 +641,7 @@
     ],
     "shake": false
    },
-   "characters": [
-    {
-     "char_id": "philip",
-     "pose": "present",
-     "expression_track": "neutral",
-     "x": 330,
-     "y": 1640,
-     "scale": 5.2,
-     "flip_x": false,
-     "rim_light": "gold band rgba(244,180,41,0.6), 2 px, 0.4 px soft"
-    },
-    {
-     "char_id": "pausanias",
-     "pose": "bow",
-     "expression_track": "sad",
-     "x": 770,
-     "y": 1640,
-     "scale": 5.2,
-     "flip_x": true,
-     "rim_light": "gold band rgba(244,180,41,0.6), 2 px, 0.4 px soft"
-    }
-   ],
+   "characters": [],
    "ui_overlay": null,
    "sfx": [
     {
@@ -984,18 +666,7 @@
     ],
     "shake": false
    },
-   "characters": [
-    {
-     "char_id": "attalus",
-     "pose": "hands_hips",
-     "expression_track": "happy",
-     "x": 540,
-     "y": 1560,
-     "scale": 5.0,
-     "flip_x": false,
-     "rim_light": "gold band rgba(244,180,41,0.6), 2 px, 0.4 px soft"
-    }
-   ],
+   "characters": [],
    "ui_overlay": null,
    "sfx": [
     {
@@ -1020,18 +691,7 @@
     ],
     "shake": false
    },
-   "characters": [
-    {
-     "char_id": "cleopatra",
-     "pose": "hands_hips",
-     "expression_track": "auto_lipsync",
-     "x": 540,
-     "y": 2560,
-     "scale": 11,
-     "flip_x": true,
-     "rim_light": "gold band rgba(244,180,41,0.6), 2 px, 0.4 px soft"
-    }
-   ],
+   "characters": [],
    "ui_overlay": {
     "type": "gold_timer",
     "label": "PHILIP II \u00b7 DIES 336 BC \u00b7 ONE YEAR LEFT",
